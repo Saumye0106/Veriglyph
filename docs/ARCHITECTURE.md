@@ -1,0 +1,172 @@
+# Architecture
+
+## 1. Overview
+
+A modular monolith with a clear service boundary per agent. One FastAPI backend, one React frontend, one PostgreSQL database with pgvector, and a background worker for long jobs. A mock PLM/ERP service feeds change events.
+
+```
+                 ┌────────────────────┐
+                 │  Mock PLM / ERP    │  (fixtures + feed)
+                 └─────────┬──────────┘
+                           │ change event
+                           ▼
+┌──────────┐      ┌────────────────────┐      ┌─────────────────────────┐
+│ React UI │◄────►│   FastAPI backend  │◄────►│ PostgreSQL + pgvector   │
+└──────────┘ REST │  (API, auth, RBAC) │      │ (data, rules, audit)    │
+                  └───┬────────────┬───┘      └─────────────────────────┘
+                      │ enqueue    │
+                      ▼            │
+              ┌───────────────┐    │             ┌─────────────────┐
+              │ Worker (RQ)   │────┘             │ Object storage  │
+              │               │─────────────────►│ PDFs, artwork,  │
+              │ Agent 1       │                  │ packages        │
+              │ Agent 2       │                  └─────────────────┘
+              └───────┬───────┘
+                      │
+          ┌───────────┼─────────────┐
+          ▼           ▼             ▼
+   Rule engine   Retrieval (RAG)   Parsing/OCR
+   (hard checks) + LLM (soft)      (PDF, image)
+```
+
+## 2. Components
+
+| Component | Responsibility | Tech |
+|-----------|----------------|------|
+| API | REST endpoints, auth, validation, orchestration | FastAPI, Pydantic v2 |
+| Worker | Runs agent jobs outside the request cycle | RQ with Redis |
+| Impact engine | Agent 1: graph traversal over product, label, market, language links | Python, SQL (recursive CTEs) |
+| Compliance checker | Agent 2: runs hard rules, then soft checks | Python |
+| Rule engine | Deterministic checks for symbols, UDI, GS1 barcodes, required elements | Pure Python, no LLM |
+| Retrieval | Finds rule passages for soft checks | pgvector, embedding model |
+| LLM gateway | One interface to the model provider, with logging and caching | Anthropic API behind an adapter |
+| Parsing and OCR | PDF text and layout, artwork OCR, barcode decode | PyMuPDF, Tesseract, zxing-cpp |
+| Audit service | Writes hash-chained, append-only events | Python, Postgres |
+| Review service | Review requests, decisions, signatures, release gate | Python |
+| Mock PLM/ERP | Emits change events and serves product data | Small FastAPI app |
+| Frontend | Change inbox, review UI, trace explorer, rule base | React, TypeScript, Vite |
+
+## 3. Agent 1: Change Impact Engine
+
+Input: a change event.
+Output: an impact set of `(label, market, language, required_action, reason)`.
+
+Steps:
+1. **Normalize.** Map the event to affected product fields or rule ids (for example `sterilization_method`, or rule `ISO15223-1:2021/5.2.x`).
+2. **Traverse.** Follow links: field or rule → label elements that use it → labels → variants, markets, languages. Done in SQL, so results are exact and repeatable.
+3. **Derive actions.** A table maps (element type, change type) to a required action.
+4. **Explain.** The LLM writes a short human reason from the path found. It cannot change the set.
+5. **Gap pass (optional).** The LLM may propose extra labels it thinks are related. These are stored as `llm_suggested` and need a reviewer to accept.
+
+The deterministic traversal is the source of truth. This is what makes the "time to list impacted labels" number defensible.
+
+## 4. Agent 2: Compliance Checker
+
+Input: a label version (structured JSON, or a parsed PDF or image).
+Output: findings, each with rule, citation, evidence, severity and suggested fix.
+
+Pipeline:
+1. **Ingest.** Structured input is used as is. Files go through PDF parse, OCR and barcode decode, giving label elements with bounding boxes and a confidence.
+2. **Select rules.** Query rules by market, device class and effective date.
+3. **Hard checks.** Run the rule engine over elements:
+   - required elements and symbols per market
+   - symbol id and standard version
+   - UDI parse: application identifiers, GS1 check digit, date formats
+   - barcode payload equals human-readable UDI
+4. **Soft checks.** For text elements, retrieve the top-k rule passages and approved wording, then ask the LLM to compare and answer in a fixed JSON schema:
+   - outdated or changed warning wording
+   - translation against source and terminology list
+5. **Guardrails.** Soft findings are kept only if they cite a retrieved passage id. The LLM output is validated against the schema and re-asked once on failure.
+6. **Suggest fixes.** Hard checks use templates. Soft checks use the LLM, constrained to approved wording where it exists.
+7. **Persist.** Findings and the full evidence go to the database and the audit trail.
+
+## 5. Human Review and Release
+
+- A `review_request` groups all items from one change.
+- Each item shows the diff, the findings and the reasons.
+- Decisions need a reviewer with an active session and a fresh re-authentication.
+- Separation of duties: the user who authored a label change cannot approve it.
+- The release gate checks: all items approved, no open blocking finding, rule base version unchanged since checking (otherwise re-check).
+- Release builds a package, hashes it, signs the manifest, and writes a `release` audit event.
+
+## 6. Audit Trail Design
+
+- One table of events, append-only (no UPDATE or DELETE rights for the app role).
+- Each event stores `prev_hash` and `hash = SHA-256(prev_hash || canonical_json(event))`.
+- A verify endpoint walks the chain and reports the first break.
+- Events cover: change received, impact computed, check run, finding created, decision made, release, rule changed, login, permission change.
+- LLM calls are logged with model, prompt hash, retrieved passage ids and output, so a finding can be reproduced.
+
+## 7. API Surface
+
+Base path `/api/v1`. All endpoints need auth except `/health`.
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| POST | /changes | Submit a change event |
+| GET | /changes/{id} | Change with its impact set |
+| POST | /changes/{id}/impact | Run Agent 1 |
+| POST | /labels/{id}/versions | Upload or create a label version |
+| POST | /label-versions/{id}/check | Run Agent 2 |
+| GET | /label-versions/{id}/findings | List findings |
+| POST | /reviews | Open a review request |
+| GET | /reviews/{id} | Diff, findings, reasons |
+| POST | /reviews/{id}/items/{item}/decision | Approve or reject |
+| POST | /reviews/{id}/release | Release the package |
+| GET | /trace/elements/{id} | Full trace for an element |
+| GET | /audit | Query events |
+| GET | /audit/verify | Verify the hash chain |
+| GET, POST | /rules | List and add rules |
+| POST | /eval/run | Run the evaluation set |
+
+FastAPI generates the OpenAPI spec. The frontend client is generated from it.
+
+## 8. Repository Layout
+
+```
+.
+├── AGENTS.md
+├── docs/
+├── backend/
+│   ├── app/
+│   │   ├── api/            # routers
+│   │   ├── core/           # config, security, logging
+│   │   ├── db/             # models, migrations (Alembic)
+│   │   ├── services/       # audit, review, release
+│   │   ├── agents/
+│   │   │   ├── impact/     # Agent 1
+│   │   │   └── compliance/ # Agent 2
+│   │   ├── rules/          # rule engine and rule checks
+│   │   ├── llm/            # gateway, prompts, schemas
+│   │   ├── retrieval/      # embeddings, search
+│   │   └── parsing/        # PDF, OCR, barcode
+│   └── tests/
+├── frontend/
+├── mock_plm_erp/
+├── data/
+│   ├── rules/              # rule base source files (YAML)
+│   ├── synthetic/          # labels with seeded defects
+│   └── eval/               # ground truth
+├── infra/                  # Dockerfiles, compose, deploy
+└── .github/workflows/
+```
+
+## 9. Deployment
+
+- `docker compose` for local: api, worker, postgres, redis, frontend, mock service.
+- CI (GitHub Actions): lint, type check, unit and integration tests, evaluation run, build images.
+- CD: push images to a registry, deploy to a cloud container service. Secrets from the platform secret store.
+- Environments: `local`, `staging`, `demo`.
+- Observability: structured JSON logs, request ids, `/health` and `/ready`, basic metrics.
+
+## 10. Key Decisions
+
+| Decision | Reason |
+|----------|--------|
+| Rules for hard checks, LLM only for soft checks | Compliance checks must be exact and repeatable. |
+| Impact set from SQL, not the LLM | A missed label is the main risk, so the core must be deterministic. |
+| Retrieval-gated citations | Prevents invented regulations. |
+| One Postgres for data, vectors and audit | Fewer parts to run in a hackathon, and transactions span all three. |
+| Modular monolith | Fast to build and test. Agents can be split out later because they sit behind interfaces. |
+| Provider adapter for the LLM | Swap the model without changing agents. |
+| Human approval is a hard gate in code | Matches the 21 CFR Part 11 expectation and the product claim. |
