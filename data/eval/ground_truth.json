@@ -1,0 +1,83 @@
+{
+ "note": "Ground truth for evaluation only. App code must not read this file.",
+ "seed": 4242,
+ "label_count": 36,
+ "clean_label_count": 21,
+ "defects": [
+  {
+   "label_id": "v16-eu-fr-pouch",
+   "defect_type": "gtin_check_digit",
+   "field": "gtin"
+  },
+  {
+   "label_id": "v12-jp-ja-unit_carton",
+   "defect_type": "gtin_check_digit",
+   "field": "gtin"
+  },
+  {
+   "label_id": "v16-eu-es-unit_carton",
+   "defect_type": "gtin_check_digit",
+   "field": "gtin"
+  },
+  {
+   "label_id": "v14-jp-ja-pouch",
+   "defect_type": "barcode_hri_mismatch",
+   "field": "hri_text"
+  },
+  {
+   "label_id": "v14-eu-fr-pouch",
+   "defect_type": "barcode_hri_mismatch",
+   "field": "hri_text"
+  },
+  {
+   "label_id": "v14-us-en-pouch",
+   "defect_type": "barcode_hri_mismatch",
+   "field": "hri_text"
+  },
+  {
+   "label_id": "v12-eu-fr-pouch",
+   "defect_type": "expiry_invalid_date",
+   "field": "expiry"
+  },
+  {
+   "label_id": "v16-jp-ja-pouch",
+   "defect_type": "expiry_invalid_date",
+   "field": "expiry"
+  },
+  {
+   "label_id": "v16-cn-zh-pouch",
+   "defect_type": "expiry_invalid_date",
+   "field": "expiry"
+  },
+  {
+   "label_id": "v12-eu-de-pouch",
+   "defect_type": "missing_symbol",
+   "field": "symbols"
+  },
+  {
+   "label_id": "v14-eu-fr-unit_carton",
+   "defect_type": "missing_symbol",
+   "field": "symbols"
+  },
+  {
+   "label_id": "v12-jp-ja-pouch",
+   "defect_type": "missing_symbol",
+   "field": "symbols"
+  },
+  {
+   "label_id": "v16-us-en-pouch",
+   "defect_type": "stale_approved_text",
+   "field": "text_single_use"
+  },
+  {
+   "label_id": "v12-us-en-pouch",
+   "defect_type": "stale_approved_text",
+   "field": "text_single_use"
+  },
+  {
+   "label_id": "v16-us-en-unit_carton",
+   "defect_type": "stale_approved_text",
+   "field": "text_single_use"
+  }
+ ]
+}
