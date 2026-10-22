@@ -1,0 +1,822 @@
+source: https://commons.wikimedia.org/wiki/Category:ISO_15223-1_symbols
+downloaded_at_utc: '2026-10-21T15:30:53.9598225Z'
+note: Names and clauses marked TODO(verify) must be confirmed against the standard before any rule uses
+  them.
+symbols:
+- id: date_of_manufacture
+  standard: TODO(verify)
+  ref_no: TODO(verify)
+  name: Date of manufacture
+  iso_15223_1_clause: TODO(verify)
+  file: Date_of_manufacture.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3ADate_of_manufacture.svg
+  license: CC BY-SA 4.0
+  artist: Carnby
+  attribution_required: true
+  share_alike: true
+- id: directsunlight
+  standard: TODO(verify)
+  ref_no: TODO(verify)
+  name: Directsunlight
+  iso_15223_1_clause: TODO(verify)
+  file: Directsunlight.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3ADirectsunlight.svg
+  license: Public domain
+  artist: Sigmavarialia
+  attribution_required: false
+  share_alike: false
+- id: do_not_reuse
+  standard: TODO(verify)
+  ref_no: TODO(verify)
+  name: Do not reuse
+  iso_15223_1_clause: TODO(verify)
+  file: Do_not_reuse.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3ADo_not_reuse.svg
+  license: CC BY-SA 4.0
+  artist: Carnby
+  attribution_required: true
+  share_alike: true
+- id: do_not_use_if_package_is_damaged
+  standard: TODO(verify)
+  ref_no: TODO(verify)
+  name: Do not use if package is damaged
+  iso_15223_1_clause: TODO(verify)
+  file: Do_not_use_if_package_is_damaged.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3ADo_not_use_if_package_is_damaged.svg
+  license: CC BY-SA 4.0
+  artist: Carnby
+  attribution_required: true
+  share_alike: true
+- id: iec_5662
+  standard: IEC 60417
+  ref_no: '5662'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: IEC_60417_-_Ref-No_5662.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AIEC_60417_-_Ref-No_5662.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iec_6049
+  standard: IEC 60417
+  ref_no: '6049'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: IEC_60417_-_Ref-No_6049.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AIEC_60417_-_Ref-No_6049.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw
+
+
+    Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iec_6050
+  standard: IEC 60417
+  ref_no: '6050'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: IEC_60417_-_Ref-No_6050.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AIEC_60417_-_Ref-No_6050.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_5.1.2
+  standard: ISO 15223-1
+  ref_no: 5.1.2
+  name: TODO(verify)
+  iso_15223_1_clause: 5.1.2
+  file: ISO_15223-1_-_Ref-No_5.1.2.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_15223-1_-_Ref-No_5.1.2.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_5.4.5
+  standard: ISO 15223-1
+  ref_no: 5.4.5
+  name: TODO(verify)
+  iso_15223_1_clause: 5.4.5
+  file: ISO_15223-1_-_Ref-No_5.4.5.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_15223-1_-_Ref-No_5.4.5.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_5.5.1
+  standard: ISO 15223-1
+  ref_no: 5.5.1
+  name: TODO(verify)
+  iso_15223_1_clause: 5.5.1
+  file: ISO_15223-1_-_Ref-No_5.5.1.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_15223-1_-_Ref-No_5.5.1.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_5.7.10
+  standard: ISO 15223-1
+  ref_no: 5.7.10
+  name: TODO(verify)
+  iso_15223_1_clause: 5.7.10
+  file: ISO_15223-1_-_Ref-No_5.7.10.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_15223-1_-_Ref-No_5.7.10.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_5.7.7
+  standard: ISO 15223-1
+  ref_no: 5.7.7
+  name: TODO(verify)
+  iso_15223_1_clause: 5.7.7
+  file: ISO_15223-1_-_Ref-No_5.7.7.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_15223-1_-_Ref-No_5.7.7.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_0434a
+  standard: ISO 7000
+  ref_no: 0434A
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0434A.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0434A.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_0518
+  standard: ISO 7000
+  ref_no: 0518
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0518.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0518.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_0533
+  standard: ISO 7000
+  ref_no: '0533'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0533.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0533.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_0534
+  standard: ISO 7000
+  ref_no: '0534'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0534.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0534.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_0615
+  standard: ISO 7000
+  ref_no: '0615'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0615.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0615.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_0621
+  standard: ISO 7000
+  ref_no: '0621'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0621.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0621.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_0624
+  standard: ISO 7000
+  ref_no: '0624'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0624.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0624.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_0626
+  standard: ISO 7000
+  ref_no: '0626'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0626.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0626.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_0632
+  standard: ISO 7000
+  ref_no: '0632'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0632.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0632.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_0659
+  standard: ISO 7000
+  ref_no: 0659
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_0659.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_0659.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_1051
+  standard: ISO 7000
+  ref_no: '1051'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_1051.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_1051.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_1641
+  standard: ISO 7000
+  ref_no: '1641'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_1641.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_1641.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2492
+  standard: ISO 7000
+  ref_no: '2492'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2492.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2492.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2493
+  standard: ISO 7000
+  ref_no: '2493'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2493.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2493.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2497
+  standard: ISO 7000
+  ref_no: '2497'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2497.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2497.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_2498
+  standard: ISO 7000
+  ref_no: '2498'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2498.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2498.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2499
+  standard: ISO 7000
+  ref_no: '2499'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2499.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2499.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2500
+  standard: ISO 7000
+  ref_no: '2500'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2500.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2500.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2501
+  standard: ISO 7000
+  ref_no: '2501'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2501.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2501.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2502
+  standard: ISO 7000
+  ref_no: '2502'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2502.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2502.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2503
+  standard: ISO 7000
+  ref_no: '2503'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2503.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2503.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2606
+  standard: ISO 7000
+  ref_no: '2606'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2606.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2606.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2607
+  standard: ISO 7000
+  ref_no: '2607'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2607.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2607.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_2610
+  standard: ISO 7000
+  ref_no: '2610'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2610.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2610.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_2620
+  standard: ISO 7000
+  ref_no: '2620'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2620.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2620.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2621
+  standard: ISO 7000
+  ref_no: '2621'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2621.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2621.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2715
+  standard: ISO 7000
+  ref_no: '2715'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2715.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2715.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_2722
+  standard: ISO 7000
+  ref_no: '2722'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2722.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2722.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2724
+  standard: ISO 7000
+  ref_no: '2724'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2724.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2724.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2725
+  standard: ISO 7000
+  ref_no: '2725'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2725.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2725.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2726
+  standard: ISO 7000
+  ref_no: '2726'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2726.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2726.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_2727
+  standard: ISO 7000
+  ref_no: '2727'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2727.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2727.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_2728
+  standard: ISO 7000
+  ref_no: '2728'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_2728.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_2728.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3062
+  standard: ISO 7000
+  ref_no: '3062'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3062.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3062.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3063
+  standard: ISO 7000
+  ref_no: '3063'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3063.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3063.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3064
+  standard: ISO 7000
+  ref_no: '3064'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3064.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3064.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3065
+  standard: ISO 7000
+  ref_no: '3065'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3065.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3065.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3066
+  standard: ISO 7000
+  ref_no: '3066'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3066.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3066.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3067
+  standard: ISO 7000
+  ref_no: '3067'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3067.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3067.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3068
+  standard: ISO 7000
+  ref_no: '3068'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3068.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3068.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3082
+  standard: ISO 7000
+  ref_no: '3082'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3082.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3082.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3083
+  standard: ISO 7000
+  ref_no: '3083'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3083.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3083.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3084
+  standard: ISO 7000
+  ref_no: '3084'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3084.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3084.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3699
+  standard: ISO 7000
+  ref_no: '3699'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3699.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3699.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3700
+  standard: ISO 7000
+  ref_no: '3700'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3700.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3700.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3701
+  standard: ISO 7000
+  ref_no: '3701'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3701.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3701.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3702
+  standard: ISO 7000
+  ref_no: '3702'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3702.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3702.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3703
+  standard: ISO 7000
+  ref_no: '3703'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3703.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3703.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3704
+  standard: ISO 7000
+  ref_no: '3704'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3704.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3704.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3705
+  standard: ISO 7000
+  ref_no: '3705'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3705.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3705.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3706
+  standard: ISO 7000
+  ref_no: '3706'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3706.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3706.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3707
+  standard: ISO 7000
+  ref_no: '3707'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3707.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3707.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3708
+  standard: ISO 7000
+  ref_no: '3708'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3708.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3708.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_3709
+  standard: ISO 7000
+  ref_no: '3709'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3709.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3709.svg
+  license: Public domain
+  artist: 'Vectorization:  IngenieroLoco'
+  attribution_required: false
+  share_alike: false
+- id: iso_3723
+  standard: ISO 7000
+  ref_no: '3723'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3723.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3723.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3724
+  standard: ISO 7000
+  ref_no: '3724'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3724.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3724.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3725
+  standard: ISO 7000
+  ref_no: '3725'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3725.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3725.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3726
+  standard: ISO 7000
+  ref_no: '3726'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3726.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3726.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3727
+  standard: ISO 7000
+  ref_no: '3727'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3727.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3727.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: iso_3728
+  standard: ISO 7000
+  ref_no: '3728'
+  name: TODO(verify)
+  iso_15223_1_clause: TODO(verify)
+  file: ISO_7000_-_Ref-No_3728.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AISO_7000_-_Ref-No_3728.svg
+  license: Public domain
+  artist: 'Vectorization:  Mrmw'
+  attribution_required: false
+  share_alike: false
+- id: manufacturer
+  standard: TODO(verify)
+  ref_no: TODO(verify)
+  name: Manufacturer
+  iso_15223_1_clause: TODO(verify)
+  file: Manufacturer.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AManufacturer.svg
+  license: CC BY-SA 4.0
+  artist: Carnby
+  attribution_required: true
+  share_alike: true
+- id: use_by_date
+  standard: TODO(verify)
+  ref_no: TODO(verify)
+  name: Use-by-date
+  iso_15223_1_clause: TODO(verify)
+  file: Use-by-date.svg
+  source_url: https://commons.wikimedia.org/wiki/File%3AUse-by-date.svg
+  license: CC BY-SA 4.0
+  artist: Carnby
+  attribution_required: true
+  share_alike: true
