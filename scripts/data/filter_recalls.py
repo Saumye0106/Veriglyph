@@ -16,11 +16,12 @@ PATTERNS = {
     "wrong_or_missing_label": r"\b(mislabel\w*|(incorrect|wrong|missing|illegible|omitted|inaccurate|incomplete)\s+(\w+\s+){0,2}label(s|ing|ling)?|label(s|ing|ling)?\s+(error|mix-?up|missing|incorrect|omission))\b",
     "language_or_translation": r"\b(language|translat\w*)\b",
     "symbol_or_warning": r"\b(symbol|warning|contraindication|sterile)\b",
+    "false_claim": r"\b(latex[- ]free|not made with natural rubber latex|contains? natural rubber latex)\b",
 }
 COMPILED = {k: re.compile(v, re.I) for k, v in PATTERNS.items()}
 # a category alone is too broad ("shelf life shorter than labeled" is not a labeling defect);
 # require an actual label/packaging word as well
-LABEL_WORD = re.compile(r"\blabel(s|ing|ling)?\b|packag|\binsert\b|\bifu\b|instructions for use", re.I)
+LABEL_WORD = re.compile(r"\blabel(s|ed|led|ing|ling)?\b|packag|\binsert\b|\bifu\b|instructions for use", re.I)
 
 def records(path):
     p = pathlib.Path(path)

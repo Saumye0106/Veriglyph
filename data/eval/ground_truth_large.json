@@ -1,0 +1,4640 @@
+{
+"note": "Answer key. App code must not read this file.",
+"seed": 777,
+"label_count": 5430,
+"clean_label_count": 4851,
+"defects": [
+{
+"label_id": "9c3f5f72-5f58-5763-b6cb-2760dfdebc9b",
+"label_key": "SYN-000-00-EU-it-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "19b07861-d9d8-56b7-a84e-2735ddffdd54",
+"label_key": "SYN-000-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "daec8094-2f91-5726-a108-479ed4636320",
+"label_key": "SYN-000-00-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "2133ea09-9520-5071-be0a-2dfebd7f6d08",
+"label_key": "SYN-000-01-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "02e1d9c0-28fc-5eca-b2b3-dc6dfd2547be",
+"label_key": "SYN-000-01-EU-fr-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f8ee33b9-b528-508c-9b79-80dad7c91f0d",
+"label_key": "SYN-000-01-JP-ja-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "dfba8fd7-dad7-5747-9287-469e1a37238f",
+"label_key": "SYN-000-01-KR-ko-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c922de9e-528c-5c2e-bf86-ddaa9ec28670",
+"label_key": "SYN-000-02-EU-es-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7aff9b16-0f15-55d9-b904-b2d5dce91adb",
+"label_key": "SYN-000-02-EU-fr-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9c14b33c-9840-5ed9-a6d4-dc38b277ffe5",
+"label_key": "SYN-000-02-EU-fr-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "4d87bd5b-c08c-50ba-9f22-fba7779c7635",
+"label_key": "SYN-000-02-EU-nl-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "252c855b-727a-54c1-a187-db54b44a150c",
+"label_key": "SYN-000-02-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "2a65477c-8b04-5a38-bd83-523436dc3ae6",
+"label_key": "SYN-000-02-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "b756693d-db12-5585-906b-bf1e005ec6e9",
+"label_key": "SYN-000-03-JP-ja-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "d2ab1789-cd1d-53bf-a10a-e79ff2ca0b1f",
+"label_key": "SYN-000-04-EU-es-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "cdad2ced-75f2-5781-a9c6-82ee2d050269",
+"label_key": "SYN-000-04-EU-fr-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "b6fa3936-e29e-5441-8dbc-f6c90d792d78",
+"label_key": "SYN-000-04-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "811b8dd3-4e38-584b-83e9-99751f6339b0",
+"label_key": "SYN-001-00-EU-es-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e18205a5-ac53-5e1e-bc75-d14fb69799c2",
+"label_key": "SYN-001-00-EU-nl-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "e6a399c3-a773-532b-8dae-a67868a97ec0",
+"label_key": "SYN-001-00-JP-ja-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ecf82242-b47f-5c8d-b7f8-623a216c0d3d",
+"label_key": "SYN-001-00-US-en-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5bb55a3e-110f-5434-81e5-3ca66182be61",
+"label_key": "SYN-001-01-EU-pt-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "236fb670-213b-5393-bffd-a86ad90538bf",
+"label_key": "SYN-001-01-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "36e1bbca-d766-5cf1-85c8-4b8130de35da",
+"label_key": "SYN-001-01-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "395bacb5-3421-51d9-a8da-9d454dfaca00",
+"label_key": "SYN-001-02-EU-de-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "edbac601-36ba-50a7-9a4e-70e93284bca8",
+"label_key": "SYN-001-02-EU-nl-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "f8fe4841-b506-5736-9d6e-e9314da79922",
+"label_key": "SYN-001-02-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "15e24a34-359a-52a8-9838-a47aa26d6ebd",
+"label_key": "SYN-001-02-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "d0103009-aeed-5462-944b-73e4dc926a6b",
+"label_key": "SYN-001-03-CN-zh-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e80137c2-6573-54c8-bc2f-dc55a10fc52f",
+"label_key": "SYN-001-03-EU-de-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fb0dfb43-6c2b-5509-8243-0deedfbb5ed9",
+"label_key": "SYN-001-03-EU-pt-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "30976565-9135-5f58-a46e-a345584b1ba6",
+"label_key": "SYN-001-03-KR-ko-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ac7eb82e-f5f3-5844-899b-4d90bab924a4",
+"label_key": "SYN-001-03-US-en-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6a74b7ce-0e46-5329-9941-7808a81bb0de",
+"label_key": "SYN-002-00-EU-fr-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "e4c84ac7-c914-57cd-bcfe-eaaf8feb3046",
+"label_key": "SYN-002-01-CN-zh-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "d0f49a8f-1aad-589c-a082-84bfe5468330",
+"label_key": "SYN-002-01-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6e8c442c-3f12-54f5-b9d3-7d016ca53e10",
+"label_key": "SYN-002-01-EU-it-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e5c54e02-7409-5aad-af20-35b841de7b95",
+"label_key": "SYN-002-01-EU-pt-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "e740d47b-e15e-5892-b37c-8f498bf8fa45",
+"label_key": "SYN-002-02-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9df2ab7f-02b9-5412-91d4-b9eb6deab9e1",
+"label_key": "SYN-002-02-KR-ko-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8d89207e-a918-528f-992e-fef7d46a1f82",
+"label_key": "SYN-002-02-US-en-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "eee9e6c7-c9c5-55d6-a8e9-378d59914d64",
+"label_key": "SYN-002-03-CN-zh-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "d8c7b2c3-28fc-53d8-b110-da646596d6b6",
+"label_key": "SYN-003-00-CN-zh-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fbbffe16-02b3-545f-be74-b1dfdf7b1606",
+"label_key": "SYN-003-00-EU-de-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9f801217-97ab-5639-949c-2adca9f51b50",
+"label_key": "SYN-003-00-EU-nl-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "47e0c65f-ea87-58ec-bcf2-5adc5798ce6e",
+"label_key": "SYN-003-00-JP-ja-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "2a4e0f51-b055-5959-bfbc-132b9d44385e",
+"label_key": "SYN-003-01-CN-zh-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "a8ca0e5f-eba7-5f63-af59-e329ebbbbff6",
+"label_key": "SYN-003-01-EU-it-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "af94dcc4-1000-545b-915f-6859ff762802",
+"label_key": "SYN-003-01-EU-pt-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "313746b9-1b9f-5fe7-8ffd-c3a8bc897807",
+"label_key": "SYN-003-01-KR-ko-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "80df2ec6-4fad-51a9-bb20-e5580f3d740c",
+"label_key": "SYN-003-02-EU-de-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "49feff8b-6fc8-573e-9e3c-f7ce28e667e1",
+"label_key": "SYN-003-02-EU-it-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "37070ca2-2c79-59ef-8130-2c67ee7ee651",
+"label_key": "SYN-003-02-EU-it-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e3e94da1-3e1c-50cc-9aa9-5ecce193af0e",
+"label_key": "SYN-003-02-JP-ja-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1a9ceb04-4db9-53cf-a186-7a80d4cb57b0",
+"label_key": "SYN-003-03-EU-es-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "4881a737-b459-5ae0-96f7-fa92d4686537",
+"label_key": "SYN-003-03-EU-fr-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "9ec1afcf-9158-5639-9b57-1d45f2238872",
+"label_key": "SYN-003-03-EU-nl-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8aac2042-afef-5129-8186-ea664ef779e5",
+"label_key": "SYN-003-04-EU-de-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "b7ddbe26-a827-511b-936c-a75cb89a7809",
+"label_key": "SYN-003-04-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "fca87c9f-b9ed-558e-a0dd-24e2934a3d4d",
+"label_key": "SYN-003-05-CN-zh-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "df6cbc61-1376-58d0-a9a4-47f802fc833c",
+"label_key": "SYN-003-05-EU-de-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f5b12ace-0ef5-5bf6-a9f1-c3146bae3d95",
+"label_key": "SYN-003-05-EU-es-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "2d0f5f2d-8a0d-5c3d-9cdd-449e780330e5",
+"label_key": "SYN-003-05-EU-it-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8361c804-0798-517f-8a8b-111925c929ed",
+"label_key": "SYN-003-05-EU-nl-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a9260044-fa32-5fee-974d-e6d312e6121e",
+"label_key": "SYN-003-05-EU-nl-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "050bf944-ba65-5049-b5b6-0e23ce2834bd",
+"label_key": "SYN-004-01-JP-ja-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "84d436d4-ba23-5d2b-a60c-ec54b8d3fd08",
+"label_key": "SYN-004-01-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "d2f8c4b1-6174-5b07-b3aa-56a690318163",
+"label_key": "SYN-004-02-EU-nl-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "efecf8e3-7814-5ca4-9992-01fd993727f0",
+"label_key": "SYN-004-02-JP-ja-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "2d035e88-f17f-524d-a3ee-88f685949704",
+"label_key": "SYN-004-02-KR-ko-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "88cf6349-8bcc-58bf-baf0-58f3a1dae1f2",
+"label_key": "SYN-004-02-US-en-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "e4605945-b6d5-5dfe-bcaf-2415968221df",
+"label_key": "SYN-004-02-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "a7915ab6-c20c-54a8-b83f-5f243b245a70",
+"label_key": "SYN-004-02-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "e9237883-611f-5056-bbd5-82e7946d5f1e",
+"label_key": "SYN-004-03-CN-zh-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "a0cccc11-8ef9-5ec6-874d-05ce8602d4b0",
+"label_key": "SYN-004-03-EU-it-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "21f4b88e-30f2-595e-bc49-e6751c2a740c",
+"label_key": "SYN-005-00-EU-de-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "3e5f5069-f4fe-5398-b6d2-745d7bee25e2",
+"label_key": "SYN-005-00-EU-nl-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "1e968060-85a1-5473-9e29-661db41f2552",
+"label_key": "SYN-005-01-CN-zh-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "3b091ce3-d50d-5cfa-b62a-56a626f63b29",
+"label_key": "SYN-005-01-EU-es-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "130d4ef1-f642-53f7-aff7-fe9c9d821dcb",
+"label_key": "SYN-005-02-CN-zh-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "17f6c34c-c10c-5df9-afca-4ca0ce5b189e",
+"label_key": "SYN-005-02-EU-it-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "35f0f193-7f08-55da-9dc9-bb4bc6e9aa94",
+"label_key": "SYN-005-03-CN-zh-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a9504411-3b47-5c4d-9335-be45e854b709",
+"label_key": "SYN-005-03-CN-zh-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "f0f04946-9d1f-5182-8aac-1b858cec1ccb",
+"label_key": "SYN-005-03-US-en-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "e2a0a4f8-0744-590d-ac9c-15a1569b6e65",
+"label_key": "SYN-005-04-EU-pt-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6d1677d1-3a27-5a8e-98e1-2801aca04c80",
+"label_key": "SYN-005-04-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "11a65594-e953-559c-86bd-5855f15e4767",
+"label_key": "SYN-005-04-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "5f0699b9-08f3-588a-a069-f402e333a3c2",
+"label_key": "SYN-005-05-CN-zh-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "43c6aecd-d763-5061-a805-a12eef60c37a",
+"label_key": "SYN-005-05-EU-fr-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b2dede34-280d-5e91-aa5b-7d11bf2ff53d",
+"label_key": "SYN-005-05-KR-ko-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "12a01c81-08e4-5c41-8070-2b5ea05dcb82",
+"label_key": "SYN-006-00-EU-es-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9e5577be-78b3-50fa-a103-6300411a9ab1",
+"label_key": "SYN-006-00-EU-nl-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "fd495877-f939-555f-9966-961617e18cac",
+"label_key": "SYN-006-00-EU-nl-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6a615f28-0e49-5867-a8d7-26981910a0f4",
+"label_key": "SYN-006-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "e1899187-2330-59eb-a7cb-07abeef303f4",
+"label_key": "SYN-006-01-CN-zh-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "76e911f5-1f10-5389-b2cf-4ab32f486750",
+"label_key": "SYN-006-01-EU-de-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "70412ef7-e605-512c-b9f2-72ae4ac3a1a5",
+"label_key": "SYN-006-01-EU-fr-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "d2259f1a-9824-53bb-aeb0-aec02b42fdea",
+"label_key": "SYN-006-02-EU-nl-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "25325ec6-34c5-5b7e-8438-c018a7aa02fb",
+"label_key": "SYN-007-00-EU-it-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "b4bbe61b-7e02-52b0-9a00-f518a87771f3",
+"label_key": "SYN-007-00-JP-ja-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "708796b9-80c4-5ad4-946b-fd66a54c340d",
+"label_key": "SYN-007-01-EU-pt-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "3ca97fa7-b1f9-5b21-811b-3cdd64f30553",
+"label_key": "SYN-007-02-EU-de-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9590144a-52a4-54de-a13f-ffb49c171a80",
+"label_key": "SYN-007-02-EU-fr-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "f979f361-b27f-5fde-9e9a-2df8ae5e04ac",
+"label_key": "SYN-007-03-KR-ko-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "0730b54c-12d1-56f7-a09b-0760184607a0",
+"label_key": "SYN-007-05-EU-fr-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "bd16de26-6835-5eb3-8717-7c9962d3622e",
+"label_key": "SYN-007-05-EU-fr-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "4109362b-98cf-57ae-aad9-ca59dd76617e",
+"label_key": "SYN-007-05-EU-it-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "e636cf7e-7e4a-5509-b344-75a527cae347",
+"label_key": "SYN-007-05-JP-ja-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5c782ed1-b79e-5495-be35-0c1a72f2cad7",
+"label_key": "SYN-008-00-US-en-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "8ab6efff-de6d-5927-86fb-2aa99d346238",
+"label_key": "SYN-008-01-CN-zh-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "8ac96c3a-3ab0-57ab-a3e3-e90c4fb09645",
+"label_key": "SYN-008-01-EU-fr-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e4faa75d-cb03-5c50-a7b8-6cd50f0f8647",
+"label_key": "SYN-008-01-EU-nl-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3b96d4f1-c4b7-5521-ba3d-cf3075badf66",
+"label_key": "SYN-008-01-EU-pt-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "78d95af5-21ef-5699-b92f-79e4d3f0fa54",
+"label_key": "SYN-008-02-CN-zh-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "3e3a6fce-d944-5ee5-9938-5690e58d332f",
+"label_key": "SYN-008-02-EU-nl-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "bdcc8b60-48ee-51cd-966f-19837c147a74",
+"label_key": "SYN-008-02-JP-ja-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "6a50c237-1fe7-5f6e-89cb-8efa935e0a04",
+"label_key": "SYN-008-02-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "eb6f813e-96cc-5668-bc3c-129ec8cb95a1",
+"label_key": "SYN-008-03-CN-zh-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a44eb583-b801-5c99-baef-6972e66c8d9c",
+"label_key": "SYN-008-03-CN-zh-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a9f3702c-babf-5b2c-9a8a-d7a416f44aea",
+"label_key": "SYN-008-04-EU-fr-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3e09e758-f529-5627-bb20-6a283d31f12e",
+"label_key": "SYN-008-04-EU-it-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "bbfd202f-8d94-578d-8739-bb3772c2be19",
+"label_key": "SYN-008-04-EU-nl-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f93cc386-161d-5c49-952f-21bf59e772aa",
+"label_key": "SYN-008-04-US-en-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ee36a942-5c79-5fe4-9d2a-5332db3268c3",
+"label_key": "SYN-009-00-EU-de-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "b2c9d8cb-f2d2-55b4-98ca-491a4761ecf1",
+"label_key": "SYN-009-00-EU-pt-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9de4a355-43d3-50d6-ab0d-311c8296294d",
+"label_key": "SYN-009-00-KR-ko-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5c1bfc0a-b720-5e03-894f-9e83feb52de3",
+"label_key": "SYN-009-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "fe858e5b-30d1-580d-808f-7c5957c85d29",
+"label_key": "SYN-009-00-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "304830c4-6586-5fbb-9ddf-edd0383b425a",
+"label_key": "SYN-009-01-EU-it-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "429a4447-4b36-5f0c-a024-a688f642070f",
+"label_key": "SYN-009-01-EU-nl-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "682da0bf-e367-5197-a1a9-e01381573752",
+"label_key": "SYN-009-01-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "23dfdad9-6c2f-581c-9115-27be09b7140b",
+"label_key": "SYN-009-02-CN-zh-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "78b4818d-3659-53f5-8db6-2253e05a8976",
+"label_key": "SYN-009-02-EU-es-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "b8617fb8-ae0a-59b4-a8e9-e61cd8b70ec7",
+"label_key": "SYN-009-02-EU-fr-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7e231df4-7900-54cd-99ff-c19ed1f15f5c",
+"label_key": "SYN-009-03-CN-zh-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a5d4f0d1-9a22-5cb0-bdc8-7ad2db65683f",
+"label_key": "SYN-009-03-EU-es-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "0fe24dfa-af08-55c5-8c23-56db77f614cc",
+"label_key": "SYN-009-03-EU-es-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "30827415-cdfa-52e1-b499-651eee8cfdbe",
+"label_key": "SYN-009-03-EU-nl-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "284a5cc4-2021-5e48-96ae-504437347ccc",
+"label_key": "SYN-009-03-EU-pt-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "9e1f20b7-b4da-52d2-8e9c-1dc6a5663472",
+"label_key": "SYN-009-03-KR-ko-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "fa80666a-1532-5b48-b15f-29d7bd2a6924",
+"label_key": "SYN-010-00-EU-de-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c85d271d-eaca-525d-a735-80696f8e9c25",
+"label_key": "SYN-010-00-EU-pt-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "27478339-ac30-5ee9-b7f0-f3bd1e92bf68",
+"label_key": "SYN-010-01-EU-es-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "2fe1abfa-58f6-519c-9745-a13ec1460d14",
+"label_key": "SYN-010-02-EU-pt-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "82933038-b551-5584-9966-56d8bc3e1803",
+"label_key": "SYN-010-03-CN-zh-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "47133189-c150-56c8-938c-dace220411d3",
+"label_key": "SYN-010-03-EU-pt-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "2658ac22-f10a-5600-b701-eedb2cef7276",
+"label_key": "SYN-010-03-EU-pt-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "01e75baa-38bd-5dc5-8a25-9351a4897ec8",
+"label_key": "SYN-010-04-EU-nl-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3c9c699d-6cde-5cd8-9452-d75b8fbed167",
+"label_key": "SYN-010-04-EU-pt-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "1781dbd4-c902-504a-b1d1-c6c4728542ec",
+"label_key": "SYN-010-05-EU-nl-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "d6eb95fd-ee09-501a-aadd-dd6dc834818c",
+"label_key": "SYN-010-05-KR-ko-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b672ca65-6bdf-5e29-a34b-b9557e668cee",
+"label_key": "SYN-010-05-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "b81a3e84-b221-5691-a62f-b613b3334234",
+"label_key": "SYN-011-00-EU-de-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "30c681cf-9a53-590f-a142-dc205faa351e",
+"label_key": "SYN-011-00-EU-fr-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "7434aceb-4c11-577f-a66d-bb274f377dc1",
+"label_key": "SYN-011-00-EU-fr-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "43c1fc87-5bad-59e5-9355-7dbfd46d5b2b",
+"label_key": "SYN-011-00-KR-ko-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a6bb0374-3a59-57dc-8223-5683825ef69c",
+"label_key": "SYN-011-01-EU-de-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "33cb1690-a2ce-526d-b585-2849307f2ce4",
+"label_key": "SYN-011-01-EU-es-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6a65f165-09a8-50da-9c81-d3f8d46445a7",
+"label_key": "SYN-011-01-KR-ko-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "db61eaed-763b-583c-be6c-0e39fc70ffaf",
+"label_key": "SYN-011-02-EU-fr-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "6d454da3-c663-58ae-aaaf-836570c6b0e0",
+"label_key": "SYN-011-02-EU-it-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "71523c86-5c14-50f8-8ae5-e9ec0110ee33",
+"label_key": "SYN-011-02-US-en-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "d81a14c4-8626-5b15-82a7-738c39e9ba66",
+"label_key": "SYN-011-02-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "3eb1c9ed-2965-5d59-98a9-c09f79e87a9b",
+"label_key": "SYN-011-03-CN-zh-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fdd8cbbc-374f-5335-b940-8659887f9705",
+"label_key": "SYN-011-03-EU-nl-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "3a81d917-aa26-5525-992e-73bd76bf9398",
+"label_key": "SYN-011-03-EU-pt-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c76ec4da-a4bf-52f0-8b29-6545dc2d0cbd",
+"label_key": "SYN-011-03-KR-ko-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "1862eb05-f7ed-542b-bf71-73a952e60f3c",
+"label_key": "SYN-011-04-EU-it-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "30d03c9c-60cf-526f-9808-e8927cb77d95",
+"label_key": "SYN-011-04-JP-ja-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "0738b786-4e76-5bac-85b5-4d79385ab8be",
+"label_key": "SYN-011-04-JP-ja-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "564d2320-e7c7-5ac8-9e3c-20874e4051af",
+"label_key": "SYN-011-04-US-en-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "888820c8-c188-5763-b946-efd165826189",
+"label_key": "SYN-011-05-EU-fr-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "75f69181-48f9-55c3-9e01-0f7602d8ea2f",
+"label_key": "SYN-011-05-EU-pt-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ba7740cd-b238-5ec4-b81a-dd917b9a5695",
+"label_key": "SYN-011-05-JP-ja-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "8c93b5f2-23b7-5cf0-bbb3-74524033504f",
+"label_key": "SYN-011-05-KR-ko-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b7bfdbf6-8b28-52a5-8bf8-158369648653",
+"label_key": "SYN-012-00-EU-es-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c1e77eb9-2819-5aea-a81b-d93c6ce0f5fb",
+"label_key": "SYN-012-00-EU-pt-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a540a996-2a04-5651-8455-ff76490052c3",
+"label_key": "SYN-012-00-JP-ja-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "cb6fd104-0901-5235-a4fd-b09d85a1d796",
+"label_key": "SYN-012-00-US-en-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "e4b6fd90-d853-577d-a9a0-bb54a763741f",
+"label_key": "SYN-012-00-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "cd858224-6716-5ed4-8bfb-ffc100829404",
+"label_key": "SYN-012-00-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "25efdffc-343a-58c6-ba3d-cc67c497220f",
+"label_key": "SYN-012-01-EU-nl-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3608ce29-82d8-52c2-aba2-c38838f79eca",
+"label_key": "SYN-012-01-EU-pt-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "73a4a1c2-5d8a-55f0-b135-3884a1977e97",
+"label_key": "SYN-012-01-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "b7bcca5f-324a-512a-9298-7a729d41c3fe",
+"label_key": "SYN-012-02-EU-pt-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "3f9fc597-418c-5f56-b9c1-5935faaab826",
+"label_key": "SYN-012-02-KR-ko-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "3247904f-2fd1-58c8-886d-199d7d960a97",
+"label_key": "SYN-012-02-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "899ef273-2d55-5608-b43a-6a3fed19d190",
+"label_key": "SYN-012-03-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f0c2ad47-8947-53a7-a158-8898960304a5",
+"label_key": "SYN-012-03-JP-ja-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "886c4d77-91e9-57e1-80a3-574b7df7810d",
+"label_key": "SYN-012-03-US-en-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6d3c0fb9-dfdc-5a27-a2cb-3c96f5723098",
+"label_key": "SYN-012-04-CN-zh-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "7cca853b-31d1-5bc2-8811-41350cf666b4",
+"label_key": "SYN-012-04-EU-de-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "e13fe228-cc15-5088-a1d7-c3e2a392d226",
+"label_key": "SYN-012-04-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "0db8cbdc-b7de-5f3d-9a18-9293fdbacc3b",
+"label_key": "SYN-012-05-EU-de-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "374433f5-958e-545a-b4a0-1629c43ca2e5",
+"label_key": "SYN-012-05-EU-es-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "6a93cd88-57cf-51aa-8094-8d233d4b7562",
+"label_key": "SYN-012-05-KR-ko-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "2b8ac078-78a1-5a6e-a969-cc7f42a69048",
+"label_key": "SYN-013-01-EU-es-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b2975f03-92a1-59b4-b2d3-d8ce496adac0",
+"label_key": "SYN-013-01-EU-it-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "ca4ce3fa-e17d-55c5-b38d-9d12fb7e2f80",
+"label_key": "SYN-013-01-JP-ja-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9d9675ca-0069-5e67-a8a1-0c134c9c0449",
+"label_key": "SYN-013-01-JP-ja-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "fa702631-8176-58a4-9d14-fb243a13fa3e",
+"label_key": "SYN-013-02-CN-zh-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b607939f-411c-5653-be32-cbd0cf0d0cea",
+"label_key": "SYN-013-02-CN-zh-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9944d203-9a9c-5159-a3ca-a42983b65069",
+"label_key": "SYN-013-02-EU-nl-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "8eea8aa4-6453-56f0-9e46-212075d4a88e",
+"label_key": "SYN-013-02-EU-pt-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3a55b343-556a-594f-b716-057ce2926d14",
+"label_key": "SYN-013-02-JP-ja-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7879a18d-16bf-582a-b657-c0aac29936e9",
+"label_key": "SYN-013-02-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "d77a08a7-987a-55d2-b29e-0945eeb33b0e",
+"label_key": "SYN-013-03-EU-fr-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "27c0c639-1e3e-5374-bd8a-94bb31f695d4",
+"label_key": "SYN-013-04-JP-ja-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "eeeffb39-7580-50d7-a72c-9a3278e50fd4",
+"label_key": "SYN-013-04-KR-ko-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "b38c77bb-67b5-5380-9efc-ad0dcbcc0177",
+"label_key": "SYN-013-05-EU-de-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "3eecb1f3-ba26-5ec9-9ce4-bbc0ca827d3b",
+"label_key": "SYN-013-05-EU-de-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5f242b66-c3d0-5128-839d-81b0456ab597",
+"label_key": "SYN-013-05-EU-it-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1a8f676e-ccb4-5d9d-97e2-f6885eaba999",
+"label_key": "SYN-013-05-EU-it-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "05a86cae-247c-5d53-9591-1cf54322a71d",
+"label_key": "SYN-013-05-KR-ko-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e58389ca-ef96-5e2c-93d7-052b996da644",
+"label_key": "SYN-014-00-CN-zh-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "81008174-f884-5c0c-bfc9-aac9cf24257d",
+"label_key": "SYN-014-00-EU-it-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ef3c571a-ca8c-5458-a332-e4946c341cf1",
+"label_key": "SYN-014-00-EU-nl-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "088ee929-a6d3-5dca-95a5-f74306ad6cbc",
+"label_key": "SYN-014-01-CN-zh-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b23f21de-4535-5f9f-91c9-1beaeaf8ea03",
+"label_key": "SYN-014-01-EU-es-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "c74802e4-bf19-5c9e-9666-9258617c706d",
+"label_key": "SYN-014-01-EU-fr-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c5f61bff-f073-5f6f-9811-9754bfbc5767",
+"label_key": "SYN-014-02-EU-de-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5763d824-c5fa-5f1e-ae61-38a8f1020367",
+"label_key": "SYN-014-02-EU-it-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "ca7ecbed-2299-5f71-81f3-d88db48f6891",
+"label_key": "SYN-014-02-KR-ko-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "2de97ba4-66d8-594f-bf1c-197cb2c853ac",
+"label_key": "SYN-014-02-US-en-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "cd2c49b3-d95a-57df-a520-4f55b49e2c50",
+"label_key": "SYN-014-03-EU-de-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c68e3076-5983-5dd7-aa2b-677129a0c117",
+"label_key": "SYN-015-00-EU-de-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "e171de9b-9b86-5553-9c60-5c3276cb4702",
+"label_key": "SYN-015-00-EU-de-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "98f51927-2728-5530-8815-de503212833e",
+"label_key": "SYN-015-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "0816e027-3626-51f1-95fe-3cf47dba5c8f",
+"label_key": "SYN-015-00-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "c7631900-b052-5978-b170-4dc94aa32b35",
+"label_key": "SYN-015-01-EU-de-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a28e1bdc-6a1f-5129-93b1-ea5224390f03",
+"label_key": "SYN-015-01-JP-ja-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "72a0e184-01c9-5189-8d82-473bc9ffeb2e",
+"label_key": "SYN-015-02-CN-zh-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1f945135-6940-567f-bb4a-02d1f329487b",
+"label_key": "SYN-015-02-CN-zh-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "84721959-762a-5684-9152-7caa98ca6fcf",
+"label_key": "SYN-015-02-EU-de-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "0f474565-3d19-50dc-b98b-f1be55dbc7ed",
+"label_key": "SYN-015-02-EU-it-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e66135bd-42a2-5172-bdcd-598745f071fd",
+"label_key": "SYN-015-02-EU-nl-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7e2c371e-436a-570f-a8a6-70f2b94e04a4",
+"label_key": "SYN-015-03-CN-zh-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ad46660b-9233-5b5a-96b3-d9706d7de4d2",
+"label_key": "SYN-015-03-EU-it-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "878a0a6c-661f-5fb5-86cb-ca83ae79ef2a",
+"label_key": "SYN-015-03-EU-nl-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "0d69052f-b1f9-55e8-9127-cd47b8aed9b2",
+"label_key": "SYN-015-03-EU-pt-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "be0c3899-a706-50ab-9718-0497ac0b9de7",
+"label_key": "SYN-016-00-CN-zh-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "57054e4b-a963-52c0-ac87-bd0d3db91037",
+"label_key": "SYN-016-00-EU-de-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "0349df61-2ab4-5ecb-af70-76f832416d65",
+"label_key": "SYN-016-00-EU-es-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "4af7c393-71ba-50f8-ab6e-8bf912d64a14",
+"label_key": "SYN-016-00-EU-fr-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f5ee66dc-d3ce-5338-87a2-dd1b7b8763eb",
+"label_key": "SYN-016-01-EU-nl-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "f0d7560b-ff06-5eb7-ba85-7a461414ede1",
+"label_key": "SYN-016-02-CN-zh-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "c64130f9-3068-58fd-95a2-8c3ea0689e21",
+"label_key": "SYN-016-02-EU-es-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "5c9d0157-9be1-5da7-894b-4bbeda397456",
+"label_key": "SYN-016-02-EU-it-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "2fe274d8-5e09-5007-8d6d-5f55dc7dbd3e",
+"label_key": "SYN-016-02-EU-pt-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "e2a225e3-32f3-5985-9826-986cc8e146a4",
+"label_key": "SYN-016-03-EU-de-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "01bc1c70-1bfe-53c8-a6fa-b732c1142eed",
+"label_key": "SYN-016-03-EU-es-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "419c8fb5-5af1-5414-b41a-c89ed19b1a75",
+"label_key": "SYN-016-03-EU-nl-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "53ead9eb-409b-5f49-b919-dfd912b54c4c",
+"label_key": "SYN-016-03-KR-ko-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "91f1b925-9fa5-534a-83e6-71a0d1d7098d",
+"label_key": "SYN-016-03-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "cb26a401-75ca-5047-9281-0be799dca013",
+"label_key": "SYN-016-04-CN-zh-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "275254d5-0637-5312-88a1-041c514c3090",
+"label_key": "SYN-016-04-EU-fr-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "026479ec-d9d8-5723-8b03-8a42f465017f",
+"label_key": "SYN-016-04-KR-ko-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a09216a3-8ab5-5a68-a604-e123f521c5f3",
+"label_key": "SYN-017-00-EU-de-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "45cf54d5-53a5-54fa-abc9-1ba004da6fe2",
+"label_key": "SYN-017-00-EU-de-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "679b8b51-1d7c-5e08-a1dc-5b11f6f42a9f",
+"label_key": "SYN-017-00-EU-de-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "069911e6-20b7-54e5-b967-dc8abbe9996e",
+"label_key": "SYN-017-00-EU-pt-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8b20b98c-202e-5369-81ef-4dd746e6b9d6",
+"label_key": "SYN-017-00-KR-ko-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "967f0324-6988-5eb7-98b2-311394c9c062",
+"label_key": "SYN-017-01-CN-zh-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "22ed69f8-7eb3-5981-8174-1304f3c9f02a",
+"label_key": "SYN-017-01-EU-fr-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "0e69183d-d27f-51e0-92bf-dd19074779cf",
+"label_key": "SYN-017-01-EU-it-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "c2e046a6-41aa-56dc-a29e-6ce9d80fa7fd",
+"label_key": "SYN-017-01-JP-ja-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "1873d8bd-4506-58ef-98a9-0613004da292",
+"label_key": "SYN-017-01-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "0e797c25-788e-5d5a-9f11-c68b957fa11e",
+"label_key": "SYN-017-02-EU-de-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8c2ac7cf-be37-5f6c-9a0f-3c3748792b0f",
+"label_key": "SYN-017-02-EU-fr-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "af200168-776b-5c0b-8eb4-0c75ccc4fc04",
+"label_key": "SYN-017-02-EU-it-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "9461ed28-72a1-56b2-a550-39f5e386e579",
+"label_key": "SYN-017-02-EU-it-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6f52afbb-6119-5d44-b90a-5450337b7f3d",
+"label_key": "SYN-017-02-EU-nl-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5de3b059-00bb-58d4-9d9b-c221a8441cfd",
+"label_key": "SYN-017-02-EU-nl-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "e6d7a45c-6be1-5a8f-9bd6-6b033647ad70",
+"label_key": "SYN-017-02-EU-pt-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "c2ca8f52-edf2-5abe-a7fe-77803e36eea2",
+"label_key": "SYN-017-02-KR-ko-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c2735cf5-2fab-573d-84d7-bac42bfc814d",
+"label_key": "SYN-017-02-KR-ko-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "255b1f05-d166-5e4f-9073-f1bd9ec6081f",
+"label_key": "SYN-017-03-EU-de-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9463b50a-1d07-52a2-a463-f4bf27c65553",
+"label_key": "SYN-017-03-EU-fr-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3f221ccd-6562-5ed4-bec2-3ae97fa8dc48",
+"label_key": "SYN-017-03-EU-it-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a5b12c4a-53cc-5050-bc3a-016a2e2517a7",
+"label_key": "SYN-017-03-EU-nl-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "8d41a009-a71f-5d86-b935-c71cd7bc4ac5",
+"label_key": "SYN-017-03-JP-ja-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ae5af6b0-ab1f-5c10-87aa-f2bcf97e5065",
+"label_key": "SYN-017-03-KR-ko-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6bd3f412-818b-5ff0-87e4-a1ec1d1bc344",
+"label_key": "SYN-017-03-US-en-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "f23135cd-f1cf-5635-86d7-b1c6fedd00f9",
+"label_key": "SYN-017-04-CN-zh-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "0e9c9bb6-fce7-5c12-b085-9258dc8241ee",
+"label_key": "SYN-017-04-EU-fr-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5e37d708-75a7-5505-bd0d-83113a44ab25",
+"label_key": "SYN-018-00-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "1a97df11-f9ed-5e7a-9784-a4da398a2bad",
+"label_key": "SYN-018-00-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "01ca7407-a556-5404-b613-d3ba3262e03b",
+"label_key": "SYN-018-01-EU-de-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "25355749-b11d-5370-811f-a272e8d480fc",
+"label_key": "SYN-018-01-EU-de-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "02e0f5db-3672-5424-ba3e-06ee6e0ef8aa",
+"label_key": "SYN-018-01-EU-fr-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "71ea75e7-1c55-5014-bc8e-a5012d90b726",
+"label_key": "SYN-018-01-EU-pt-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "3f13e75d-c14f-586b-accd-7a0a2b4a184f",
+"label_key": "SYN-018-01-JP-ja-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fab40f21-0da1-543c-bfdb-a260f41d7147",
+"label_key": "SYN-018-01-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "f9429e5a-2733-5afb-a487-a5bf3aba6680",
+"label_key": "SYN-018-02-EU-de-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "b5059d72-bd72-5664-ae2b-2679230f4f09",
+"label_key": "SYN-018-02-US-en-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ebab8023-72ee-5957-a95c-f611e7bbbf75",
+"label_key": "SYN-018-02-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "01877849-0108-5480-a4b3-4bf4223c1d81",
+"label_key": "SYN-018-03-EU-de-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "56691328-6bb3-5ccb-9e98-87fc368445c5",
+"label_key": "SYN-018-03-EU-es-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "38966e11-78a1-5d04-b342-2ff6f13cde12",
+"label_key": "SYN-018-03-EU-fr-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7d86121e-b920-5222-b52f-87d4473d6b19",
+"label_key": "SYN-018-03-EU-nl-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "812a2bef-70d1-5cf5-9615-aaf95b7b0185",
+"label_key": "SYN-018-03-KR-ko-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f7d7601d-ae19-5f86-b963-6b408903c11f",
+"label_key": "SYN-018-03-KR-ko-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "9f2b403d-fdc2-5767-bec3-3749a45cf9a5",
+"label_key": "SYN-019-00-CN-zh-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "43a00b90-2139-50ab-b184-91b1c282076e",
+"label_key": "SYN-019-00-EU-es-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5eb5dace-0516-5608-9b01-f835bff5327d",
+"label_key": "SYN-019-00-EU-fr-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a2964c9e-8938-576c-b25b-a8478044321d",
+"label_key": "SYN-019-00-KR-ko-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "374eef2e-b13b-5d42-a798-e1538318bc14",
+"label_key": "SYN-019-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "7b8fcc46-bf72-5e50-aa08-334000e9e73d",
+"label_key": "SYN-019-00-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "fab3cb75-a349-531e-a9be-5208996c6bed",
+"label_key": "SYN-019-01-CN-zh-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e791b60d-4e57-589f-926e-00714197e72d",
+"label_key": "SYN-019-01-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1a2f8be1-18dc-51ec-929e-f6974ae77f84",
+"label_key": "SYN-019-01-JP-ja-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "7947f357-4c5a-5c02-a92d-b7174ad97db3",
+"label_key": "SYN-019-01-US-en-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e7c40056-ddb5-5c32-8196-286ab1075660",
+"label_key": "SYN-019-02-EU-nl-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "96b6105b-8f0b-5281-9e3d-49c169fc3eab",
+"label_key": "SYN-019-03-EU-es-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b4b9efde-66de-5a97-b447-e323a9a86506",
+"label_key": "SYN-019-03-EU-fr-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8951e2ee-7734-53f3-bfb8-8023e883ab40",
+"label_key": "SYN-019-03-EU-it-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "894cb4f2-333c-57b2-ab98-c6d60c9079de",
+"label_key": "SYN-019-03-EU-nl-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ad969d08-af69-5e0c-97b7-470710e97482",
+"label_key": "SYN-019-03-JP-ja-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "bb0f9867-4f9f-574f-b3ea-24971c880f48",
+"label_key": "SYN-020-00-CN-zh-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c9f90016-5700-50ed-b217-bb148eb900d0",
+"label_key": "SYN-020-00-EU-it-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fa269735-a48d-5401-97e6-0454a7139e2c",
+"label_key": "SYN-020-00-EU-it-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c67221d0-c226-5020-ae5c-66f7a7b1c35e",
+"label_key": "SYN-020-00-EU-nl-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "0100433f-e615-582b-9af4-329d5a035c94",
+"label_key": "SYN-020-00-JP-ja-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "59b9188b-1450-5c76-8b2e-d350f3fe41c5",
+"label_key": "SYN-020-01-EU-de-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "2f56b787-80f0-5684-a413-4206e147d6dd",
+"label_key": "SYN-020-01-EU-es-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a2c19fd2-9350-5918-8fbc-85ddc80899ea",
+"label_key": "SYN-020-01-EU-nl-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "d82a03dd-929a-51d7-971d-7a3cc26faabf",
+"label_key": "SYN-020-01-EU-pt-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "e608e948-3fc5-59a3-99f6-254611375a4d",
+"label_key": "SYN-020-01-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "c82bf40f-f23a-5666-822f-7bc595e4f710",
+"label_key": "SYN-020-01-US-en-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "97ea7139-c0db-5fc2-a4e3-d59349381d26",
+"label_key": "SYN-020-02-CN-zh-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "5ea721b9-fc72-5232-bd28-17b65d40f947",
+"label_key": "SYN-020-02-EU-es-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7a4c5ff8-2887-59df-88b3-278d0ae00432",
+"label_key": "SYN-020-02-EU-es-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "6c733065-f7d9-5d62-aaf4-91f331151401",
+"label_key": "SYN-020-02-EU-it-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "3ca6fd7f-cdda-56f1-97fe-a542aff24a96",
+"label_key": "SYN-021-00-EU-nl-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ec167caa-46d1-510a-9288-dd53b0056933",
+"label_key": "SYN-021-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "cbc625fd-3965-5451-85af-b85d3bb25528",
+"label_key": "SYN-021-00-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "d23a4680-ea46-5aae-a77b-0f50c6119c0d",
+"label_key": "SYN-021-01-EU-nl-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "fb5cf99b-0ffa-5e9f-be13-47207b0f8c65",
+"label_key": "SYN-021-01-JP-ja-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1fe1a755-6b0f-5ca1-bc27-6ca94b728b86",
+"label_key": "SYN-021-02-EU-it-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f0196167-422a-5d7a-995e-0070baa3622e",
+"label_key": "SYN-021-02-US-en-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "8f6ef32d-3b7c-5396-b288-ead0481268a8",
+"label_key": "SYN-021-03-CN-zh-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6f282c42-2f4e-5e92-8515-8ca829fee38e",
+"label_key": "SYN-021-03-EU-fr-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "14ef60c4-004c-5cfc-9ec0-43695b01fb5d",
+"label_key": "SYN-022-00-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "f6ac6a15-ac20-50cc-aeef-f128b5083a0b",
+"label_key": "SYN-022-01-EU-de-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e16b6235-33f1-50a1-9bf7-87f8cb3a2fea",
+"label_key": "SYN-022-01-EU-de-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "de9a860a-7490-5398-8103-df03f33fff41",
+"label_key": "SYN-022-01-EU-es-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3d298ac5-34f1-560d-969b-f1e903d81ea9",
+"label_key": "SYN-022-01-EU-it-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c479fb63-41e2-5da2-ab6e-c9b999b200a8",
+"label_key": "SYN-022-02-EU-es-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "e4d9f3d7-3797-56cb-8b8a-d83634888f23",
+"label_key": "SYN-022-02-EU-nl-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b1b8e22d-8b7f-567b-9a36-2665d47b7c95",
+"label_key": "SYN-022-02-EU-nl-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "9c55cc7c-a601-5fd9-b2fc-62f9bf19d410",
+"label_key": "SYN-023-01-EU-nl-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ec387019-17a5-5eb0-834b-adcd725615db",
+"label_key": "SYN-023-01-EU-nl-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "81a7fe32-9440-52b1-86ed-9f7f74c8bbf6",
+"label_key": "SYN-023-01-JP-ja-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "1924a461-1637-5696-8f28-ea1531eedad3",
+"label_key": "SYN-023-02-EU-es-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "9ce6c532-dcbb-5d00-90c2-5c90c15c7040",
+"label_key": "SYN-023-02-EU-pt-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "c89cd9e6-97b1-53be-92de-c5f56b5e7925",
+"label_key": "SYN-023-02-KR-ko-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "adbf1111-3d41-59f4-bbe2-de7b60f5676a",
+"label_key": "SYN-023-03-EU-de-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "5264c555-cd83-5833-80de-18c49f31c536",
+"label_key": "SYN-023-03-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "03067a84-eca2-536c-9a1c-cf062886bc64",
+"label_key": "SYN-023-03-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "02b488c6-9241-5de4-bf5e-48b4bfb5597c",
+"label_key": "SYN-024-00-CN-zh-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "8a56f4e5-8c94-5b8e-8de6-bf36d95e1408",
+"label_key": "SYN-024-01-JP-ja-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "da6d4444-9d4e-5e24-922f-1908c5a05285",
+"label_key": "SYN-024-01-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "ed4b450e-e944-5834-828d-6d9de0c28cfd",
+"label_key": "SYN-024-02-EU-de-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "fbf671bc-3244-58db-85e8-c469c91ad44e",
+"label_key": "SYN-024-03-CN-zh-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "49981714-96f5-5ef8-a51b-b86b97c08d23",
+"label_key": "SYN-024-03-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "d6978307-6aba-587c-bdee-45635f8c8e4a",
+"label_key": "SYN-024-03-EU-fr-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "18053ea7-652d-5222-bf6a-1661e2ba17e7",
+"label_key": "SYN-024-03-EU-fr-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "f33de211-a485-589a-a492-850194663d54",
+"label_key": "SYN-024-03-EU-it-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "08bb2f25-4a1b-5453-9cdd-d3037ebcba1c",
+"label_key": "SYN-024-03-JP-ja-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "721cdfcd-f144-5c0e-8d3f-10bffc07e821",
+"label_key": "SYN-025-00-EU-de-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "c27f5de9-b7cd-5bc1-bedc-56fc32dd4c51",
+"label_key": "SYN-025-00-EU-it-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "30759bcf-fa58-5cd7-af01-3470f0c37b25",
+"label_key": "SYN-025-00-EU-pt-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fd72a85a-4da2-5f61-9616-b17af1123869",
+"label_key": "SYN-025-01-CN-zh-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1890e8ab-91b7-5aaa-874b-85288f1ef376",
+"label_key": "SYN-025-02-CN-zh-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "562f3f74-05bf-5891-89e9-820ba4aaf9cc",
+"label_key": "SYN-025-02-EU-de-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8fc9791a-f0b7-5c95-bde8-9b4db83192aa",
+"label_key": "SYN-025-02-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "ddd9c5b6-da14-51b3-b8b5-99fb52d7b4c6",
+"label_key": "SYN-025-03-CN-zh-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "b481ece6-9940-50a7-96e8-42a0ed72d4bf",
+"label_key": "SYN-025-03-CN-zh-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "484e421f-99e6-5d48-9561-9bdc4e2d45a9",
+"label_key": "SYN-025-03-EU-es-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "71ec8b36-2078-50ee-94dc-772772df3e34",
+"label_key": "SYN-025-03-EU-fr-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "16e07534-e316-5dc5-949d-8cf637b34d18",
+"label_key": "SYN-025-03-EU-it-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "b3e69231-e610-5245-84a1-3ebf3086ffe5",
+"label_key": "SYN-025-03-EU-pt-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "d33b0974-0412-532a-a3a9-f1744ba33e1d",
+"label_key": "SYN-025-03-KR-ko-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "439dea01-c5f4-5659-9a62-ff910399356d",
+"label_key": "SYN-025-03-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "54b54288-c626-5c69-9038-ead00556ee33",
+"label_key": "SYN-026-00-EU-pt-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a63feee8-bfcc-5bce-b1d7-10365df94b0c",
+"label_key": "SYN-026-00-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "87797024-6df5-52ce-b682-105561bfbd8b",
+"label_key": "SYN-026-01-CN-zh-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ab6baa9d-5f49-5454-8bd0-81d7bc9ae1d1",
+"label_key": "SYN-026-01-EU-it-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "dd07bb45-375a-515e-b1d5-add2103b109d",
+"label_key": "SYN-026-01-EU-pt-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a75e77af-ee04-5d16-99e6-f98c451b5e1c",
+"label_key": "SYN-026-01-US-en-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "75995d24-cfbe-53d5-bf2f-3e517e0fe722",
+"label_key": "SYN-026-02-EU-nl-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "06e73c08-6331-5035-b49e-e9921a2ec0ec",
+"label_key": "SYN-026-02-KR-ko-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "58d17bae-fa2d-50f7-b8ac-63498560ea80",
+"label_key": "SYN-026-02-KR-ko-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "90eef900-4ceb-5b56-bc72-16b132c8bca2",
+"label_key": "SYN-026-03-EU-pt-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b65fd6a8-27ec-585d-8c00-a64f0ee3eb4c",
+"label_key": "SYN-026-03-KR-ko-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1d14e82d-655b-5095-88d2-7366d5551d34",
+"label_key": "SYN-026-03-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "60370586-3897-5a1e-9e75-9b14cdf71dcc",
+"label_key": "SYN-027-00-CN-zh-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "817362b5-1868-526b-ab63-ba3b896a4c19",
+"label_key": "SYN-027-00-EU-es-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "050f0fc3-80d9-5c92-b94c-5fc220e5b030",
+"label_key": "SYN-027-00-EU-fr-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b179e868-763f-5e03-a7dc-bf0523a94f45",
+"label_key": "SYN-027-00-JP-ja-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b8104503-7cf4-5bd4-84ff-87a6365dc040",
+"label_key": "SYN-027-00-US-en-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9ca58814-b78a-524c-ad1f-47bab0fa039d",
+"label_key": "SYN-027-01-EU-fr-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e4010572-4b62-51d2-bce3-84d810622487",
+"label_key": "SYN-027-01-US-en-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b849d6f6-05c4-5ecf-8540-6ca1b455137b",
+"label_key": "SYN-027-02-CN-zh-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "963b9f0c-d23c-58d7-b122-586c48aa47d7",
+"label_key": "SYN-028-00-EU-es-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "d8cb4ce7-1fd8-511b-b569-3c893de6be16",
+"label_key": "SYN-028-00-EU-it-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "17ba3bb6-b041-5d26-9083-b3f71fadb131",
+"label_key": "SYN-028-00-EU-nl-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "fc6ba856-2a86-515d-86e9-af8323e50e10",
+"label_key": "SYN-028-01-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f85428f1-a6b2-53da-a094-675e2699d60e",
+"label_key": "SYN-028-01-KR-ko-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "5cd4d3cf-e587-51c9-b37d-19e2c8dab9a6",
+"label_key": "SYN-028-02-CN-zh-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "721d1aa4-0ea6-5bfe-90c3-1fa08fd17207",
+"label_key": "SYN-028-02-EU-de-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "9a3ac848-2d2f-50d4-9bc6-0c6594832a9c",
+"label_key": "SYN-028-02-EU-fr-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9db209fd-844f-59ba-8265-a7bb38866adc",
+"label_key": "SYN-028-02-KR-ko-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "9d9974a8-1803-5ef4-87b7-3ea46b300ff1",
+"label_key": "SYN-028-02-KR-ko-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "11ff2fc4-b912-5299-b998-ffca09e70241",
+"label_key": "SYN-028-03-CN-zh-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "1943ca52-c757-5d3e-94ba-b787c1b5614d",
+"label_key": "SYN-028-03-EU-de-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "33ce4c3d-c576-5f20-97b6-70a9354c79f5",
+"label_key": "SYN-028-04-CN-zh-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "71f718ea-1cbf-5972-93e4-bf9b7f5bd235",
+"label_key": "SYN-028-04-EU-fr-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fce0abf8-e97b-56d5-8a1b-301a5502b570",
+"label_key": "SYN-028-04-JP-ja-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "5edfd70e-6a20-50e2-bcb4-352500b47dc7",
+"label_key": "SYN-028-04-KR-ko-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f1d64a32-b491-57f5-9835-1b0e01fc8378",
+"label_key": "SYN-028-05-EU-nl-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "fcb93279-2749-52c2-af75-6863f2ab0e4c",
+"label_key": "SYN-028-05-EU-pt-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "f69b9a6b-fcdb-5955-97f1-e87a6ac11188",
+"label_key": "SYN-029-00-EU-nl-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "d701b2de-b88f-550b-8805-2e954883eafc",
+"label_key": "SYN-029-00-EU-pt-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "f42a7fb4-1d88-5100-84d0-dbd6958819f0",
+"label_key": "SYN-029-00-KR-ko-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "c13db648-4b2d-59f1-8483-4b39acd02873",
+"label_key": "SYN-029-00-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "67cd7324-2f39-520e-a92e-2b6cb43a5d0a",
+"label_key": "SYN-029-01-CN-zh-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "dc38137a-1653-5890-96b4-5aebc23c4667",
+"label_key": "SYN-029-02-EU-nl-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "14006ef0-730b-5996-851d-e45ab2c3a4d5",
+"label_key": "SYN-029-03-EU-es-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "82edeaba-5727-59c9-a531-fdca9ad940c4",
+"label_key": "SYN-029-03-EU-es-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "46c17341-7ba0-5386-bec8-1a85e1814235",
+"label_key": "SYN-029-03-EU-it-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "98b9998d-0e22-5850-9316-c02391cb8041",
+"label_key": "SYN-029-04-EU-nl-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "cdf6e9c1-bd8d-5dbd-b6ce-aa7894778678",
+"label_key": "SYN-030-00-EU-es-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "87fc0c7d-4c36-5289-95db-2bdee9033e3a",
+"label_key": "SYN-030-00-EU-fr-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "12c7c426-ccbd-5cf8-a41e-2af97a9d1bfd",
+"label_key": "SYN-030-00-EU-nl-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "58e0d661-5209-5d55-8fc9-2d505a76058f",
+"label_key": "SYN-030-00-KR-ko-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "065ad354-51d2-573f-97a9-82466982dce2",
+"label_key": "SYN-030-00-US-en-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "13fa97fa-22c2-5634-bdef-44ea7e46e4fa",
+"label_key": "SYN-030-00-US-en-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "65c6d6e6-7293-52de-97d5-b160e99d7439",
+"label_key": "SYN-030-01-EU-es-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "560b17e0-7752-52c9-80ab-13d9f0116827",
+"label_key": "SYN-030-01-EU-fr-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7784546f-fb3b-5ecf-94fa-3f134ce0ffde",
+"label_key": "SYN-030-01-EU-it-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "08667c29-a46f-5449-864c-184d0fd1651c",
+"label_key": "SYN-030-01-EU-it-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "bad8295d-c453-5bc7-89a1-fb20a3318d3c",
+"label_key": "SYN-030-02-EU-es-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8bc16549-5e34-59bd-ae91-936fd50cc702",
+"label_key": "SYN-030-02-KR-ko-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9422d361-a2ed-5a61-aa9d-d725bb0d7138",
+"label_key": "SYN-030-02-US-en-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "e47261a1-cd44-5d1f-ba58-2d2f29d05051",
+"label_key": "SYN-030-03-EU-de-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "35b356d8-b03c-5ab6-856a-2f2ed2cdd6e0",
+"label_key": "SYN-030-03-EU-fr-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7e62b186-01b9-5b12-83d9-e52bec5aed91",
+"label_key": "SYN-030-03-EU-it-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "f342fb36-a859-5ad3-b049-e60a6abc2a65",
+"label_key": "SYN-030-03-EU-nl-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a6d85ffb-c4af-51c8-b1ce-8511d3b10b0d",
+"label_key": "SYN-030-03-EU-pt-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "99fc9ba4-66e6-5824-9daa-95e2567fa118",
+"label_key": "SYN-030-04-CN-zh-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "fd2b654e-64a1-527f-b6a8-346f7ce99d6c",
+"label_key": "SYN-030-04-CN-zh-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "acdd2b51-f7cf-546f-9401-640c04b51a75",
+"label_key": "SYN-030-04-EU-es-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "464b6d08-19b7-5657-9d1d-84de52968308",
+"label_key": "SYN-030-04-EU-fr-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1ac034b7-10dd-5326-8497-4a0ae90d01c4",
+"label_key": "SYN-030-04-EU-it-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "b6d02755-f4a4-5993-b871-4ddac6e63256",
+"label_key": "SYN-030-04-EU-nl-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b9067fc9-3b58-50bd-a036-b067964c5fb4",
+"label_key": "SYN-030-04-EU-nl-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3802c0ba-0383-5810-bd52-00842814fbc1",
+"label_key": "SYN-030-04-KR-ko-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "2cea71f5-22e8-538a-b8a2-e433736413c9",
+"label_key": "SYN-030-04-US-en-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "6754b9c4-ca91-5686-a898-cf11142d7bc8",
+"label_key": "SYN-030-05-CN-zh-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "60cdbda2-7b8b-5103-a938-86a0bb8dbd29",
+"label_key": "SYN-030-05-EU-es-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "95dab065-cabe-56f9-888f-f65d85cad59d",
+"label_key": "SYN-031-00-EU-de-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "6524865e-e846-5f46-bc3b-3fa658e3eb4b",
+"label_key": "SYN-031-00-EU-it-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "93d360d1-16f2-58cb-91a1-ac11ce8fb710",
+"label_key": "SYN-031-01-CN-zh-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3e9b908d-c4a7-541f-afa0-01b99dc8b617",
+"label_key": "SYN-031-01-EU-es-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "9c9877eb-2e81-5807-a357-5f061ad4a13f",
+"label_key": "SYN-031-01-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "85476a00-3208-5231-a667-dff59c668324",
+"label_key": "SYN-031-02-EU-de-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "457f31c6-db6f-5cc7-9798-25bddbcc750f",
+"label_key": "SYN-031-02-EU-pt-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "820df2b5-5912-5016-92c5-c83c57a7e532",
+"label_key": "SYN-031-02-KR-ko-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "2493bd80-c785-5470-b7f1-b4e9a724c676",
+"label_key": "SYN-031-02-KR-ko-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "02d9a2c9-7750-52e5-8e74-97a76fd2c27e",
+"label_key": "SYN-031-02-US-en-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "403fa2f0-f32a-50bb-a52d-cdc09b09a6c9",
+"label_key": "SYN-032-00-EU-it-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "8082b94b-2a38-5560-b895-291aa2de3efb",
+"label_key": "SYN-032-00-EU-nl-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "039d7469-481c-5bdb-a946-df9c31b22fbc",
+"label_key": "SYN-032-00-EU-pt-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "86865e5a-60d3-5965-9a3b-27d6eba79375",
+"label_key": "SYN-032-00-US-en-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "11a78014-b35a-581c-a308-dae1fc0e42e4",
+"label_key": "SYN-032-01-EU-pt-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7ce73dd0-d1c5-5336-aad8-ef15a6b9051b",
+"label_key": "SYN-032-01-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "27b48b05-1264-5313-a42b-d74279aedc06",
+"label_key": "SYN-032-01-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "5cefbc5e-b582-5f8d-8cff-89814acfe338",
+"label_key": "SYN-032-02-EU-nl-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "7f20a67a-8beb-5bd8-a643-f619af49b425",
+"label_key": "SYN-032-02-KR-ko-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "97a361bd-0049-537c-b921-5ace441f2b06",
+"label_key": "SYN-033-00-EU-de-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "9fb79eba-6f3a-5be9-9498-858e03ecdb5f",
+"label_key": "SYN-033-00-EU-nl-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "24ffbfa5-d5ea-572b-9847-8aac27179816",
+"label_key": "SYN-033-00-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "42d9bb98-a73e-5c04-95b8-38880c0fc2ce",
+"label_key": "SYN-033-01-EU-de-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ce47bed2-c919-51c6-aeb1-e6adfc6ec15b",
+"label_key": "SYN-033-02-EU-it-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "0d8b28e4-62f6-58ba-8f91-c5e524067326",
+"label_key": "SYN-033-02-EU-nl-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7ec92cf5-6213-5344-b42d-ac4bbd1824d6",
+"label_key": "SYN-033-02-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "90eab5ec-3823-5361-b373-3c9234608136",
+"label_key": "SYN-033-02-US-en-unit",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "098f90a6-bece-5099-9b9e-f81c0f578770",
+"label_key": "SYN-033-03-CN-zh-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b053b0ed-d8b1-5a47-99bf-7aa42e2c003b",
+"label_key": "SYN-033-03-EU-nl-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "64147e7a-ba92-5ec0-9388-35c8804f3a28",
+"label_key": "SYN-033-03-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "bd549448-bbac-5038-9bff-fbe3e07322d1",
+"label_key": "SYN-033-03-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "0949e1f9-1382-5ced-91c8-3a4443a8329f",
+"label_key": "SYN-034-00-EU-de-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ad7c8e64-de5b-544e-a4b3-6fa5ae08844a",
+"label_key": "SYN-034-00-EU-es-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "adf08752-a6cb-5de2-844f-7555bfe53105",
+"label_key": "SYN-034-00-EU-es-shipper",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "4b4a650b-fee0-5a15-9a72-32515dce439f",
+"label_key": "SYN-034-00-EU-es-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "da0fe956-0326-5e7c-b763-5a3c02e98a37",
+"label_key": "SYN-034-00-EU-nl-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ab0cb1d6-3b75-538d-b040-8ec306955a48",
+"label_key": "SYN-034-00-EU-pt-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "35d9a309-eea4-585b-9e3f-205b01e799b2",
+"label_key": "SYN-034-00-EU-pt-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "923a69ff-db3d-5cf9-9c06-0cfd18ae7944",
+"label_key": "SYN-034-00-EU-pt-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "6bda67d6-705f-5c0a-bb00-cc97cad41bfa",
+"label_key": "SYN-034-00-KR-ko-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "cfe62a8b-7647-5656-84c8-5818ada79ce3",
+"label_key": "SYN-034-00-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "58d1c88a-3a30-54fe-b331-2494403416dd",
+"label_key": "SYN-034-01-CN-zh-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "04c7fb16-e0d9-5b11-803e-5b200756b314",
+"label_key": "SYN-034-01-JP-ja-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b74908b9-e42a-5500-acca-7ae116648ca9",
+"label_key": "SYN-034-01-JP-ja-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b0d3e6b7-9077-5958-a06c-94f956b37c35",
+"label_key": "SYN-034-02-US-en-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "a217ba80-4b36-50c2-bf2d-0aae460fb1b7",
+"label_key": "SYN-034-03-CN-zh-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1ceb014d-59cd-54b9-b456-f3508570ff9e",
+"label_key": "SYN-034-03-EU-de-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "55157510-f5af-518e-bd79-3fc1740cc5ea",
+"label_key": "SYN-034-03-EU-it-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "498e7f41-e8a5-5adc-be92-74d7c65cca5c",
+"label_key": "SYN-034-04-EU-de-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f718e5fe-6c1e-5887-a431-e0fb4ac788ca",
+"label_key": "SYN-034-04-EU-es-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "1a604e5a-2ab2-591f-9441-0259d732dd69",
+"label_key": "SYN-034-04-EU-es-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1209c514-eddf-5e9f-98d3-3dde0a80e26a",
+"label_key": "SYN-035-00-KR-ko-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "52bd9bf2-5cde-56c9-9c44-4e15ef762b0b",
+"label_key": "SYN-035-00-US-en-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "4a450a7a-29ca-519e-bbd7-fef3d215dcfe",
+"label_key": "SYN-035-00-US-en-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "53a5bead-6c8e-521a-a229-3b3ce983a393",
+"label_key": "SYN-035-01-EU-de-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "9ec36cfc-67b3-55fe-883f-63fa0d297256",
+"label_key": "SYN-035-01-EU-nl-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "601cfa6e-ed93-54f2-8feb-6d2bb28c7a58",
+"label_key": "SYN-035-01-US-en-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "72f325e0-bce6-5f3b-8e24-0abf0afd0d63",
+"label_key": "SYN-035-02-EU-de-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "3961702b-8f05-524e-80ad-0ab87b3c04a7",
+"label_key": "SYN-035-02-EU-pt-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "812aaf70-1c4f-5eb6-8ffa-3d38d2b3701c",
+"label_key": "SYN-035-02-EU-pt-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "63d1ffe1-9fa6-58b2-bf4c-4e7d47e3d1f5",
+"label_key": "SYN-035-02-EU-pt-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "141b31bb-9823-5d38-93b5-93e1396c8f12",
+"label_key": "SYN-035-02-JP-ja-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f3cbbbf4-7e72-50f8-ab7b-60f438abeb32",
+"label_key": "SYN-035-03-EU-nl-shipper",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "bc60c326-5f94-505b-a40f-4119039177b3",
+"label_key": "SYN-035-03-EU-nl-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "90089b32-dce8-5bfe-b795-e2feb410c08d",
+"label_key": "SYN-035-03-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "abece97a-7dc5-5138-bd14-dccc16e51d3e",
+"label_key": "SYN-036-00-EU-es-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "f76b88bb-44ed-5cf5-836d-a2a6b8995bc7",
+"label_key": "SYN-036-00-EU-it-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "8eeb5f4d-c8f9-5828-a549-9299c425a9ec",
+"label_key": "SYN-036-00-JP-ja-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "a7626d07-41f3-5824-b0e8-7aef279c66cd",
+"label_key": "SYN-036-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "ca19a359-71c9-5f8a-974f-141b750eadcd",
+"label_key": "SYN-036-00-US-en-shipper",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "9bbc8e0a-16e3-5b1c-a83f-2edd9f38c9fa",
+"label_key": "SYN-036-00-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "4d7b42a9-dbc2-57c4-b347-3f02857ebf1b",
+"label_key": "SYN-036-01-CN-zh-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f3b528a7-ee3c-5dc1-a650-0540916e5838",
+"label_key": "SYN-036-01-EU-es-shipper",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "022cda73-b9a5-5c22-96aa-4070f1b4a4f3",
+"label_key": "SYN-036-01-EU-es-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "b3817df7-8d98-5172-8050-71d2619331ee",
+"label_key": "SYN-036-01-EU-it-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "750eada8-1ec7-5f25-b6fd-d18a2a01746d",
+"label_key": "SYN-036-01-EU-it-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "d25c6da6-3865-5bd3-a617-dd63dba01ee5",
+"label_key": "SYN-036-01-JP-ja-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "d5928623-1a32-597a-879b-bbef267fef42",
+"label_key": "SYN-036-02-EU-es-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "99d05a02-faa9-5d28-8997-5dad9beb9243",
+"label_key": "SYN-036-02-US-en-box",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "d7b0c6e7-6563-5313-b5d0-6e193a87cf6e",
+"label_key": "SYN-037-00-EU-de-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7bf10b21-fe3b-5786-a2e6-460c07a2458b",
+"label_key": "SYN-037-00-US-en-unit",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "25b36a5d-5c69-5892-b0f3-256927f9d404",
+"label_key": "SYN-037-01-EU-it-unit",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "35ddb9f9-f5e1-5aa8-91ae-15f890ed39dc",
+"label_key": "SYN-037-01-US-en-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "83e62586-6f52-56a3-b80c-f917c4f40f04",
+"label_key": "SYN-037-02-CN-zh-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "d0398d65-36d7-5c33-8576-7f3aaa88418a",
+"label_key": "SYN-037-02-JP-ja-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "e4950618-38bc-5624-af03-df0886a71256",
+"label_key": "SYN-037-03-EU-nl-box",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "5c79afd7-b2eb-5ffe-8c94-fd0085f76caa",
+"label_key": "SYN-037-04-EU-de-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "69e502e7-a90b-5fb4-b23b-bd1a7aea7987",
+"label_key": "SYN-038-00-EU-it-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ccac0352-83ac-5443-9e23-09d2741c507c",
+"label_key": "SYN-038-00-EU-it-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "773859e9-fb73-532e-8c93-6c1b7774cb76",
+"label_key": "SYN-038-00-JP-ja-box",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "a96699eb-504d-5279-b2eb-6e45c3b4a822",
+"label_key": "SYN-038-01-EU-es-box",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "f8923cef-edd3-5f55-8dfb-48d8a44cc328",
+"label_key": "SYN-038-01-EU-pt-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "ac09b23c-d990-5ca4-b159-a746f86694c0",
+"label_key": "SYN-038-01-KR-ko-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "77b5c625-8040-5681-b577-9404bae12576",
+"label_key": "SYN-038-01-US-en-unit",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "93efd2db-b0ac-5a6e-8eb6-2ec94401dfbe",
+"label_key": "SYN-038-02-CN-zh-box",
+"defect_type": "gtin_wrong_variant",
+"rule_id": "gtin_wrong_variant",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "44363c61-5446-5811-a469-2c0e41c97093",
+"label_key": "SYN-038-02-EU-fr-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "860c45b4-680e-5a40-a3ea-ad0699bba6ed",
+"label_key": "SYN-038-02-EU-it-shipper",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "9284304d-cc2e-532b-9299-8f35a926f0f0",
+"label_key": "SYN-038-02-US-en-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "f308246a-0cb1-5103-a4f6-adbce3051917",
+"label_key": "SYN-038-02-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "fc84c3e8-aa1a-5d71-b41f-ce44b22c0c0e",
+"label_key": "SYN-038-02-US-en-unit",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "08afe89a-66e0-59cc-b15c-213aeec5af0d",
+"label_key": "SYN-038-03-EU-es-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "60dfa7f5-522d-515b-9652-42986dd58998",
+"label_key": "SYN-038-03-EU-nl-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "1c0862a3-3250-5d6a-8c5f-522df17b4f0c",
+"label_key": "SYN-038-04-EU-de-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "48ae4133-2c44-596f-9a0b-ebac368ade4d",
+"label_key": "SYN-038-04-EU-nl-unit",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "b798d3c2-ac27-512a-97b7-27389764d6ac",
+"label_key": "SYN-039-00-EU-es-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "2716dd6e-afbc-51da-aad2-b3b795309967",
+"label_key": "SYN-039-00-KR-ko-unit",
+"defect_type": "barcode_hri_mismatch",
+"rule_id": "barcode_hri_mismatch",
+"field": "hri_text",
+"element_key": "udi_hri"
+},
+{
+"label_id": "226691ae-8777-52da-a653-4286b66ac9bc",
+"label_key": "SYN-039-00-US-en-box",
+"defect_type": "claim_contradicts_master",
+"rule_id": "claim_contradicts_master",
+"field": "text_nrl_claim",
+"element_key": "text_nrl_claim"
+},
+{
+"label_id": "4bed5bbb-30c4-5119-96f6-ceee1efe1686",
+"label_key": "SYN-039-01-KR-ko-shipper",
+"defect_type": "storage_range_mismatch",
+"rule_id": "storage_range_mismatch",
+"field": "storage_c",
+"element_key": "storage_c"
+},
+{
+"label_id": "6d3c27a1-951c-5213-a19c-5f091089a167",
+"label_key": "SYN-039-01-US-en-box",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "a0849fdd-6159-5daa-82fc-5bd8e6f13e92",
+"label_key": "SYN-039-02-EU-fr-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "d26ed7ed-dc71-53af-b730-3d19263fc903",
+"label_key": "SYN-039-02-EU-it-unit",
+"defect_type": "missing_symbol",
+"rule_id": "missing_symbol",
+"field": "symbols",
+"element_key": "symbol:do_not_reuse"
+},
+{
+"label_id": "a634d7fb-469b-5cab-8400-83a37558ff0a",
+"label_key": "SYN-039-02-EU-nl-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "7d7b4d20-85ba-51a5-a291-068423f7864a",
+"label_key": "SYN-039-03-EU-fr-box",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "cdabdb8f-d360-5f1a-935f-b79e178c2640",
+"label_key": "SYN-039-03-US-en-box",
+"defect_type": "expiry_invalid_date",
+"rule_id": "expiry_invalid_date",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "25e39c02-26f2-592e-a31b-1cbacc600bc2",
+"label_key": "SYN-039-03-US-en-shipper",
+"defect_type": "stale_approved_text",
+"rule_id": "stale_approved_text",
+"field": "text_single_use",
+"element_key": "text_single_use"
+},
+{
+"label_id": "14ff5e89-d173-5b5c-858a-e055c9c68085",
+"label_key": "SYN-039-04-EU-it-shipper",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "2ad22eb0-dd19-554b-93e4-f510aa1afb6c",
+"label_key": "SYN-039-04-EU-it-unit",
+"defect_type": "expiry_exceeds_shelf_life",
+"rule_id": "expiry_exceeds_shelf_life",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+},
+{
+"label_id": "36906328-4bd6-59cb-bbe2-587c81933ad6",
+"label_key": "SYN-039-04-KR-ko-shipper",
+"defect_type": "gtin_check_digit",
+"rule_id": "gtin_check_digit",
+"field": "barcode_data",
+"element_key": "udi_barcode"
+}
+]
+}

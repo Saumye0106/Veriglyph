@@ -1,0 +1,122 @@
+"""Deterministic label checks. Pure Python, no LLM (AGENTS.md rule 2).
+
+Each check returns a Finding or None. `rule_id` values are internal ids; the
+regulatory clause behind each one is TODO(verify) until checked against the
+source standard (AGENTS.md rule 7).
+"""
+from __future__ import annotations
+import calendar, datetime as dt, re
+from dataclasses import dataclass
+
+CITATION_TODO = "TODO(verify)"
+
+@dataclass(frozen=True)
+class Finding:
+    rule_id: str
+    element: str
+    expected: str
+    found: str
+    citation: str = CITATION_TODO
+
+# ---------------------------------------------------------------- GS1 helpers
+def gtin_check_ok(gtin: str) -> bool:
+    """GS1 mod-10 check for GTIN-8/12/13/14 (digits only)."""
+    if not gtin.isdigit() or len(gtin) not in (8, 12, 13, 14):
+        return False
+    body, check = gtin[:-1], int(gtin[-1])
+    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(body)))
+    return (10 - total % 10) % 10 == check
+
+_AI = re.compile(r"\((\d{2,4})\)([^(]*)")
+
+def parse_gs1(text: str) -> dict[str, str]:
+    """Parse '(01)...(17)...' into {AI: value}. Spaces are ignored."""
+    return {ai: val.replace(" ", "") for ai, val in _AI.findall(text)}
+
+def parse_yymmdd(s: str) -> dt.date | None:
+    """GS1 date. Day 00 means last day of the month. Returns None if invalid."""
+    if len(s) != 6 or not s.isdigit():
+        return None
+    yy, mm, dd = int(s[:2]), int(s[2:4]), int(s[4:])
+    if not 1 <= mm <= 12:
+        return None
+    last = calendar.monthrange(2000 + yy, mm)[1]
+    if dd == 0:
+        dd = last
+    if dd > last:
+        return None
+    return dt.date(2000 + yy, mm, dd)
+
+def add_months(d: dt.date, n: int) -> dt.date:
+    y, m = divmod(d.month - 1 + n, 12)
+    y += d.year
+    return dt.date(y, m + 1, min(d.day, calendar.monthrange(y, m + 1)[1]))
+
+# ---------------------------------------------------------------------- checks
+def check_gtin_check_digit(gtin: str):
+    if not gtin_check_ok(gtin):
+        return Finding("gtin_check_digit", "gtin", "valid GS1 check digit", gtin)
+
+def check_gtin_matches_master(gtin: str, master_gtin: str):
+    if not gtin_check_ok(gtin):
+        return None                      # malformed GTIN is reported by check_gtin_check_digit
+    if gtin != master_gtin:
+        return Finding("gtin_wrong_variant", "gtin", master_gtin, gtin)
+
+def check_barcode_vs_hri(barcode_text: str, hri_text: str):
+    a, b = parse_gs1(barcode_text), parse_gs1(hri_text)
+    if a != b:
+        diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+        return Finding("barcode_hri_mismatch", "hri_text", f"AI {diff} as encoded",
+                       "; ".join(f"({k}){b.get(k)}" for k in diff))
+
+def check_dates_valid(barcode_text: str):
+    for ai in ("11", "17"):
+        v = parse_gs1(barcode_text).get(ai)
+        if v is not None and parse_yymmdd(v) is None:
+            return Finding("expiry_invalid_date", f"AI({ai})", "valid YYMMDD", v)
+
+def check_shelf_life(barcode_text: str, shelf_life_months: int):
+    ai = parse_gs1(barcode_text)
+    mfg, exp = parse_yymmdd(ai.get("11", "")), parse_yymmdd(ai.get("17", ""))
+    if mfg is None or exp is None:
+        return None                      # invalid dates are reported by check_dates_valid
+    limit = add_months(mfg, shelf_life_months)
+    if exp > limit:
+        return Finding("expiry_exceeds_shelf_life", "AI(17)", f"on or before {limit.isoformat()}", exp.isoformat())
+
+def check_required_symbols(symbols: list[str], required: list[str]):
+    missing = sorted(set(required) - set(symbols))
+    if missing:
+        return Finding("missing_symbol", "symbols", ", ".join(required), f"missing: {', '.join(missing)}")
+
+def check_approved_text(text: str, approved: str, element: str = "text_single_use"):
+    if text != approved:
+        return Finding("stale_approved_text", element, approved, text)
+
+def check_nrl_claim(claim: str | None, master_contains_nrl: bool):
+    if claim and master_contains_nrl:
+        return Finding("claim_contradicts_master", "text_nrl_claim", "no latex-free claim (master: contains NRL)", claim)
+
+def check_storage(label_range: list[int], master_range: list[int]):
+    if list(label_range) != list(master_range):
+        return Finding("storage_range_mismatch", "storage_c", str(master_range), str(label_range))
+
+def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols: list[str],
+                    decoded_barcode: str | None = None) -> list[Finding]:
+    """Run every hard check on one label. `decoded_barcode` is the text read from the image."""
+    e = label["elements"]
+    code = decoded_barcode if decoded_barcode is not None else e["barcode_data"]
+    gtin = parse_gs1(code).get("01", "")
+    out = [
+        check_gtin_check_digit(gtin),
+        check_gtin_matches_master(gtin, variant.get("gtin_by_level", {}).get(label.get("packaging_level"), variant["gtin"])),
+        check_barcode_vs_hri(code, e["hri_text"]),
+        check_dates_valid(code),
+        check_shelf_life(code, variant["shelf_life_months"]),
+        check_required_symbols(e["symbols"], required_symbols),
+        check_approved_text(e["text_single_use"], approved["single_use"][label["language"]]),
+        check_nrl_claim(e.get("text_nrl_claim"), variant["contains_nrl"]),
+        check_storage(e["storage_c"], variant["storage_c"]),
+    ]
+    return [f for f in out if f]

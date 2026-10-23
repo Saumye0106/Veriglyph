@@ -3,6 +3,7 @@
   "id": "NW-CSC",
   "name": "AquaPath sterile single-use catheter set",
   "device_class": "TODO(verify)",
+  "product_code": "TODO(verify)",
   "fictional": true
  },
  "variants": [
@@ -10,19 +11,43 @@
    "id": "v12",
    "sku": "NW-CSC-12",
    "size": "12 Fr",
-   "gtin_body": "0850000100012"
+   "contains_nrl": false,
+   "gtin": "02990000100016",
+   "shelf_life_months": 36,
+   "sterile": true,
+   "single_use": true,
+   "storage_c": [
+    15,
+    30
+   ]
   },
   {
    "id": "v14",
    "sku": "NW-CSC-14",
    "size": "14 Fr",
-   "gtin_body": "0850000100014"
+   "contains_nrl": false,
+   "gtin": "02990000100023",
+   "shelf_life_months": 36,
+   "sterile": true,
+   "single_use": true,
+   "storage_c": [
+    15,
+    30
+   ]
   },
   {
    "id": "v16",
    "sku": "NW-CSC-16",
    "size": "16 Fr",
-   "gtin_body": "0850000100016"
+   "contains_nrl": true,
+   "gtin": "02990000100030",
+   "shelf_life_months": 36,
+   "sterile": true,
+   "single_use": true,
+   "storage_c": [
+    15,
+    30
+   ]
   }
  ],
  "markets": {
@@ -59,6 +84,13 @@
    "zh": "如包装破损请勿使用"
   }
  },
+ "required_symbols": [
+  "manufacturer",
+  "date_of_manufacture",
+  "use_by_date",
+  "do_not_reuse",
+  "do_not_use_if_package_is_damaged"
+ ],
  "labels": [
   {
    "id": "v12-us-en-unit_carton",
@@ -68,11 +100,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)290705(10)L13729",
-    "hri_text": "(01) 08500001000129 (17) 290705 (10) L13729",
-    "expiry": "290705",
-    "lot": "L13729",
+    "barcode_data": "(01)02990000100016(11)260705(17)290705(10)L13729",
+    "hri_text": "(01) 02990000100016 (11) 260705 (17) 290705 (10) L13729",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -83,11 +112,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "For single use only",
     "text_pkg_damaged": "Do not use if package is damaged",
-    "text_language": "en"
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-us-en-unit_carton.png"
    }
   },
   {
@@ -98,11 +132,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)291013(10)L59669",
-    "hri_text": "(01) 08500001000129 (17) 291013 (10) L59669",
-    "expiry": "291013",
-    "lot": "L59669",
+    "barcode_data": "(01)02990000100016(11)260713(17)290713(10)L52072",
+    "hri_text": "(01) 02990000100016 (11) 260713 (17) 290713 (10) L52072",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -113,11 +144,48 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "For single use only",
+    "text_pkg_damaged": "Do not use if package is damaged",
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-us-en-pouch.png"
+   }
+  },
+  {
+   "id": "v12-us-en-shipper_carton",
+   "variant": "v12",
+   "market": "US",
+   "language": "en",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 12 Fr",
+    "barcode_data": "(01)02990000100016(11)260506(17)290506(10)L77573",
+    "hri_text": "(01) 02990000100016 (11) 260506 (17) 290506 (10) L77573",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Single use",
     "text_pkg_damaged": "Do not use if package is damaged",
-    "text_language": "en"
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-us-en-shipper_carton.png"
    }
   },
   {
@@ -128,11 +196,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)290609(10)L34236",
-    "hri_text": "(01) 08500001000129 (17) 290609 (10) L34236",
-    "expiry": "290609",
-    "lot": "L34236",
+    "barcode_data": "(01)02990000100016(11)260801(17)290801(10)L71495",
+    "hri_text": "(01) 02990000100016 (11) 260801 (17) 290801 (10) L71495",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -146,11 +211,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Nur zur einmaligen Verwendung",
     "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
-    "text_language": "de"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     40
+    ],
+    "barcode_file": "barcodes/v12-eu-de-unit_carton.png"
    }
   },
   {
@@ -161,11 +231,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)290916(10)L13137",
-    "hri_text": "(01) 08500001000129 (17) 290916 (10) L13137",
-    "expiry": "290916",
-    "lot": "L13137",
+    "barcode_data": "(01)02990000100016(11)260305(17)290305(10)L85208",
+    "hri_text": "(01) 02990000100016 (11) 260305 (17) 290305 (10) L85209",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -178,11 +245,52 @@
      "manufacturer",
      "date_of_manufacture",
      "use_by_date",
-     "do_not_use_if_package_damaged"
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Nur zur einmaligen Verwendung",
     "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
-    "text_language": "de"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-eu-de-pouch.png"
+   }
+  },
+  {
+   "id": "v12-eu-de-shipper_carton",
+   "variant": "v12",
+   "market": "EU",
+   "language": "de",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 12 Fr",
+    "barcode_data": "(01)02990000100016(11)260804(17)290804(10)L13535",
+    "hri_text": "(01) 02990000100016 (11) 260804 (17) 290804 (10) L13535",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "Nur zur einmaligen Verwendung",
+    "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     40
+    ],
+    "barcode_file": "barcodes/v12-eu-de-shipper_carton.png"
    }
   },
   {
@@ -193,11 +301,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)290806(10)L30424",
-    "hri_text": "(01) 08500001000129 (17) 290806 (10) L30424",
-    "expiry": "290806",
-    "lot": "L30424",
+    "barcode_data": "(01)02990000100016(11)260317(17)290317(10)L28621",
+    "hri_text": "(01) 02990000100016 (11) 260317 (17) 290317 (10) L28621",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -211,11 +316,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "À usage unique",
     "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
-    "text_language": "fr"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-eu-fr-unit_carton.png"
    }
   },
   {
@@ -226,11 +336,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)291325(10)L98070",
-    "hri_text": "(01) 08500001000129 (17) 291325 (10) L98070",
-    "expiry": "291325",
-    "lot": "L98070",
+    "barcode_data": "(01)02990000100016(11)260311(17)290311(10)L25887",
+    "hri_text": "(01) 02990000100016 (11) 260311 (17) 290311 (10) L25887",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -244,11 +351,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "À usage unique",
     "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
-    "text_language": "fr"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-eu-fr-pouch.png"
+   }
+  },
+  {
+   "id": "v12-eu-fr-shipper_carton",
+   "variant": "v12",
+   "market": "EU",
+   "language": "fr",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 12 Fr",
+    "barcode_data": "(01)02990000100016(11)260323(17)290323(10)L41159",
+    "hri_text": "(01) 02990000100016 (11) 260323 (17) 290323 (10) L41159",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "À usage unique",
+    "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-eu-fr-shipper_carton.png"
    }
   },
   {
@@ -259,11 +406,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)290804(10)L13535",
-    "hri_text": "(01) 08500001000129 (17) 290804 (10) L13535",
-    "expiry": "290804",
-    "lot": "L13535",
+    "barcode_data": "(01)02990000100016(11)260415(17)290415(10)L18000",
+    "hri_text": "(01) 02990000100016 (11) 260415 (17) 290415 (10) L18000",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -277,11 +421,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Un solo uso",
     "text_pkg_damaged": "No utilizar si el envase está dañado",
-    "text_language": "es"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-eu-es-unit_carton.png"
    }
   },
   {
@@ -292,11 +441,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)290317(10)L28621",
-    "hri_text": "(01) 08500001000129 (17) 290317 (10) L28621",
-    "expiry": "290317",
-    "lot": "L28621",
+    "barcode_data": "(01)02990000100016(11)260511(17)290511(10)L10530",
+    "hri_text": "(01) 02990000100016 (11) 260511 (17) 290511 (10) L10530",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -310,11 +456,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Un solo uso",
     "text_pkg_damaged": "No utilizar si el envase está dañado",
-    "text_language": "es"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-eu-es-pouch.png"
+   }
+  },
+  {
+   "id": "v12-eu-es-shipper_carton",
+   "variant": "v12",
+   "market": "EU",
+   "language": "es",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 12 Fr",
+    "barcode_data": "(01)02990000100016(11)260606(17)290606(10)L77730",
+    "hri_text": "(01) 02990000100016 (11) 260606 (17) 290606 (10) L77730",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "Un solo uso",
+    "text_pkg_damaged": "No utilizar si el envase está dañado",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-eu-es-shipper_carton.png"
    }
   },
   {
@@ -325,11 +511,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000122",
-    "barcode_data": "(01)08500001000122(17)290311(10)L25887",
-    "hri_text": "(01) 08500001000122 (17) 290311 (10) L25887",
-    "expiry": "290311",
-    "lot": "L25887",
+    "barcode_data": "(01)02990000100016(11)260622(17)290622(10)L56603",
+    "hri_text": "(01) 02990000100016 (11) 260622 (17) 290622 (10) L56604",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -340,11 +523,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "再使用禁止",
     "text_pkg_damaged": "包装が破損している場合は使用しないでください",
-    "text_language": "ja"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-jp-ja-unit_carton.png"
    }
   },
   {
@@ -355,11 +543,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)290323(10)L41159",
-    "hri_text": "(01) 08500001000129 (17) 290323 (10) L41159",
-    "expiry": "290323",
-    "lot": "L41159",
+    "barcode_data": "(01)02990000100016(11)260713(17)290713(10)L52050",
+    "hri_text": "(01) 02990000100016 (11) 260713 (17) 290713 (10) L52050",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -369,11 +554,49 @@
      "manufacturer",
      "date_of_manufacture",
      "use_by_date",
-     "do_not_use_if_package_damaged"
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "再使用禁止",
     "text_pkg_damaged": "包装が破損している場合は使用しないでください",
-    "text_language": "ja"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-jp-ja-pouch.png"
+   }
+  },
+  {
+   "id": "v12-jp-ja-shipper_carton",
+   "variant": "v12",
+   "market": "JP",
+   "language": "ja",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 12 Fr",
+    "barcode_data": "(01)02990000100016(11)260526(17)290526(10)L31988",
+    "hri_text": "(01) 02990000100016 (11) 260526 (17) 290526 (10) L31988",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "再使用禁止",
+    "text_pkg_damaged": "包装が破損している場合は使用しないでください",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-jp-ja-shipper_carton.png"
    }
   },
   {
@@ -384,11 +607,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)291219(10)L97602",
-    "hri_text": "(01) 08500001000129 (17) 291219 (10) L97602",
-    "expiry": "291219",
-    "lot": "L97602",
+    "barcode_data": "(01)02990000100016(11)260620(17)291320(10)L83368",
+    "hri_text": "(01) 02990000100016 (11) 260620 (17) 291320 (10) L83368",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -399,11 +619,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "仅限一次性使用",
     "text_pkg_damaged": "如包装破损请勿使用",
-    "text_language": "zh"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-cn-zh-unit_carton.png"
    }
   },
   {
@@ -414,11 +639,39 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 12 Fr",
-    "gtin": "08500001000129",
-    "barcode_data": "(01)08500001000129(17)291108(10)L68401",
-    "hri_text": "(01) 08500001000129 (17) 291108 (10) L68401",
-    "expiry": "291108",
-    "lot": "L68401",
+    "barcode_data": "(01)02990000100016(11)260809(17)290809(10)L67756",
+    "hri_text": "(01) 02990000100016 (11) 260809 (17) 290809 (10) L67756",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "仅限一次性使用",
+    "text_pkg_damaged": "如包装破损请勿使用",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-cn-zh-pouch.png"
+   }
+  },
+  {
+   "id": "v12-cn-zh-shipper_carton",
+   "variant": "v12",
+   "market": "CN",
+   "language": "zh",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 12 Fr",
+    "barcode_data": "(01)02990000100016(11)260226(17)290226(10)L72682",
+    "hri_text": "(01) 02990000100016 (11) 260226 (17) 290226 (10) L72682",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -429,11 +682,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "仅限一次性使用",
     "text_pkg_damaged": "如包装破损请勿使用",
-    "text_language": "zh"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v12-cn-zh-shipper_carton.png"
    }
   },
   {
@@ -444,11 +702,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290109(10)L54100",
-    "hri_text": "(01) 08500001000143 (17) 290109 (10) L54100",
-    "expiry": "290109",
-    "lot": "L54100",
+    "barcode_data": "(01)02990000100023(11)260506(17)290506(10)L90120",
+    "hri_text": "(01) 02990000100023 (11) 260506 (17) 290506 (10) L90120",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -459,11 +714,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
-    "text_single_use": "For single use only",
+    "text_single_use": "Single use",
     "text_pkg_damaged": "Do not use if package is damaged",
-    "text_language": "en"
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-us-en-unit_carton.png"
    }
   },
   {
@@ -474,11 +734,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290111(10)L32050",
-    "hri_text": "(01) 08500001000143 (17) 290111 (10) L32051",
-    "expiry": "290111",
-    "lot": "L32050",
+    "barcode_data": "(01)02990000100023(11)260310(17)290310(10)L72987",
+    "hri_text": "(01) 02990000100023 (11) 260310 (17) 290310 (10) L72987",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -489,11 +746,47 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "Single use",
+    "text_pkg_damaged": "Do not use if package is damaged",
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-us-en-pouch.png"
+   }
+  },
+  {
+   "id": "v14-us-en-shipper_carton",
+   "variant": "v14",
+   "market": "US",
+   "language": "en",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 14 Fr",
+    "barcode_data": "(01)02990000100023(11)260503(17)290503(10)L23304",
+    "hri_text": "(01) 02990000100023 (11) 260503 (17) 290503 (10) L23304",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "For single use only",
     "text_pkg_damaged": "Do not use if package is damaged",
-    "text_language": "en"
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-us-en-shipper_carton.png"
    }
   },
   {
@@ -504,11 +797,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290911(10)L98092",
-    "hri_text": "(01) 08500001000143 (17) 290911 (10) L98092",
-    "expiry": "290911",
-    "lot": "L98092",
+    "barcode_data": "(01)02990000100023(11)260727(17)290727(10)L66420",
+    "hri_text": "(01) 02990000100023 (11) 260727 (17) 290727 (10) L66420",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -522,11 +812,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Nur zur einmaligen Verwendung",
     "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
-    "text_language": "de"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-de-unit_carton.png"
    }
   },
   {
@@ -537,11 +832,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290620(10)L61711",
-    "hri_text": "(01) 08500001000143 (17) 290620 (10) L61711",
-    "expiry": "290620",
-    "lot": "L61711",
+    "barcode_data": "(01)02990000100023(11)260816(17)300816(10)L39992",
+    "hri_text": "(01) 02990000100023 (11) 260816 (17) 300816 (10) L39992",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -555,11 +847,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Nur zur einmaligen Verwendung",
     "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
-    "text_language": "de"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-de-pouch.png"
+   }
+  },
+  {
+   "id": "v14-eu-de-shipper_carton",
+   "variant": "v14",
+   "market": "EU",
+   "language": "de",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 14 Fr",
+    "barcode_data": "(01)02990000100016(11)260808(17)290808(10)L23712",
+    "hri_text": "(01) 02990000100016 (11) 260808 (17) 290808 (10) L23712",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "Nur zur einmaligen Verwendung",
+    "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-de-shipper_carton.png"
    }
   },
   {
@@ -570,11 +902,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290711(10)L50244",
-    "hri_text": "(01) 08500001000143 (17) 290711 (10) L50244",
-    "expiry": "290711",
-    "lot": "L50244",
+    "barcode_data": "(01)02990000100023(11)260814(17)290814(10)L81299",
+    "hri_text": "(01) 02990000100023 (11) 260814 (17) 290814 (10) L81299",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -587,11 +916,17 @@
      "manufacturer",
      "date_of_manufacture",
      "use_by_date",
-     "do_not_use_if_package_damaged"
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "À usage unique",
     "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
-    "text_language": "fr"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-fr-unit_carton.png"
    }
   },
   {
@@ -602,11 +937,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290312(10)L88816",
-    "hri_text": "(01) 08500001000143 (17) 290312 (10) L88817",
-    "expiry": "290312",
-    "lot": "L88816",
+    "barcode_data": "(01)02990000100023(11)260708(17)290708(10)L42528",
+    "hri_text": "(01) 02990000100023 (11) 260708 (17) 290708 (10) L42528",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -620,11 +952,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "À usage unique",
     "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
-    "text_language": "fr"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-fr-pouch.png"
+   }
+  },
+  {
+   "id": "v14-eu-fr-shipper_carton",
+   "variant": "v14",
+   "market": "EU",
+   "language": "fr",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 14 Fr",
+    "barcode_data": "(01)02990000100023(11)260623(17)290623(10)L38338",
+    "hri_text": "(01) 02990000100023 (11) 260623 (17) 290623 (10) L38339",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "À usage unique",
+    "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-fr-shipper_carton.png"
    }
   },
   {
@@ -635,11 +1007,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290916(10)L45121",
-    "hri_text": "(01) 08500001000143 (17) 290916 (10) L45121",
-    "expiry": "290916",
-    "lot": "L45121",
+    "barcode_data": "(01)02990000100023(11)260913(17)290913(10)L21056",
+    "hri_text": "(01) 02990000100023 (11) 260913 (17) 290913 (10) L21056",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -653,11 +1022,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Un solo uso",
     "text_pkg_damaged": "No utilizar si el envase está dañado",
-    "text_language": "es"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-es-unit_carton.png"
    }
   },
   {
@@ -668,11 +1042,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290803(10)L72682",
-    "hri_text": "(01) 08500001000143 (17) 290803 (10) L72682",
-    "expiry": "290803",
-    "lot": "L72682",
+    "barcode_data": "(01)02990000100026(11)260526(17)290526(10)L17923",
+    "hri_text": "(01) 02990000100026 (11) 260526 (17) 290526 (10) L17923",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -686,11 +1057,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Un solo uso",
     "text_pkg_damaged": "No utilizar si el envase está dañado",
-    "text_language": "es"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-es-pouch.png"
+   }
+  },
+  {
+   "id": "v14-eu-es-shipper_carton",
+   "variant": "v14",
+   "market": "EU",
+   "language": "es",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 14 Fr",
+    "barcode_data": "(01)02990000100023(11)260907(17)290907(10)L23276",
+    "hri_text": "(01) 02990000100023 (11) 260907 (17) 290907 (10) L23276",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "Un solo uso",
+    "text_pkg_damaged": "No utilizar si el envase está dañado",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-eu-es-shipper_carton.png"
    }
   },
   {
@@ -701,11 +1112,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290506(10)L90120",
-    "hri_text": "(01) 08500001000143 (17) 290506 (10) L90120",
-    "expiry": "290506",
-    "lot": "L90120",
+    "barcode_data": "(01)02990000100023(11)260701(17)290701(10)L13077",
+    "hri_text": "(01) 02990000100023 (11) 260701 (17) 290701 (10) L13077",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -716,11 +1124,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "再使用禁止",
     "text_pkg_damaged": "包装が破損している場合は使用しないでください",
-    "text_language": "ja"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-jp-ja-unit_carton.png"
    }
   },
   {
@@ -731,11 +1144,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290310(10)L72987",
-    "hri_text": "(01) 08500001000143 (17) 290310 (10) L72988",
-    "expiry": "290310",
-    "lot": "L72987",
+    "barcode_data": "(01)02990000100023(11)260914(17)290914(10)L88249",
+    "hri_text": "(01) 02990000100023 (11) 260914 (17) 290914 (10) L88249",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -746,11 +1156,48 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "再使用禁止",
     "text_pkg_damaged": "包装が破損している場合は使用しないでください",
-    "text_language": "ja"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-jp-ja-pouch.png"
+   }
+  },
+  {
+   "id": "v14-jp-ja-shipper_carton",
+   "variant": "v14",
+   "market": "JP",
+   "language": "ja",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 14 Fr",
+    "barcode_data": "(01)02990000100023(11)260426(17)290426(10)L43094",
+    "hri_text": "(01) 02990000100023 (11) 260426 (17) 290426 (10) L43094",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "再使用禁止",
+    "text_pkg_damaged": "包装が破損している場合は使用しないでください",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-jp-ja-shipper_carton.png"
    }
   },
   {
@@ -761,11 +1208,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)290503(10)L23304",
-    "hri_text": "(01) 08500001000143 (17) 290503 (10) L23304",
-    "expiry": "290503",
-    "lot": "L23304",
+    "barcode_data": "(01)02990000100023(11)260716(17)290716(10)L38473",
+    "hri_text": "(01) 02990000100023 (11) 260716 (17) 290716 (10) L38473",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -776,11 +1220,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "仅限一次性使用",
     "text_pkg_damaged": "如包装破损请勿使用",
-    "text_language": "zh"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-cn-zh-unit_carton.png"
    }
   },
   {
@@ -791,11 +1240,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 14 Fr",
-    "gtin": "08500001000143",
-    "barcode_data": "(01)08500001000143(17)291213(10)L66420",
-    "hri_text": "(01) 08500001000143 (17) 291213 (10) L66420",
-    "expiry": "291213",
-    "lot": "L66420",
+    "barcode_data": "(01)02990000100023(11)260712(17)290712(10)L42017",
+    "hri_text": "(01) 02990000100023 (11) 260712 (17) 290712 (10) L42017",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -806,11 +1252,48 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "仅限一次性使用",
     "text_pkg_damaged": "如包装破损请勿使用",
-    "text_language": "zh"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-cn-zh-pouch.png"
+   }
+  },
+  {
+   "id": "v14-cn-zh-shipper_carton",
+   "variant": "v14",
+   "market": "CN",
+   "language": "zh",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 14 Fr",
+    "barcode_data": "(01)02990000100016(11)260326(17)290326(10)L65354",
+    "hri_text": "(01) 02990000100016 (11) 260326 (17) 290326 (10) L65354",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "仅限一次性使用",
+    "text_pkg_damaged": "如包装破损请勿使用",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v14-cn-zh-shipper_carton.png"
    }
   },
   {
@@ -821,11 +1304,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)291115(10)L71870",
-    "hri_text": "(01) 08500001000167 (17) 291115 (10) L71870",
-    "expiry": "291115",
-    "lot": "L71870",
+    "barcode_data": "(01)02990000100030(11)260901(17)290901(10)L76185",
+    "hri_text": "(01) 02990000100030 (11) 260901 (17) 290901 (10) L76185",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -836,11 +1316,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
-    "text_single_use": "Single use",
+    "text_single_use": "For single use only",
     "text_pkg_damaged": "Do not use if package is damaged",
-    "text_language": "en"
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-us-en-unit_carton.png"
    }
   },
   {
@@ -851,11 +1336,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)290416(10)L39369",
-    "hri_text": "(01) 08500001000167 (17) 290416 (10) L39369",
-    "expiry": "290416",
-    "lot": "L39369",
+    "barcode_data": "(01)02990000100030(11)260721(17)290721(10)L24597",
+    "hri_text": "(01) 02990000100030 (11) 260721 (17) 290721 (10) L24597",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -866,11 +1348,48 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
-    "text_single_use": "Single use",
+    "text_single_use": "For single use only",
     "text_pkg_damaged": "Do not use if package is damaged",
-    "text_language": "en"
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-us-en-pouch.png"
+   }
+  },
+  {
+   "id": "v16-us-en-shipper_carton",
+   "variant": "v16",
+   "market": "US",
+   "language": "en",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 16 Fr",
+    "barcode_data": "(01)02990000100030(11)260826(17)290826(10)L90232",
+    "hri_text": "(01) 02990000100030 (11) 260826 (17) 290826 (10) L90232",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "For single use only",
+    "text_pkg_damaged": "Do not use if package is damaged",
+    "text_nrl_claim": "Not made with natural rubber latex",
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-us-en-shipper_carton.png"
    }
   },
   {
@@ -881,11 +1400,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)290220(10)L68573",
-    "hri_text": "(01) 08500001000167 (17) 290220 (10) L68573",
-    "expiry": "290220",
-    "lot": "L68573",
+    "barcode_data": "(01)02990000100030(11)260415(17)300415(10)L59019",
+    "hri_text": "(01) 02990000100030 (11) 260415 (17) 300415 (10) L59019",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -899,11 +1415,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Nur zur einmaligen Verwendung",
     "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
-    "text_language": "de"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-de-unit_carton.png"
    }
   },
   {
@@ -914,11 +1435,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)290718(10)L65206",
-    "hri_text": "(01) 08500001000167 (17) 290718 (10) L65206",
-    "expiry": "290718",
-    "lot": "L65206",
+    "barcode_data": "(01)02990000100030(11)260504(17)290504(10)L79747",
+    "hri_text": "(01) 02990000100030 (11) 260504 (17) 290504 (10) L79747",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -932,11 +1450,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Nur zur einmaligen Verwendung",
     "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
-    "text_language": "de"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-de-pouch.png"
+   }
+  },
+  {
+   "id": "v16-eu-de-shipper_carton",
+   "variant": "v16",
+   "market": "EU",
+   "language": "de",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 16 Fr",
+    "barcode_data": "(01)02990000100030(11)260923(17)290923(10)L29888",
+    "hri_text": "(01) 02990000100030 (11) 260923 (17) 290923 (10) L29888",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "Nur zur einmaligen Verwendung",
+    "text_pkg_damaged": "Nicht verwenden, wenn die Verpackung beschädigt ist",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-de-shipper_carton.png"
    }
   },
   {
@@ -947,11 +1505,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)290428(10)L42528",
-    "hri_text": "(01) 08500001000167 (17) 290428 (10) L42528",
-    "expiry": "290428",
-    "lot": "L42528",
+    "barcode_data": "(01)02990000100030(11)260101(17)290101(10)L33888",
+    "hri_text": "(01) 02990000100030 (11) 260101 (17) 290101 (10) L33888",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -965,11 +1520,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "À usage unique",
     "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
-    "text_language": "fr"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-fr-unit_carton.png"
    }
   },
   {
@@ -980,11 +1540,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000160",
-    "barcode_data": "(01)08500001000160(17)290623(10)L38338",
-    "hri_text": "(01) 08500001000160 (17) 290623 (10) L38338",
-    "expiry": "290623",
-    "lot": "L38338",
+    "barcode_data": "(01)02990000100030(11)260117(17)291317(10)L70970",
+    "hri_text": "(01) 02990000100030 (11) 260117 (17) 291317 (10) L70970",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -998,11 +1555,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "À usage unique",
     "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
-    "text_language": "fr"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-fr-pouch.png"
+   }
+  },
+  {
+   "id": "v16-eu-fr-shipper_carton",
+   "variant": "v16",
+   "market": "EU",
+   "language": "fr",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 16 Fr",
+    "barcode_data": "(01)02990000100016(11)260307(17)290307(10)L39262",
+    "hri_text": "(01) 02990000100016 (11) 260307 (17) 290307 (10) L39262",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "À usage unique",
+    "text_pkg_damaged": "Ne pas utiliser si l'emballage est endommagé",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-fr-shipper_carton.png"
    }
   },
   {
@@ -1013,11 +1610,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000160",
-    "barcode_data": "(01)08500001000160(17)290913(10)L21056",
-    "hri_text": "(01) 08500001000160 (17) 290913 (10) L21056",
-    "expiry": "290913",
-    "lot": "L21056",
+    "barcode_data": "(01)02990000100030(11)260612(17)290612(10)L28576",
+    "hri_text": "(01) 02990000100030 (11) 260612 (17) 290612 (10) L28576",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -1031,11 +1625,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Un solo uso",
     "text_pkg_damaged": "No utilizar si el envase está dañado",
-    "text_language": "es"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-es-unit_carton.png"
    }
   },
   {
@@ -1046,11 +1645,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)290526(10)L17923",
-    "hri_text": "(01) 08500001000167 (17) 290526 (10) L17923",
-    "expiry": "290526",
-    "lot": "L17923",
+    "barcode_data": "(01)02990000100030(11)260604(17)290604(10)L36721",
+    "hri_text": "(01) 02990000100030 (11) 260604 (17) 290604 (10) L36721",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -1064,11 +1660,51 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "Un solo uso",
     "text_pkg_damaged": "No utilizar si el envase está dañado",
-    "text_language": "es"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     40
+    ],
+    "barcode_file": "barcodes/v16-eu-es-pouch.png"
+   }
+  },
+  {
+   "id": "v16-eu-es-shipper_carton",
+   "variant": "v16",
+   "market": "EU",
+   "language": "es",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 16 Fr",
+    "barcode_data": "(01)02990000100030(11)260815(17)291315(10)L90808",
+    "hri_text": "(01) 02990000100030 (11) 260815 (17) 291315 (10) L90808",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": {
+     "name": "Example EU Representative GmbH (fictional)",
+     "address": "Musterstrasse 1, 00000 Musterstadt, Germany"
+    },
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "Un solo uso",
+    "text_pkg_damaged": "No utilizar si el envase está dañado",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-eu-es-shipper_carton.png"
    }
   },
   {
@@ -1079,11 +1715,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)290907(10)L23276",
-    "hri_text": "(01) 08500001000167 (17) 290907 (10) L23276",
-    "expiry": "290907",
-    "lot": "L23276",
+    "barcode_data": "(01)02990000100033(11)260110(17)290110(10)L45745",
+    "hri_text": "(01) 02990000100033 (11) 260110 (17) 290110 (10) L45745",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -1094,11 +1727,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "再使用禁止",
     "text_pkg_damaged": "包装が破損している場合は使用しないでください",
-    "text_language": "ja"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-jp-ja-unit_carton.png"
    }
   },
   {
@@ -1109,11 +1747,39 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)291301(10)L13077",
-    "hri_text": "(01) 08500001000167 (17) 291301 (10) L13077",
-    "expiry": "291301",
-    "lot": "L13077",
+    "barcode_data": "(01)02990000100030(11)260423(17)290423(10)L56154",
+    "hri_text": "(01) 02990000100030 (11) 260423 (17) 290423 (10) L56154",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "再使用禁止",
+    "text_pkg_damaged": "包装が破損している場合は使用しないでください",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-jp-ja-pouch.png"
+   }
+  },
+  {
+   "id": "v16-jp-ja-shipper_carton",
+   "variant": "v16",
+   "market": "JP",
+   "language": "ja",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 16 Fr",
+    "barcode_data": "(01)02990000100033(11)260227(17)290227(10)L97592",
+    "hri_text": "(01) 02990000100033 (11) 260227 (17) 290227 (10) L97592",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -1124,11 +1790,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "再使用禁止",
     "text_pkg_damaged": "包装が破損している場合は使用しないでください",
-    "text_language": "ja"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-jp-ja-shipper_carton.png"
    }
   },
   {
@@ -1139,11 +1810,8 @@
    "type": "unit_carton",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)291218(10)L66243",
-    "hri_text": "(01) 08500001000167 (17) 291218 (10) L66243",
-    "expiry": "291218",
-    "lot": "L66243",
+    "barcode_data": "(01)02990000100030(11)260322(17)290322(10)L99917",
+    "hri_text": "(01) 02990000100030 (11) 260322 (17) 290322 (10) L99917",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -1154,11 +1822,16 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "仅限一次性使用",
     "text_pkg_damaged": "如包装破损请勿使用",
-    "text_language": "zh"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-cn-zh-unit_carton.png"
    }
   },
   {
@@ -1169,11 +1842,8 @@
    "type": "pouch",
    "elements": {
     "product_name": "AquaPath sterile single-use catheter set 16 Fr",
-    "gtin": "08500001000167",
-    "barcode_data": "(01)08500001000167(17)291322(10)L85674",
-    "hri_text": "(01) 08500001000167 (17) 291322 (10) L85674",
-    "expiry": "291322",
-    "lot": "L85674",
+    "barcode_data": "(01)02990000100030(11)260305(17)300305(10)L99677",
+    "hri_text": "(01) 02990000100030 (11) 260305 (17) 300305 (10) L99677",
     "manufacturer": {
      "name": "Northwind Medical Devices (fictional)",
      "address": "1 Example Way, Springfield, XX 00000, USA"
@@ -1184,11 +1854,48 @@
      "date_of_manufacture",
      "use_by_date",
      "do_not_reuse",
-     "do_not_use_if_package_damaged"
+     "do_not_use_if_package_is_damaged"
     ],
     "text_single_use": "仅限一次性使用",
     "text_pkg_damaged": "如包装破损请勿使用",
-    "text_language": "zh"
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-cn-zh-pouch.png"
+   }
+  },
+  {
+   "id": "v16-cn-zh-shipper_carton",
+   "variant": "v16",
+   "market": "CN",
+   "language": "zh",
+   "type": "shipper_carton",
+   "elements": {
+    "product_name": "AquaPath sterile single-use catheter set 16 Fr",
+    "barcode_data": "(01)02990000100030(11)260205(17)290205(10)L20019",
+    "hri_text": "(01) 02990000100030 (11) 260205 (17) 290205 (10) L20019",
+    "manufacturer": {
+     "name": "Northwind Medical Devices (fictional)",
+     "address": "1 Example Way, Springfield, XX 00000, USA"
+    },
+    "ec_rep": null,
+    "symbols": [
+     "manufacturer",
+     "date_of_manufacture",
+     "use_by_date",
+     "do_not_reuse",
+     "do_not_use_if_package_is_damaged"
+    ],
+    "text_single_use": "仅限一次性使用",
+    "text_pkg_damaged": "如包装破损请勿使用",
+    "text_nrl_claim": null,
+    "storage_c": [
+     15,
+     30
+    ],
+    "barcode_file": "barcodes/v16-cn-zh-shipper_carton.png"
    }
   }
  ]

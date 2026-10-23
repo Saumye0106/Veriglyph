@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- MOCK. Invented structure used only to test the streaming mechanics. It is NOT evidence of the real GUDID schema. -->
+<gudid>
+  <device><identifiers><identifier><deviceId>00000000000017</deviceId><deviceIdIssuingAgency>GS1</deviceIdIssuingAgency></identifier></identifiers>
+    <deviceDescription>Example catheter kit</deviceDescription><singleUse>true</singleUse><labeledContainsNRL>false</labeledContainsNRL>
+    <storage><storageHandling><value>15</value></storageHandling></storage></device>
+  <device><identifiers><identifier><deviceId>00000000000024</deviceId><deviceIdIssuingAgency>HIBCC</deviceIdIssuingAgency></identifier></identifiers>
+    <deviceDescription>Example screw</deviceDescription><singleUse>false</singleUse></device>
+</gudid>

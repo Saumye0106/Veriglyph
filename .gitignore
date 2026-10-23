@@ -1,1 +1,8 @@
-data/*
+# Raw downloads stay local (AGENTS.md: no large binaries, no third-party docs)
+data/raw/
+*.zip
+__pycache__/
+.pytest_cache/
+.env
+data/synthetic/large/
+data/eval/impact_truth_large.json
