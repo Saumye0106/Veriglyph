@@ -18,6 +18,11 @@ def main():
     ap.add_argument("xml")
     ap.add_argument("--records", type=int, default=300)
     a = ap.parse_args()
+    import pathlib, re
+    if pathlib.Path(a.xml).is_dir():           # a folder of part files: profile the first part
+        a.xml = str(sorted(pathlib.Path(a.xml).glob("*.xml"),
+                           key=lambda f: int(re.search(r"Part(\d+)_", f.name).group(1)))[0])
+        print("profiling", a.xml)
 
     seen = collections.Counter()
     example = {}

@@ -14,16 +14,23 @@ Nothing here contains real company names, addresses, UDIs or lot codes (AGENTS.m
 
 ## Run order
 
+Paths below match the downloads as named on the team's machines (all under `data/raw/`).
+On Windows use `python` and backslashes.
+
 ```
-python3 -I scripts/data/build_symbol_registry.py data/raw/symbols/manifest.json data/rules/symbols.yaml
-python3 -I scripts/data/load_510k.py data/raw/pmnlstmn.txt data/synthetic/ref/product_codes.json
-python3 -I scripts/data/filter_recalls.py data/raw/enforcement data/eval/recall_patterns.json
-python3 -I scripts/data/gudid_profile.py data/raw/gudid_full_release_*.xml      # read the output, fix gudid_fields.json
-python3 -I scripts/data/load_gudid.py data/raw/gudid_full_release_*.xml data/synthetic/ref/gudid_profile.json --keyword catheter
+python3 -I scripts/data/build_symbol_registry.py data/raw/iso-15223-1-symbols/manifest.json data/rules/symbols.yaml
+python3 -I scripts/data/load_510k.py data/raw/pmnlstmn/pmnlstmn.txt data/synthetic/ref/product_codes.json
+python3 -I scripts/data/filter_recalls.py data/raw/device-enforcement-0001-of-0001.json data/eval/recall_patterns.json
+python3 -I scripts/data/gudid_profile.py data/raw/gudid_full_release_20261001      # profiles Part 1; read it, fix gudid_fields.json
+python3 -I scripts/data/load_gudid.py data/raw/gudid_full_release_20261001 data/synthetic/ref/gudid_profile.json --keyword catheter --parts 1-20
 python3 -I scripts/data/generate_synthetic.py . --pmn data/synthetic/ref/product_codes.json \
         --product-code <CODE> --gudid data/synthetic/ref/gudid_profile.json --recalls data/eval/recall_patterns.json
 cd backend && python3 -m pytest
 ```
+
+GUDID ships as 210 part files of about 100 MB each. `--parts 1-20` samples the first 20; drop it to
+read all of them (slow). `pmnlstmn.txt` is only the most recent month; the full 1996-to-now list is
+`PMN96CUR.zip` on the FDA 510(k) downloads page and gives much better product-code coverage.
 
 `--product-code` must be a real 510(k) product code you have confirmed fits a catheter set; it
 defaults to `TODO(verify)`. The generator refuses a code that is not in the 510(k) list.

@@ -7,7 +7,7 @@ was written; if a header row is present it is detected and skipped.
 
 Usage: python3 -I load_510k.py <pmnlstmn.txt> <out.json>
 """
-import collections, csv, json, sys
+import collections, csv, json, pathlib, sys
 
 COLS = ["knumber", "applicant", "contact", "street1", "street2", "city", "state",
         "country", "zip", "postal", "date_received", "decision_date", "decision",
@@ -31,6 +31,7 @@ def main(src, dst):
             s["types"][r["type"]] += 1
     out = {c: {"count": s["count"], "panel": s["panel"], "types": dict(s["types"])}
            for c, s in sorted(stats.items())}
+    pathlib.Path(dst).parent.mkdir(parents=True, exist_ok=True)
     json.dump({"source": "FDA 510(k) pmnlstmn", "skipped_rows": bad, "product_codes": out},
               open(dst, "w"), indent=1)
     print(f"{len(out)} product codes, {bad} malformed rows skipped -> {dst}")
