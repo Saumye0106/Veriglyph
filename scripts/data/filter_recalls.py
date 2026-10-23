@@ -40,6 +40,7 @@ def main(src, dst):
                          "product_type": r.get("product_type"),
                          "report_date": r.get("report_date"),
                          "categories": cats, "reason_for_recall": reason.strip()})
+    pathlib.Path(dst).parent.mkdir(parents=True, exist_ok=True)
     json.dump({"source": "openFDA device enforcement", "scanned": total,
                "kept": len(keep), "records": keep}, open(dst, "w"), indent=1)
     print(f"scanned {total}, kept {len(keep)} -> {dst}")
