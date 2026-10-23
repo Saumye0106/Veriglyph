@@ -1,0 +1,77 @@
+{
+ "note": "Defect taxonomy. Locations are NOT here (see ground_truth.json). seen_in_openfda_sample ids came from reasons paraphrased by a summariser; verify before citing.",
+ "types": [
+  {
+   "defect_type": "gtin_check_digit",
+   "rule_id": "gtin_check_digit",
+   "description": "GTIN fails the GS1 check digit",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": []
+  },
+  {
+   "defect_type": "gtin_wrong_variant",
+   "rule_id": "gtin_wrong_variant",
+   "description": "valid GTIN, but belongs to a different variant than the label",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": [
+    "Z-2401-2026"
+   ]
+  },
+  {
+   "defect_type": "barcode_hri_mismatch",
+   "rule_id": "barcode_hri_mismatch",
+   "description": "printed text differs from the data in the barcode",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": []
+  },
+  {
+   "defect_type": "expiry_invalid_date",
+   "rule_id": "expiry_invalid_date",
+   "description": "barcode date is not a real calendar date",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": []
+  },
+  {
+   "defect_type": "expiry_exceeds_shelf_life",
+   "rule_id": "expiry_exceeds_shelf_life",
+   "description": "expiry is later than manufacture date + validated shelf life",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": [
+    "Z-1857-2017",
+    "Z-2049-2015",
+    "Z-3031-2018"
+   ]
+  },
+  {
+   "defect_type": "missing_symbol",
+   "rule_id": "missing_symbol",
+   "description": "a required ISO 15223-1 symbol is absent",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": []
+  },
+  {
+   "defect_type": "stale_approved_text",
+   "rule_id": "stale_approved_text",
+   "description": "text is not the current approved wording",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": []
+  },
+  {
+   "defect_type": "claim_contradicts_master",
+   "rule_id": "claim_contradicts_master",
+   "description": "label claims latex-free, product master says it contains NRL",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": [
+    "Z-0464-2014",
+    "Z-1201-2018"
+   ]
+  },
+  {
+   "defect_type": "storage_range_mismatch",
+   "rule_id": "storage_range_mismatch",
+   "description": "label storage range differs from the product master",
+   "seeded_count": 3,
+   "seen_in_openfda_sample": []
+  }
+ ]
+}

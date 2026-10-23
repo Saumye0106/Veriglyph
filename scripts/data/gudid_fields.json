@@ -1,0 +1,17 @@
+{
+  "_status": "UNVERIFIED candidates. Confirm each against gudid_profile.py output before use, then set verified=true.",
+  "verified": false,
+  "record_filter_keyword_field": "description",
+  "fields": {
+    "description":     {"names": ["deviceDescription"],        "required": false},
+    "issuing_agency":  {"names": ["deviceIdIssuingAgency"],    "required": true},
+    "device_id":       {"names": ["deviceId"],                 "required": true},
+    "single_use":      {"names": ["singleUse"],                "required": true},
+    "sterile":         {"names": ["sterilizationPriorToUse"],  "required": false},
+    "contains_nrl":    {"names": ["labeledContainsNRL"],       "required": false},
+    "mri_safety":      {"names": ["MRISafetyStatus"],          "required": false},
+    "rx":              {"names": ["rx"],                       "required": false},
+    "storage_value":   {"names": ["value"],                    "required": false,
+                        "under": ["storage"]}
+  }
+}

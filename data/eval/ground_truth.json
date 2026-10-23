@@ -1,83 +1,170 @@
 {
  "note": "Ground truth for evaluation only. App code must not read this file.",
  "seed": 4242,
- "label_count": 36,
- "clean_label_count": 21,
+ "label_count": 54,
+ "clean_label_count": 27,
  "defects": [
   {
-   "label_id": "v16-eu-fr-pouch",
-   "defect_type": "gtin_check_digit",
-   "field": "gtin"
+   "label_id": "v12-cn-zh-pouch",
+   "defect_type": "missing_symbol",
+   "rule_id": "missing_symbol",
+   "field": "symbols"
   },
   {
-   "label_id": "v12-jp-ja-unit_carton",
-   "defect_type": "gtin_check_digit",
-   "field": "gtin"
+   "label_id": "v12-cn-zh-unit_carton",
+   "defect_type": "expiry_invalid_date",
+   "rule_id": "expiry_invalid_date",
+   "field": "barcode_data"
   },
   {
-   "label_id": "v16-eu-es-unit_carton",
-   "defect_type": "gtin_check_digit",
-   "field": "gtin"
-  },
-  {
-   "label_id": "v14-jp-ja-pouch",
+   "label_id": "v12-eu-de-pouch",
    "defect_type": "barcode_hri_mismatch",
+   "rule_id": "barcode_hri_mismatch",
    "field": "hri_text"
   },
   {
-   "label_id": "v14-eu-fr-pouch",
+   "label_id": "v12-eu-de-shipper_carton",
+   "defect_type": "storage_range_mismatch",
+   "rule_id": "storage_range_mismatch",
+   "field": "storage_c"
+  },
+  {
+   "label_id": "v12-eu-de-unit_carton",
+   "defect_type": "storage_range_mismatch",
+   "rule_id": "storage_range_mismatch",
+   "field": "storage_c"
+  },
+  {
+   "label_id": "v12-jp-ja-unit_carton",
    "defect_type": "barcode_hri_mismatch",
+   "rule_id": "barcode_hri_mismatch",
+   "field": "hri_text"
+  },
+  {
+   "label_id": "v12-us-en-shipper_carton",
+   "defect_type": "stale_approved_text",
+   "rule_id": "stale_approved_text",
+   "field": "text_single_use"
+  },
+  {
+   "label_id": "v14-cn-zh-shipper_carton",
+   "defect_type": "gtin_wrong_variant",
+   "rule_id": "gtin_wrong_variant",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v14-eu-de-pouch",
+   "defect_type": "expiry_exceeds_shelf_life",
+   "rule_id": "expiry_exceeds_shelf_life",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v14-eu-de-shipper_carton",
+   "defect_type": "gtin_wrong_variant",
+   "rule_id": "gtin_wrong_variant",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v14-eu-es-pouch",
+   "defect_type": "gtin_check_digit",
+   "rule_id": "gtin_check_digit",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v14-eu-fr-shipper_carton",
+   "defect_type": "barcode_hri_mismatch",
+   "rule_id": "barcode_hri_mismatch",
    "field": "hri_text"
   },
   {
    "label_id": "v14-us-en-pouch",
-   "defect_type": "barcode_hri_mismatch",
-   "field": "hri_text"
+   "defect_type": "stale_approved_text",
+   "rule_id": "stale_approved_text",
+   "field": "text_single_use"
   },
   {
-   "label_id": "v12-eu-fr-pouch",
-   "defect_type": "expiry_invalid_date",
-   "field": "expiry"
+   "label_id": "v14-us-en-shipper_carton",
+   "defect_type": "missing_symbol",
+   "rule_id": "missing_symbol",
+   "field": "symbols"
   },
   {
-   "label_id": "v16-jp-ja-pouch",
-   "defect_type": "expiry_invalid_date",
-   "field": "expiry"
+   "label_id": "v14-us-en-unit_carton",
+   "defect_type": "stale_approved_text",
+   "rule_id": "stale_approved_text",
+   "field": "text_single_use"
   },
   {
    "label_id": "v16-cn-zh-pouch",
+   "defect_type": "expiry_exceeds_shelf_life",
+   "rule_id": "expiry_exceeds_shelf_life",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v16-eu-de-unit_carton",
+   "defect_type": "expiry_exceeds_shelf_life",
+   "rule_id": "expiry_exceeds_shelf_life",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v16-eu-es-pouch",
+   "defect_type": "storage_range_mismatch",
+   "rule_id": "storage_range_mismatch",
+   "field": "storage_c"
+  },
+  {
+   "label_id": "v16-eu-es-shipper_carton",
    "defect_type": "expiry_invalid_date",
-   "field": "expiry"
+   "rule_id": "expiry_invalid_date",
+   "field": "barcode_data"
   },
   {
-   "label_id": "v12-eu-de-pouch",
+   "label_id": "v16-eu-fr-pouch",
+   "defect_type": "expiry_invalid_date",
+   "rule_id": "expiry_invalid_date",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v16-eu-fr-shipper_carton",
+   "defect_type": "gtin_wrong_variant",
+   "rule_id": "gtin_wrong_variant",
+   "field": "barcode_data"
+  },
+  {
+   "label_id": "v16-jp-ja-pouch",
    "defect_type": "missing_symbol",
+   "rule_id": "missing_symbol",
    "field": "symbols"
   },
   {
-   "label_id": "v14-eu-fr-unit_carton",
-   "defect_type": "missing_symbol",
-   "field": "symbols"
+   "label_id": "v16-jp-ja-shipper_carton",
+   "defect_type": "gtin_check_digit",
+   "rule_id": "gtin_check_digit",
+   "field": "barcode_data"
   },
   {
-   "label_id": "v12-jp-ja-pouch",
-   "defect_type": "missing_symbol",
-   "field": "symbols"
+   "label_id": "v16-jp-ja-unit_carton",
+   "defect_type": "gtin_check_digit",
+   "rule_id": "gtin_check_digit",
+   "field": "barcode_data"
   },
   {
    "label_id": "v16-us-en-pouch",
-   "defect_type": "stale_approved_text",
-   "field": "text_single_use"
+   "defect_type": "claim_contradicts_master",
+   "rule_id": "claim_contradicts_master",
+   "field": "text_nrl_claim"
   },
   {
-   "label_id": "v12-us-en-pouch",
-   "defect_type": "stale_approved_text",
-   "field": "text_single_use"
+   "label_id": "v16-us-en-shipper_carton",
+   "defect_type": "claim_contradicts_master",
+   "rule_id": "claim_contradicts_master",
+   "field": "text_nrl_claim"
   },
   {
    "label_id": "v16-us-en-unit_carton",
-   "defect_type": "stale_approved_text",
-   "field": "text_single_use"
+   "defect_type": "claim_contradicts_master",
+   "rule_id": "claim_contradicts_master",
+   "field": "text_nrl_claim"
   }
  ]
 }
