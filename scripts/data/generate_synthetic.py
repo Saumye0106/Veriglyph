@@ -132,6 +132,37 @@ def _ai(e, ai):
     import re
     return re.search(rf"\({ai}\)([^(]*)", e["barcode_data"]).group(1)
 
+def apply_defect(dtype, label, variant, own_gtin, other_gtin):
+    """Mutate one label in place to carry a single defect; return the changed field name.
+
+    own_gtin: the label's correct GTIN. other_gtin: a valid GTIN of a different item.
+    """
+    e = label["elements"]
+    if dtype == "gtin_check_digit":
+        bad = own_gtin[:13] + str((int(own_gtin[13]) + 3) % 10)
+        assert not gtin_check_ok(bad)
+        _swap_ai(e, "01", bad); return "barcode_data"
+    if dtype == "gtin_wrong_variant":
+        _swap_ai(e, "01", other_gtin); return "barcode_data"
+    if dtype == "barcode_hri_mismatch":
+        lot = _ai(e, "10")
+        e["hri_text"] = e["hri_text"].replace(lot, lot[:-1] + str((int(lot[-1]) + 1) % 10)); return "hri_text"
+    if dtype == "expiry_invalid_date":
+        x = _ai(e, "17"); _swap_ai(e, "17", x[:2] + "13" + x[4:]); return "barcode_data"
+    if dtype == "expiry_exceeds_shelf_life":
+        m = _ai(e, "11")
+        mfg = dt.date(2000 + int(m[:2]), int(m[2:4]), int(m[4:]))
+        _swap_ai(e, "17", yymmdd(add_months(mfg, variant["shelf_life_months"] + 12))); return "barcode_data"
+    if dtype == "missing_symbol":
+        e["symbols"] = [x for x in e["symbols"] if x != "do_not_reuse"]; return "symbols"
+    if dtype == "stale_approved_text":
+        e["text_single_use"] = STALE_SINGLE_USE_EN; return "text_single_use"
+    if dtype == "claim_contradicts_master":
+        e["text_nrl_claim"] = NRL_FREE_CLAIM; return "text_nrl_claim"
+    if dtype == "storage_range_mismatch":
+        e["storage_c"] = [15, 40]; return "storage_c"
+    raise ValueError(dtype)
+
 def seed_defects(labels, variants, rng):
     by_id = {l["id"]: l for l in labels}
     vmap = {v["id"]: v for v in variants}
@@ -147,31 +178,9 @@ def seed_defects(labels, variants, rng):
     plan += [("stale_approved_text", i) for i in stale_ids] + [("claim_contradicts_master", i) for i in claim_ids]
     truth = []
     for dtype, lid in plan:
-        l, e = by_id[lid], by_id[lid]["elements"]
-        v = vmap[l["variant"]]
-        if dtype == "gtin_check_digit":
-            bad = v["gtin"][:13] + str((int(v["gtin"][13]) + 3) % 10)
-            assert not gtin_check_ok(bad)
-            _swap_ai(e, "01", bad); field = "barcode_data"
-        elif dtype == "gtin_wrong_variant":
-            other = next(x for x in variants if x["id"] != v["id"])
-            _swap_ai(e, "01", other["gtin"]); field = "barcode_data"
-        elif dtype == "barcode_hri_mismatch":
-            lot = _ai(e, "10")
-            e["hri_text"] = e["hri_text"].replace(lot, lot[:-1] + str((int(lot[-1]) + 1) % 10)); field = "hri_text"
-        elif dtype == "expiry_invalid_date":
-            x = _ai(e, "17"); _swap_ai(e, "17", x[:2] + "13" + x[4:]); field = "barcode_data"
-        elif dtype == "expiry_exceeds_shelf_life":
-            mfg = dt.date(2000 + int(_ai(e, "11")[:2]), int(_ai(e, "11")[2:4]), int(_ai(e, "11")[4:]))
-            _swap_ai(e, "17", yymmdd(add_months(mfg, v["shelf_life_months"] + 12))); field = "barcode_data"
-        elif dtype == "missing_symbol":
-            e["symbols"] = [s for s in e["symbols"] if s != "do_not_reuse"]; field = "symbols"
-        elif dtype == "stale_approved_text":
-            e["text_single_use"] = STALE_SINGLE_USE_EN; field = "text_single_use"
-        elif dtype == "claim_contradicts_master":
-            e["text_nrl_claim"] = NRL_FREE_CLAIM; field = "text_nrl_claim"
-        else:  # storage_range_mismatch
-            e["storage_c"] = [15, 40]; field = "storage_c"
+        v = vmap[by_id[lid]["variant"]]
+        other = next(x for x in variants if x["id"] != v["id"])
+        field = apply_defect(dtype, by_id[lid], v, v["gtin"], other["gtin"])
         truth.append({"label_id": lid, "defect_type": dtype, "rule_id": dtype, "field": field})
     return sorted(truth, key=lambda t: t["label_id"])
 

@@ -110,7 +110,7 @@ def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols
     gtin = parse_gs1(code).get("01", "")
     out = [
         check_gtin_check_digit(gtin),
-        check_gtin_matches_master(gtin, variant["gtin"]),
+        check_gtin_matches_master(gtin, variant.get("gtin_by_level", {}).get(label.get("packaging_level"), variant["gtin"])),
         check_barcode_vs_hri(code, e["hri_text"]),
         check_dates_valid(code),
         check_shelf_life(code, variant["shelf_life_months"]),

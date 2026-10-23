@@ -39,3 +39,39 @@ defaults to `TODO(verify)`. The generator refuses a code that is not in the 510(
 
 `data/eval/ground_truth.json` is the evaluation answer key. App code must never read it;
 `backend/tests/` does, as the first evaluation of the hard checks.
+
+## Large dataset (for building and evaluating at scale)
+
+```
+python3 -I scripts/data/generate_large.py .  [--families 40] [--seed 777] [--images]
+```
+
+Writes database-shaped CSV tables to `data/synthetic/large/` (git-ignored, about 23 MB, regenerates
+in about 2 seconds, deterministic) plus `load.sql` (`\copy` statements in foreign-key order) and a
+`manifest.json` with row counts and hashes. Load order follows `docs/DATABASE.md`.
+
+| Item | Default |
+|---|---|
+| Product families / variants | 40 / ~180 (4 fictional manufacturers, 8 device types) |
+| Markets / languages | 5 (US, EU, JP, CN, KR) / 10 (en, de, fr, es, it, pt, nl, ja, zh, ko) |
+| Labels | ~5,400 (variant x market-language x 3 packaging levels) |
+| Label elements / source links | ~69k / ~83k (about 2% of elements have no link) |
+| Seeded defects | ~10% of labels, 9 types, at least 28 of each |
+| Change events | 400, ten types, each with a known impacted-label set |
+
+Answer keys (never read them from app code):
+- `data/eval/ground_truth_large.json`: which labels carry which defect (committed).
+- `data/eval/impact_truth_large.json`: per change event, the labels truly affected and the subset
+  reachable by following `element_source_link` rows (git-ignored, 17 MB, regenerated).
+  Link traversal alone finds about 98.6% of the truly affected labels. The gap is deliberate:
+  unlinked elements, and labels carrying superseded approved wording, are what the
+  `llm_suggested` impact path is for.
+
+Variant-level master facts (GTINs per packaging level, shelf life, storage, latex status) are
+stored in `product_field` with keys like `SYN-003-01.shelf_life_months`.
+`backend/tests/test_large_dataset.py` rebuilds every label from the tables only and checks the hard
+checks against the answer key, foreign keys, the impact truth and determinism.
+
+Limits: the 4 added translations (it, pt, nl, ko) and the other wording are our own and have had no
+native-speaker review. Device classes and rule clauses are `TODO(verify)`. GUDID and 510(k) values do
+not yet shape the master data (see above).
