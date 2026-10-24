@@ -26,13 +26,13 @@ def jload(v):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root"); ap.add_argument("--families", type=int, default=60)
-    ap.add_argument("--seed", type=int, default=777)
+    ap.add_argument("--seed", type=int, default=777); ap.add_argument("--events", type=int, default=400)
     ap.add_argument("--pmn"); ap.add_argument("--recalls"); ap.add_argument("--gudid")
     ap.add_argument("--out", default="data/synthetic/master"); ap.add_argument("--compact", action="store_true")
     a = ap.parse_args()
     root = pathlib.Path(a.root)
     cmd = [sys.executable, "-I", str(HERE / "generate_large.py"), str(root), "--families", str(a.families),
-           "--seed", str(a.seed)]
+           "--seed", str(a.seed), "--events", str(a.events)]
     for flag in ("pmn", "recalls", "gudid"):
         if getattr(a, flag): cmd += [f"--{flag}", getattr(a, flag)]
     subprocess.run(cmd, check=True)

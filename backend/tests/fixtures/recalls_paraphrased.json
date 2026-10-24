@@ -1,9 +1,47 @@
-{"_note": "Reasons are PARAPHRASES of real openFDA records (summarised by a tool), used only to test the filter. Not verbatim.",
+{
+ "_note": "Reasons are PARAPHRASES of real openFDA records (summarised by a tool), used only to test the filter. Not verbatim.",
  "results": [
-  {"recall_number":"Z-2401-2026","classification":"Class II","product_type":"Devices","reason_for_recall":"Incorrect GTIN on the label could lead users to identify the wrong potassium concentration."},
-  {"recall_number":"Z-1857-2017","classification":"Class II","product_type":"Devices","reason_for_recall":"Labeled expiration dates are later than the actual expiration dates."},
-  {"recall_number":"Z-0464-2014","classification":"Class II","product_type":"Devices","reason_for_recall":"Rubber bands are labeled latex free but contain natural rubber latex."},
-  {"recall_number":"Z-2049-2015","classification":"Class III","product_type":"Devices","reason_for_recall":"Primary labeling shows incorrect expiration dates."},
-  {"recall_number":"Z-0073-2027","classification":"Class II","product_type":"Devices","reason_for_recall":"Spore population below specification and shelf life shorter than labeled."},
-  {"recall_number":"Z-1107-2014","classification":"Class II","product_type":"Devices","reason_for_recall":"Battery takes slightly longer than the labeled 3 hours to reach full charge."}
- ]}
+  {
+   "recall_number": "Z-2401-2026",
+   "classification": "Class II",
+   "product_type": "Devices",
+   "reason_for_recall": "Incorrect GTIN on the label could lead users to identify the wrong potassium concentration."
+  },
+  {
+   "recall_number": "Z-1857-2017",
+   "classification": "Class II",
+   "product_type": "Devices",
+   "reason_for_recall": "Labeled expiration dates are later than the actual expiration dates."
+  },
+  {
+   "recall_number": "Z-0464-2014",
+   "classification": "Class II",
+   "product_type": "Devices",
+   "reason_for_recall": "Rubber bands are labeled latex free but contain natural rubber latex."
+  },
+  {
+   "recall_number": "Z-2049-2015",
+   "classification": "Class III",
+   "product_type": "Devices",
+   "reason_for_recall": "Primary labeling shows incorrect expiration dates."
+  },
+  {
+   "recall_number": "Z-0073-2027",
+   "classification": "Class II",
+   "product_type": "Devices",
+   "reason_for_recall": "Spore population below specification and shelf life shorter than labeled."
+  },
+  {
+   "recall_number": "Z-1107-2014",
+   "classification": "Class II",
+   "product_type": "Devices",
+   "reason_for_recall": "Battery takes slightly longer than the labeled 3 hours to reach full charge."
+  },
+  {
+   "recall_number": "Z-seal",
+   "classification": "Class II",
+   "product_type": "Devices",
+   "reason_for_recall": "Insufficient seal strength on sterile barrier packaging could compromise sterility."
+  }
+ ]
+}

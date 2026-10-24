@@ -91,7 +91,7 @@ def main():
     T = Rows()
     ld = lambda p: json.load(open(p, encoding="utf-8")) if p else None
     pmn, recalls, gudid = ld(a.pmn), ld(a.recalls), ld(a.gudid)
-    src_used = {"pmn": None, "recalls": None, "gudid": None}
+    src_used = {"pmn": None, "recalls": None, "gudid": None, "gudid_codes": None}
 
     # GUDID: share of labelled-contains-NRL devices sets how many variants contain latex
     p_nrl = 0.12
@@ -109,10 +109,15 @@ def main():
             weights[d] = 1.0 + 5.0 * cnt[d] / top
         src_used["recalls"] = {"records_used": len(recalls["records"]), "matching_recalls_by_defect": cnt}
     def pick_code(keyword):
+        g = (gudid or {}).get("keyword_hits", {}).get(keyword, {})
+        if g:                                            # GUDID: far more records, and real FDA product-code names
+            code, n = max(g.items(), key=lambda kv: (kv[1], kv[0]))
+            nm = gudid.get("product_codes", {}).get(code, {}).get("name", "")
+            return {"code": code, "evidence": f"{n} GUDID records mentioning '{keyword}' carry FDA product code {code} ({nm})"}
         hits = (pmn or {}).get("keyword_hits", {}).get(keyword, {})
         if not hits: return None
         code, n = max(hits.items(), key=lambda kv: (kv[1], kv[0]))
-        return {"code": code, "clearances_with_keyword": n, "panel": pmn["product_codes"][code]["panel"]}
+        return {"code": code, "evidence": f"{n} 510(k) clearances with '{keyword}' in the device name, panel {pmn['product_codes'][code]['panel']}"}
     now = T0.isoformat()
 
     # ---------------------------------------------------------------- reference tables
@@ -179,10 +184,8 @@ def main():
         key = next(k for k in kwd if k in dtype)
         pc = pick_code(key)
         pf(pid, pid, "product_code", pc["code"] if pc else "TODO(verify)")
-        pf(pid, pid, "product_code_evidence",
-           f"{pc['clearances_with_keyword']} 510(k) clearances in this file with '{key}' in the device name, panel {pc['panel']}" if pc
-           else "no 510(k) file supplied or no device name matched")
-        if pc: src_used["pmn"] = "product codes chosen by device-name keyword"
+        pf(pid, pid, "product_code_evidence", pc["evidence"] if pc else "no GUDID/510(k) input supplied or no keyword match")
+        if pc: src_used["pmn" if "510(k)" in pc["evidence"] else "gudid_codes"] = "product codes chosen by keyword evidence"
         nv = rng.randint(3, 6)
         for k, size in enumerate(rng.sample(sizes, nv)):
             vid = uid("variant", f, k); vcode = f"SYN-{f:03d}-{k:02d}"

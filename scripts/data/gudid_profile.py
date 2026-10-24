@@ -40,6 +40,10 @@ def main():
             continue
         # end event
         path = "/".join(stack[2:]) if depth > 2 else None
+        if depth >= 3 and el.attrib:
+            for ak, av in el.attrib.items():
+                ap_ = path + "@" + local(ak)
+                record_paths.add(ap_); example.setdefault(ap_, av[:60])
         if depth >= 3 and path is not None and (el.text or "").strip() and len(el) == 0:
             record_paths.add(path)
             example.setdefault(path, el.text.strip()[:60])
