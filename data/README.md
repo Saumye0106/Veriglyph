@@ -82,3 +82,26 @@ checks against the answer key, foreign keys, the impact truth and determinism.
 Limits: the 4 added translations (it, pt, nl, ko) and the other wording are our own and have had no
 native-speaker review. Device classes and rule clauses are `TODO(verify)`. GUDID and 510(k) values do
 not yet shape the master data (see above).
+
+## One consolidated JSON (all sources in one place)
+
+```
+python3 -I scripts/data/build_master_dataset.py . --families 60 \
+    --pmn data/synthetic/ref/product_codes.json --recalls data/eval/recall_patterns.json \
+    --gudid data/synthetic/ref/gudid_profile.json
+```
+
+Writes `data/synthetic/master/elexis_master_dataset.json` (git-ignored; 60 families gives about
+8,000 labels, 100k elements, 2 million lines, 85 MB pretty-printed; use `--compact` for a small file
+or raise `--families` for more) and `elexis_answer_keys.json` beside it.
+
+The document nests: `sources` > `reference` (markets, languages, rules, approved texts, the 74-symbol
+registry with licences) > `products` > `variants` > `labels` > `elements`, each element carrying its
+resolved `source_links`, then `change_events`. The `sources` block states for each input whether it was
+applied or not supplied. When you pass the real outputs:
+- the 510(k) list picks a product code per device type by device-name keyword (the evidence is stored beside it);
+- the openFDA recalls weight how often each defect type is seeded;
+- GUDID sets the share of variants that contain latex.
+
+The answer keys are a **second file on purpose**. If the labels and their own answers sat in one file, the
+checker could read the answers and every accuracy number would be meaningless.

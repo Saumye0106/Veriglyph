@@ -44,7 +44,7 @@ COMPANIES = [  # (name, address, EC rep name, EC rep address) all fictional
     ("Alder Lane Medical (fictional)", "7 Demo Street, Lakeside, XX 22222, USA", "Demo Conformity SARL (fictional)", "1 rue Exemple, 00000 Exempleville, France"),
     ("Quillon Biomedical (fictional)", "300 Test Avenue, Hillview, XX 33333, USA", "Test Authorised Rep SL (fictional)", "Calle Ejemplo 3, 00000 Ejemplo, Spain"),
 ]
-TYPES = [  # (device type, size options)
+TYPES = [  # (device type, size options); keyword links the type to 510(k) device names
     ("sterile single-use catheter set", ["10 Fr", "12 Fr", "14 Fr", "16 Fr", "18 Fr", "20 Fr"]),
     ("sterile surgical drape pack", ["Small", "Medium", "Large", "Extra large", "Standard", "Split"]),
     ("single-use syringe", ["1 mL", "3 mL", "5 mL", "10 mL", "20 mL", "50 mL"]),
@@ -82,10 +82,37 @@ def main():
     ap.add_argument("--defect-rate", type=float, default=0.10)
     ap.add_argument("--unlinked-rate", type=float, default=0.02)
     ap.add_argument("--events", type=int, default=400)
+    ap.add_argument("--pmn", help="product_codes.json from load_510k.py")
+    ap.add_argument("--recalls", help="recall_patterns.json from filter_recalls.py")
+    ap.add_argument("--gudid", help="gudid_profile.json from load_gudid.py")
     a = ap.parse_args()
     root = pathlib.Path(a.root); out = root / "data/synthetic/large"; out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(a.seed)
     T = Rows()
+    ld = lambda p: json.load(open(p, encoding="utf-8")) if p else None
+    pmn, recalls, gudid = ld(a.pmn), ld(a.recalls), ld(a.gudid)
+    src_used = {"pmn": None, "recalls": None, "gudid": None}
+
+    # GUDID: share of labelled-contains-NRL devices sets how many variants contain latex
+    p_nrl = 0.12
+    if gudid:
+        d = gudid.get("distributions", {}).get("contains_nrl", {}); tot = sum(d.values())
+        if tot and "true" in d:
+            p_nrl = min(0.5, max(0.02, d["true"] / tot)); src_used["gudid"] = f"p_nrl={p_nrl:.3f} from {tot} records"
+    # openFDA: more real recalls of a kind -> more seeded defects of that kind (floor of 1 keeps every type present)
+    weights = {d: 1.0 for d in DEFECTS}
+    if recalls:
+        cnt = {d: sum(1 for r in recalls["records"] if set(small.CATALOG[d][1]) & set(r["categories"]))
+               for d in DEFECTS}
+        top = max(cnt.values()) or 1
+        for d in DEFECTS:
+            weights[d] = 1.0 + 5.0 * cnt[d] / top
+        src_used["recalls"] = {"records_used": len(recalls["records"]), "matching_recalls_by_defect": cnt}
+    def pick_code(keyword):
+        hits = (pmn or {}).get("keyword_hits", {}).get(keyword, {})
+        if not hits: return None
+        code, n = max(hits.items(), key=lambda kv: (kv[1], kv[0]))
+        return {"code": code, "clearances_with_keyword": n, "panel": pmn["product_codes"][code]["panel"]}
     now = T0.isoformat()
 
     # ---------------------------------------------------------------- reference tables
@@ -146,12 +173,22 @@ def main():
         fam = {"idx": f, "id": pid, "name": pname, "company": f % len(COMPANIES), "variants": []}
         pf(pid, pid, "name", pname); pf(pid, pid, "manufacturer", f"{co[0]}, {co[1]}")
         pf(pid, pid, "ec_rep", f"{co[2]}, {co[3]}")
+        kwd = {"catheter": "catheter", "drape": "drape", "syringe": "syringe", "dressing": "dressing",
+               "glove": "glove", "administration": "administration", "canister": "canister",
+               "container": "container"}
+        key = next(k for k in kwd if k in dtype)
+        pc = pick_code(key)
+        pf(pid, pid, "product_code", pc["code"] if pc else "TODO(verify)")
+        pf(pid, pid, "product_code_evidence",
+           f"{pc['clearances_with_keyword']} 510(k) clearances in this file with '{key}' in the device name, panel {pc['panel']}" if pc
+           else "no 510(k) file supplied or no device name matched")
+        if pc: src_used["pmn"] = "product codes chosen by device-name keyword"
         nv = rng.randint(3, 6)
         for k, size in enumerate(rng.sample(sizes, nv)):
             vid = uid("variant", f, k); vcode = f"SYN-{f:03d}-{k:02d}"
             v = {"id": vid, "code": vcode, "family": fam, "size": size,
                  "shelf_life_months": rng.choice(SHELF), "storage_c": list(rng.choice(STORAGE)),
-                 "contains_nrl": (k == 0 and f % 3 == 0) or rng.random() < 0.12, "gtin_by_level": {}}
+                 "contains_nrl": (k == 0 and f % 3 == 0) or rng.random() < p_nrl, "gtin_by_level": {}}
             for lvl, ind in (("unit", "0"), ("box", "1"), ("shipper", "2")):
                 v["gtin_by_level"][lvl] = gtin14(ind + "29" + f"{f:05d}" + f"{k:02d}" + "000")
                 pf(vid, pid, f"{vcode}.gtin.{lvl}", v["gtin_by_level"][lvl])
@@ -206,7 +243,7 @@ def main():
         l["defect"] = d; l["stale_row"] = d == "stale_approved_text"
         truth.append({"label_id": l["id"], "label_key": l["key"], "defect_type": d, "rule_id": d,
                       "field": field, "element_key": FIELD_ELEMENT[field]})
-    WEIGHT = {"claim_contradicts_master": 0, "stale_approved_text": 5}   # rare-eligibility types, balanced below
+    WEIGHT = dict(weights); WEIGHT["claim_contradicts_master"] = 0; WEIGHT["stale_approved_text"] *= 5   # rare-eligibility types, balanced below
     for l in labels:
         if eligible(l, "claim_contradicts_master") and rng.random() < 0.35:   # only ~1% of labels can carry this one
             seed_one(l, "claim_contradicts_master"); continue
@@ -344,7 +381,7 @@ def main():
         "element_source_link": ["id", "label_element_id", "link_type", "product_field_id", "rule_version_id", "approved_text_id", "note"],
         "change_event": ["id", "type", "source_system", "source_record_id", "payload", "received_at", "status"],
     }
-    manifest = {"seed": a.seed, "families": a.families, "args": vars(a) | {"root": "."}, "tables": {}}
+    manifest = {"seed": a.seed, "families": a.families, "real_sources_applied": src_used, "args": vars(a) | {"root": "."}, "tables": {}}
     sql = ["-- run from this directory:  psql -f load.sql   (tables must already exist, see docs/DATABASE.md)\n"]
     for t, cols in COLS.items():
         p = out / f"{t}.csv"
