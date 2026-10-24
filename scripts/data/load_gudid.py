@@ -12,6 +12,8 @@ Usage: python3 -I load_gudid.py <file.xml|folder> <out.json> [--fields gudid_fie
 """
 import argparse, collections, json, pathlib, re, sys
 import xml.etree.ElementTree as ET
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from load_510k import KEYWORDS                      # same generic device words as the 510(k) tool
 
 def local(t):
     return t.rsplit("}", 1)[-1]
@@ -19,6 +21,9 @@ def local(t):
 def leaves(rec):
     """Yield (local tag, ancestor tags, text) for every leaf under a record."""
     def walk(el, anc):
+        for k, v in el.attrib.items():
+            if v.strip():
+                yield local(el.tag) + "@" + local(k), anc, v.strip()
         kids = list(el)
         if not kids:
             t = (el.text or "").strip()
@@ -60,6 +65,8 @@ def main():
 
     dist = {k: collections.Counter() for k in fields if k not in ("description",)}
     di_len = collections.Counter()
+    codes = {}                                              # product code -> {"name", "count"}
+    kw_hits = {k: collections.Counter() for k in KEYWORDS}
     seen_records = kept = 0
     hits = collections.Counter()
     done = False
@@ -69,6 +76,9 @@ def main():
         for ev, el in ET.iterparse(path, events=("start", "end")):
             if ev == "start":
                 depth += 1
+                continue
+            if depth == 2 and local(el.tag) == "header":     # file header, not a device record
+                el.clear(); depth -= 1
                 continue
             if depth == 2:
                 seen_records += 1
@@ -82,8 +92,16 @@ def main():
                 desc = " ".join(vals.get("description", [])).lower()
                 if a.keyword is None or a.keyword.lower() in desc:
                     kept += 1
+                    pcs, pns = vals.get("product_code", []), vals.get("product_code_name", [])
+                    for i, pc in enumerate(pcs):
+                        c = codes.setdefault(pc, {"name": pns[i] if i < len(pns) else "", "count": 0})
+                        c["count"] += 1
+                        text = (c["name"] + " " + desc).lower()
+                        for k in KEYWORDS:
+                            if k in text:
+                                kw_hits[k][pc] += 1
                     for f, vs in vals.items():
-                        if f == "description":
+                        if f in ("description", "product_code", "product_code_name"):
                             continue
                         if f == "device_id":
                             di_len[str(len(vs[0]))] += 1
@@ -112,6 +130,8 @@ def main():
            "records_read": seen_records, "records_kept": kept,
            "field_coverage_pct": {f: round(100 * hits[f] / seen_records, 2) for f in fields},
            "device_id_length": dict(di_len),
+           "product_codes": dict(sorted(codes.items(), key=lambda kv: -kv[1]["count"])[:500]),
+           "keyword_hits": {k: dict(c.most_common(10)) for k, c in kw_hits.items()},
            "distributions": {f: dict(c.most_common(25)) for f, c in dist.items() if f != "device_id"}}
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(out, open(a.out, "w"), indent=1)

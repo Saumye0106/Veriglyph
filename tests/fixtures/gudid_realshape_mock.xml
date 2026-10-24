@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Real GUDID element names and ns0 namespace prefix (from the user's Part1 profile). ALL VALUES INVENTED. -->
+<ns0:gudid xmlns:ns0="http://www.fda.gov/cdrh/gudid">
+<ns0:header><ns0:database frequency="monthly" id="1" type="FULL"><ns0:downloadFile part="1" totalParts="210" /><ns0:numberRecordXML>4</ns0:numberRecordXML></ns0:database><ns0:creationDate>2026-10-01T00:00:00</ns0:creationDate></ns0:header>
+<ns0:device><ns0:identifiers><ns0:identifier><ns0:deviceId>00000000000001</ns0:deviceId><ns0:deviceIdType>Primary</ns0:deviceIdType><ns0:deviceIdIssuingAgency>GS1</ns0:deviceIdIssuingAgency></ns0:identifier></ns0:identifiers>
+ <ns0:deviceDescription>Example urinary catheter kit</ns0:deviceDescription><ns0:singleUse>true</ns0:singleUse><ns0:labeledContainsNRL>false</ns0:labeledContainsNRL><ns0:labeledNoNRL>true</ns0:labeledNoNRL>
+ <ns0:expirationDate>true</ns0:expirationDate><ns0:lotBatch>true</ns0:lotBatch><ns0:manufacturingDate>false</ns0:manufacturingDate><ns0:serialNumber>false</ns0:serialNumber>
+ <ns0:sterilization><ns0:deviceSterile>true</ns0:deviceSterile><ns0:sterilizationPriorToUse>false</ns0:sterilizationPriorToUse></ns0:sterilization>
+ <ns0:productCodes><ns0:fdaProductCode><ns0:productCode>ZZA</ns0:productCode><ns0:productCodeName>Catheter, Example, Urological</ns0:productCodeName></ns0:fdaProductCode></ns0:productCodes></ns0:device>
+<ns0:device><ns0:identifiers><ns0:identifier><ns0:deviceId>00000000000002</ns0:deviceId><ns0:deviceIdIssuingAgency>GS1</ns0:deviceIdIssuingAgency></ns0:identifier></ns0:identifiers>
+ <ns0:deviceDescription>Example drainage catheter</ns0:deviceDescription><ns0:singleUse>true</ns0:singleUse><ns0:labeledContainsNRL>false</ns0:labeledContainsNRL>
+ <ns0:productCodes><ns0:fdaProductCode><ns0:productCode>ZZA</ns0:productCode><ns0:productCodeName>Catheter, Example, Urological</ns0:productCodeName></ns0:fdaProductCode></ns0:productCodes></ns0:device>
+<ns0:device><ns0:identifiers><ns0:identifier><ns0:deviceId>00000000000003</ns0:deviceId><ns0:deviceIdIssuingAgency>HIBCC</ns0:deviceIdIssuingAgency></ns0:identifier></ns0:identifiers>
+ <ns0:deviceDescription>Example examination glove</ns0:deviceDescription><ns0:singleUse>true</ns0:singleUse><ns0:labeledContainsNRL>true</ns0:labeledContainsNRL>
+ <ns0:productCodes><ns0:fdaProductCode><ns0:productCode>ZZB</ns0:productCode><ns0:productCodeName>Glove, Patient Examination, Example</ns0:productCodeName></ns0:fdaProductCode></ns0:productCodes></ns0:device>
+<ns0:device><ns0:identifiers><ns0:identifier><ns0:deviceId>00000000000004</ns0:deviceId><ns0:deviceIdIssuingAgency>GS1</ns0:deviceIdIssuingAgency></ns0:identifier></ns0:identifiers>
+ <ns0:deviceDescription>Example bone screw</ns0:deviceDescription><ns0:singleUse>false</ns0:singleUse><ns0:labeledContainsNRL>false</ns0:labeledContainsNRL>
+ <ns0:productCodes><ns0:fdaProductCode><ns0:productCode>ZZC</ns0:productCode><ns0:productCodeName>Screw, Example</ns0:productCodeName></ns0:fdaProductCode></ns0:productCodes></ns0:device>
+</ns0:gudid>

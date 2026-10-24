@@ -6,3 +6,4 @@ __pycache__/
 .env
 data/synthetic/large/
 data/eval/impact_truth_large.json
+data/synthetic/master/

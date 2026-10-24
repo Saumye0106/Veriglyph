@@ -42,3 +42,35 @@ def test_other_extractors_create_missing_output_folders(tmp_path):
     enf = tmp_path / "e.json"; enf.write_text('{"results": []}')
     run("filter_recalls.py", enf, tmp_path / "m/n/r.json")
     assert (tmp_path / "m/n/r.json").exists()
+
+REAL = ROOT / "tests/fixtures/gudid_realshape_mock.xml"
+
+def test_realshape_gudid_header_skipped_and_codes_aggregated(tmp_path):
+    out = tmp_path / "g.json"
+    r = run("load_gudid.py", REAL, out)
+    assert "not marked verified" not in r.stderr
+    g = json.load(open(out))
+    assert g["records_read"] == 4                                  # header is not a device
+    assert g["product_codes"]["ZZA"] == {"name": "Catheter, Example, Urological", "count": 2}
+    assert g["keyword_hits"]["catheter"] == {"ZZA": 2} and g["keyword_hits"]["glove"] == {"ZZB": 1}
+    assert g["distributions"]["contains_nrl"] == {"false": 3, "true": 1}
+    assert g["distributions"]["issuing_agency"] == {"GS1": 3, "HIBCC": 1}
+    assert g["distributions"]["label_has_expiry"] == {"true": 1}
+    assert g["field_coverage_pct"]["single_use"] == 100.0
+
+def test_gudid_output_drives_codes_and_latex_share(tmp_path):
+    g = tmp_path / "g.json"; run("load_gudid.py", REAL, g)
+    import shutil, subprocess
+    (tmp_path / "data/rules").mkdir(parents=True)
+    shutil.copy(ROOT / "data/rules/symbols.yaml", tmp_path / "data/rules/symbols.yaml")
+    subprocess.run([sys.executable, "-I", str(S / "generate_large.py"), str(tmp_path), "--families", "9", "--gudid", str(g)],
+                   check=True, capture_output=True)
+    import csv
+    pf = list(csv.DictReader(open(tmp_path / "data/synthetic/large/product_field.csv", encoding="utf-8")))
+    names = {r["product_id"]: r["value"] for r in pf if r["key"] == "name"}
+    codes = {r["product_id"]: r["value"] for r in pf if r["key"] == "product_code"}
+    ev = {r["product_id"]: r["value"] for r in pf if r["key"] == "product_code_evidence"}
+    cath = [i for i, n in names.items() if "catheter" in n]; glove = [i for i, n in names.items() if "glove" in n]
+    assert cath and all(codes[i] == "ZZA" and "2 GUDID records" in ev[i] for i in cath)
+    assert glove and all(codes[i] == "ZZB" for i in glove)
+    assert any(codes[i] == "TODO(verify)" for i in names)          # types with no keyword hit stay unverified
