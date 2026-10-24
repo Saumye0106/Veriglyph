@@ -130,10 +130,18 @@ def main():
         json.dump(master, fh, **kw)
     gt = json.load(open(root / "data/eval/ground_truth_large.json"))
     it = json.load(open(root / "data/eval/impact_truth_large.json"))
+    # impact sets are stored as positions in `label_ids` (document order of the master file): ~7x smaller than UUIDs
+    label_ids = [l["id"] for p in products for v in p["variants"] for l in v["labels"]]
+    pos = {lid: i for i, lid in enumerate(label_ids)}
+    impact = [{"change_event_id": e["change_event_id"], "type": e["type"],
+               "expected": [pos[x] for x in e["expected_label_ids"]],
+               "reachable_via_links": [pos[x] for x in e["reachable_via_links_label_ids"]]} for e in it["events"]]
     with open(out / "elexis_answer_keys.json", "w", encoding="utf-8") as fh:
         json.dump({"note": "ANSWER KEYS. Never read from app code. Keep separate from the dataset.",
                    "seeded_defects": {k: gt[k] for k in ("seed", "label_count", "clean_label_count", "defects")},
-                   "impact_truth": it["events"], "impact_truth_note": it["note"]}, fh, **kw)
+                   "label_ids": label_ids,
+                   "impact_truth_note": it["note"] + " Lists hold indexes into label_ids.",
+                   "impact_truth": impact}, fh, **kw)
     n = sum(1 for _ in open(out / "elexis_master_dataset.json", encoding="utf-8"))
     print(f"elexis_master_dataset.json: {n:,} lines, {(out / 'elexis_master_dataset.json').stat().st_size/1e6:.1f} MB")
 
