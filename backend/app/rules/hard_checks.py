@@ -34,7 +34,8 @@ def parse_gs1(text: str) -> dict[str, str]:
     return {ai: val.replace(" ", "") for ai, val in _AI.findall(text)}
 
 def parse_yymmdd(s: str) -> dt.date | None:
-    """GS1 date. Day 00 means last day of the month. Returns None if invalid."""
+    """GS1 date. Day 00 is read as 'last day of the month'; whether every date AI allows 00 is TODO(verify).
+    Returns None if invalid."""
     if len(s) != 6 or not s.isdigit():
         return None
     yy, mm, dd = int(s[:2]), int(s[2:4]), int(s[4:])
@@ -54,14 +55,26 @@ def add_months(d: dt.date, n: int) -> dt.date:
 
 # ---------------------------------------------------------------------- checks
 def check_gtin_check_digit(gtin: str):
-    if not gtin_check_ok(gtin):
+    # AI (01) always carries 14 digits; a valid 13-digit number is still a malformed AI (01) value
+    if len(gtin) != 14 or not gtin_check_ok(gtin):
         return Finding("gtin_check_digit", "gtin", "valid GS1 check digit", gtin)
 
 def check_gtin_matches_master(gtin: str, master_gtin: str):
-    if not gtin_check_ok(gtin):
+    if len(gtin) != 14 or not gtin_check_ok(gtin):
         return None                      # malformed GTIN is reported by check_gtin_check_digit
     if gtin != master_gtin:
         return Finding("gtin_wrong_variant", "gtin", master_gtin, gtin)
+
+def check_barcode_structure(barcode_text: str):
+    """Structural problems a dictionary parse would hide: repeated AIs, over-long lot (AI 10).
+    Maximum AI (10) length of 20 is from memory of the GS1 General Specifications: TODO(verify)."""
+    ais = [a for a, _ in _AI.findall(barcode_text)]
+    dup = sorted({a for a in ais if ais.count(a) > 1})
+    if dup:
+        return Finding("barcode_structure", f"AI {dup}", "each AI at most once", f"repeated: {dup}")
+    lot = parse_gs1(barcode_text).get("10", "")
+    if len(lot) > 20:
+        return Finding("barcode_structure", "AI(10)", "at most 20 characters (TODO(verify))", f"{len(lot)} characters")
 
 def check_barcode_vs_hri(barcode_text: str, hri_text: str):
     a, b = parse_gs1(barcode_text), parse_gs1(hri_text)
@@ -111,6 +124,7 @@ def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols
     out = [
         check_gtin_check_digit(gtin),
         check_gtin_matches_master(gtin, variant.get("gtin_by_level", {}).get(label.get("packaging_level"), variant["gtin"])),
+        check_barcode_structure(code),
         check_barcode_vs_hri(code, e["hri_text"]),
         check_dates_valid(code),
         check_shelf_life(code, variant["shelf_life_months"]),

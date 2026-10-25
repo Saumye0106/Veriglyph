@@ -1,0 +1,7 @@
+# Everything needed to run the data scripts and the test suite.
+# Lower bounds are the versions this was developed against.
+pyyaml>=6.0
+numpy>=1.26
+pillow>=10.0
+zxing-cpp>=2.3        # create_barcode(..., gs1=True) is used for GS1 DataMatrix
+pytest>=8.0

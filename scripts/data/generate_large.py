@@ -315,7 +315,7 @@ def main():
         dep_true.setdefault(appr[(key, lang)], set()).update(ids)
 
     # ---------------------------------------------------------------- change events + impact truth
-    events, impact = [], []
+    impact = []
     kinds = (["shelf_life_changed"] * 80 + ["storage_changed"] * 60 + ["nrl_flag_changed"] * 40 + ["gtin_changed"] * 30
              + ["product_renamed"] * 30 + ["manufacturer_address_changed"] * 40 + ["ec_rep_changed"] * 20
              + ["approved_text_revised"] * 55 + ["approved_text_source_revised"] * 15 + ["required_symbols_revised"] * 30)
@@ -406,7 +406,7 @@ def main():
                        "text point at the superseded row). App code must not read this file.",
                "events": impact}, open(root / "data/eval/impact_truth_large.json", "w"), indent=0)
     manifest.update(labels=len(labels), defects=len(truth), elements=total_elements,
-                    unlinked_elements=unlinked_elements, events=len(events or impact))
+                    unlinked_elements=unlinked_elements, events=len(impact))
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     if a.images:
         import numpy as np, zxingcpp

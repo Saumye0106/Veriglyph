@@ -17,7 +17,7 @@ Usage: python3 -I generate_synthetic.py <repo_root> [--pmn data/synthetic/ref/pr
         [--recalls data/eval/recall_patterns.json]
 Deterministic: same inputs, same output.
 """
-import argparse, copy, datetime as dt, json, pathlib, random, sys
+import argparse, datetime as dt, json, pathlib, random, sys
 import numpy as np
 import yaml
 import zxingcpp
@@ -94,7 +94,6 @@ def build_variants():
     return out
 
 def build_labels(variants, rng):
-    vmap = {v["id"]: v for v in variants}
     labels = []
     for v in variants:
         for market, langs in MARKET_LANGS.items():

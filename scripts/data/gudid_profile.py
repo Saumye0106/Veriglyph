@@ -7,8 +7,21 @@ output back, and only then trust scripts/data/gudid_fields.json.
 
 Usage: python3 -I gudid_profile.py <file.xml> [--records 300]
 """
-import argparse, collections, sys
+import argparse, collections, re, sys
 import xml.etree.ElementTree as ET
+
+# Example values are shown only for structural fields. Anything that can identify a company or a person
+# (names, emails, phones, DUNS, brand, catalog and model numbers, descriptions, device ids) is replaced.
+SENSITIVE = re.compile(r"email|phone|contact|duns|company|brand|catalog|model|description|deviceId|"
+                       r"publicDeviceRecordKey|submissionNumber|containsDINumber|gmdn", re.I)
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+
+def show(path, value):
+    return "<redacted>" if SENSITIVE.search(path) or EMAIL.search(value) else value
+
+def scrub_xml(xml):
+    xml = EMAIL.sub("<redacted>", xml)
+    return re.sub(r"(<[^>]*(?:%s)[^>]*>)[^<]+" % SENSITIVE.pattern, r"\1<redacted>", xml, flags=re.I)
 
 def local(tag):
     return tag.rsplit("}", 1)[-1]
@@ -18,7 +31,7 @@ def main():
     ap.add_argument("xml")
     ap.add_argument("--records", type=int, default=300)
     a = ap.parse_args()
-    import pathlib, re
+    import pathlib
     if pathlib.Path(a.xml).is_dir():           # a folder of part files: profile the first part
         a.xml = str(sorted(pathlib.Path(a.xml).glob("*.xml"),
                            key=lambda f: int(re.search(r"Part(\d+)_", f.name).group(1)))[0])
@@ -63,9 +76,9 @@ def main():
     print(f"record element: {rec_tag if first else '(none found)'}   records read: {n}")
     print("\nleaf paths (relative to the record), records containing it, example value:")
     for p, c in sorted(seen.items()):
-        print(f"  {c:>5}/{n}  {p}   e.g. {example[p]!r}")
+        print(f"  {c:>5}/{n}  {p}   e.g. {show(p, example[p])!r}")
     print("\n--- first record (truncated to 6000 chars) ---")
-    print(first)
+    print(scrub_xml(first or ""))
 
 if __name__ == "__main__":
     sys.exit(main())

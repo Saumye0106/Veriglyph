@@ -5,10 +5,10 @@ Barcodes are decoded from the PNG files, not taken from the JSON.
 """
 import json, pathlib, subprocess, sys, shutil, tempfile
 import numpy as np
-import pytest, yaml
+import yaml
 import zxingcpp
 from PIL import Image
-from app.rules.hard_checks import run_hard_checks, parse_gs1
+from app.rules.hard_checks import run_hard_checks
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 FAMILY = json.load(open(ROOT / "data/synthetic/demo_family.json", encoding="utf-8"))
