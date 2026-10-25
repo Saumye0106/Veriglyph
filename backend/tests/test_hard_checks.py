@@ -36,3 +36,13 @@ def test_invalid_dates_do_not_cascade():
 def test_bad_gtin_does_not_cascade_into_variant_rule():
     assert h.check_gtin_matches_master("04006381333932", "04006381333931") is None
     assert h.check_gtin_matches_master("00614141999996", "04006381333931").rule_id == "gtin_wrong_variant"
+
+
+def test_ai01_must_be_14_digits_even_if_checksum_is_valid():
+    assert h.check_gtin_check_digit("4006381333931").rule_id == "gtin_check_digit"      # valid EAN-13, wrong length for AI 01
+    assert h.check_gtin_check_digit("04006381333931") is None
+
+def test_repeated_ai_and_long_lot_are_flagged():
+    assert h.check_barcode_structure("(01)04006381333931(10)A(10)B").rule_id == "barcode_structure"
+    assert h.check_barcode_structure("(01)04006381333931(10)" + "A" * 21).rule_id == "barcode_structure"
+    assert h.check_barcode_structure("(01)04006381333931(10)" + "A" * 20) is None

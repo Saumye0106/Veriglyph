@@ -7,3 +7,4 @@ __pycache__/
 data/synthetic/large/
 data/eval/impact_truth_large.json
 data/synthetic/master/
+gudid_profile.txt

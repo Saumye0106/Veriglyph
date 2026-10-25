@@ -87,7 +87,6 @@ def main():
 
     symbols = yaml.safe_load(open(root / "data/rules/symbols.yaml", encoding="utf-8"))
     applied = manifest.get("real_sources_applied", {})
-    ref = lambda p: bool(p) and pathlib.Path(p).exists()
     sources = [
         {"name": "ISO 15223-1 symbol SVGs (Wikimedia Commons)", "status": "used", "records": len(symbols["symbols"]),
          "how": "symbol registry; every label symbol id must exist in it", "licence_note": "5 files CC BY-SA 4.0, rest public domain"},

@@ -74,3 +74,13 @@ def test_gudid_output_drives_codes_and_latex_share(tmp_path):
     assert cath and all(codes[i] == "ZZA" and "2 GUDID records" in ev[i] for i in cath)
     assert glove and all(codes[i] == "ZZB" for i in glove)
     assert any(codes[i] == "TODO(verify)" for i in names)          # types with no keyword hit stay unverified
+
+def test_profiler_never_prints_identifying_values(tmp_path):
+    x = tmp_path / "p.xml"
+    x.write_text('<g xmlns:n="u"><n:header/><n:device><n:contacts><n:email>jane.doe@example.com</n:email>'
+                 '<n:phone>+1(555)010-0100</n:phone></n:contacts><n:companyName>ACME REAL CO</n:companyName>'
+                 '<n:dunsNumber>123456789</n:dunsNumber><n:singleUse>true</n:singleUse></n:device></g>')
+    out = run("gudid_profile.py", x).stdout
+    for secret in ["jane.doe", "555", "ACME", "123456789"]:
+        assert secret not in out, secret
+    assert "singleUse" in out and "'true'" in out                 # structural values still shown
