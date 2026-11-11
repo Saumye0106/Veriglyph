@@ -57,6 +57,7 @@ class ChangeOut(BaseModel):
     payload: dict[str, Any]
     received_at: datetime
     status: str
+    impacted: int | None = None
 
 
 class WorkOut(BaseModel):
@@ -204,10 +205,14 @@ class DecisionOut(BaseModel):
 
 
 class ReviewItemRow(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     status: str
     label_version_id: uuid.UUID
+    label_id: uuid.UUID | None = None
+    market: str | None = None
+    language: str | None = None
+    packaging_level: str | None = None
+    version_no: int | None = None
 
 
 class ReviewOut(BaseModel):

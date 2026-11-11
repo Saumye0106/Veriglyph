@@ -219,12 +219,17 @@ def item_detail(session: Session, request_id: uuid.UUID, item_id: uuid.UUID) -> 
     findings: list[dict[str, Any]] = []
     if run:
         rows = session.execute(
-            sa.select(Finding, Rule.code).join(RuleVersion, RuleVersion.id == Finding.rule_version_id)
+            sa.select(Finding, Rule.code, RuleVersion.citation_doc, RuleVersion.citation_clause,
+                      RuleVersion.citation_version, RuleVersion.version_no)
+            .join(RuleVersion, RuleVersion.id == Finding.rule_version_id)
             .join(Rule, Rule.id == RuleVersion.rule_id).where(Finding.check_run_id == run.id)
             .order_by(Finding.severity, Rule.code)).all()
-        findings = [{"id": f.id, "rule_code": code, "severity": f.severity, "status": f.status,
-                     "blocking": f.severity in BLOCKING_SEVERITIES, "message": f.message,
-                     "suggested_fix": f.suggested_fix} for f, code in rows]
+        findings = [{"id": f.id, "rule_code": code, "rule_version_no": vno, "severity": f.severity,
+                     "status": f.status, "kind": f.kind, "blocking": f.severity in BLOCKING_SEVERITIES,
+                     "message": f.message, "expected": f.expected, "found": f.found,
+                     "suggested_fix": f.suggested_fix, "citation_doc": doc, "citation_clause": clause,
+                     "citation_version": cver}
+                    for f, code, doc, clause, cver, vno in rows]
     decision = session.scalars(sa.select(Decision).where(Decision.review_item_id == item.id)
                                .order_by(Decision.decided_at.desc())).first()
     reasons = list(session.scalars(sa.select(ImpactItem.reason).where(

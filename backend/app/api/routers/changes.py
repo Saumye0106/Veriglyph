@@ -82,7 +82,16 @@ def list_changes(limit: int = Query(50, ge=1, le=200), cursor: str | None = None
     rows = list(session.scalars(stmt))
     more = len(rows) > limit
     rows = rows[:limit]
-    return ChangePage(items=[ChangeOut.model_validate(r) for r in rows],
+    counts = dict(session.execute(
+        sa.select(ImpactItem.change_event_id, sa.func.count()).where(
+            ImpactItem.change_event_id.in_([r.id for r in rows]), ImpactItem.accepted.is_not(False))
+        .group_by(ImpactItem.change_event_id)).all())
+    items = []
+    for r in rows:
+        out = ChangeOut.model_validate(r)
+        out.impacted = counts.get(r.id, 0) if r.status != "received" else None
+        items.append(out)
+    return ChangePage(items=items,
                       next_cursor=_encode(rows[-1].received_at, rows[-1].id) if more else None)
 
 

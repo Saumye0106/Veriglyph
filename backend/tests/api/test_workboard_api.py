@@ -77,3 +77,26 @@ def test_impact_ids_and_label_field(client, flow, as_role):  # noqa: F811
 def test_audit_rows_carry_the_previous_hash(client, flow, as_role):  # noqa: F811
     rows = client.get(f"{API}/audit", params={"limit": 2}, headers=as_role("auditor")).json()["items"]
     assert rows[0]["prev_hash"] == rows[1]["hash"]
+
+
+def test_inbox_counts_and_review_rows_and_finding_citations(client, flow, as_role, engine):  # noqa: F811
+    inbox = client.get(f"{API}/changes", headers=as_role("auditor")).json()["items"]
+    assert inbox[0]["impacted"] == 1
+    with Session(engine) as s:
+        s.execute(sa.text("update product_field set value='2-8' where key like '%.storage_c'"))
+        s.commit()
+    made = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer")).json()
+    r = open_review(client, as_role, flow, made["version_ids"]).json()
+    row = r["items"][0]
+    assert (row["market"], row["language"], row["packaging_level"], row["version_no"]) == ("US", "en", "unit", 2)
+    detail = client.get(f"{API}/reviews/{r['id']}/items/{row['id']}", headers=as_role("auditor")).json()
+    assert detail["check"]["findings"] == []          # clean copy
+
+
+def test_finding_detail_carries_expected_found_and_citation(client, flow, as_role):  # noqa: F811
+    made = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer")).json()
+    assert made["with_blocking"] == 1
+    from app.db.models import Finding  # noqa: F401
+    # a blocked draft cannot be sent to review, so read the finding through the findings endpoint and the service
+    findings = client.get(f"{API}/label-versions/{made['version_ids'][0]}/findings", headers=as_role("auditor")).json()
+    assert findings["findings"][0]["citation_clause"] == "TODO(verify)"

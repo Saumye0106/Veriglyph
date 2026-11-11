@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import Principal, get_session, require_roles, require_signature
 from app.api.schemas import DecisionIn, DecisionOut, ReplaceIn, ReviewBrief, ReviewIn, ReviewItemRow, ReviewOut
 from app.core.errors import NotFound
-from app.db.models import ReleasePackage, ReviewItem, ReviewRequest
+from app.db.models import Label, LabelVersion, ReleasePackage, ReviewItem, ReviewRequest
 from app.services import review
 
 router = APIRouter(prefix="/reviews", tags=["reviews"])
@@ -54,8 +54,9 @@ def get_item(request_id: uuid.UUID, item_id: uuid.UUID, _: Principal = Depends(r
 
 @router.post("/{request_id}/items", response_model=ReviewItemRow, status_code=201)
 def replace_item(request_id: uuid.UUID, body: ReplaceIn, principal: Principal = Depends(require_roles(*OPEN)),
-                 session: Session = Depends(get_session)) -> ReviewItem:
-    return review.replace_item(session, request_id, body.label_version_id, principal.user.id)
+                 session: Session = Depends(get_session)) -> ReviewItemRow:
+    item = review.replace_item(session, request_id, body.label_version_id, principal.user.id)
+    return ReviewItemRow(id=item.id, status=item.status, label_version_id=item.label_version_id)
 
 
 @router.post("/{request_id}/items/{item_id}/decision", response_model=DecisionOut, status_code=201)
@@ -80,13 +81,19 @@ def _release_id(session: Session, request_id: uuid.UUID) -> uuid.UUID | None:
 
 def _summary(session: Session, req: ReviewRequest, limit: int, cursor: uuid.UUID | None) -> ReviewOut:
     counts = _counts(session, req.id)
-    stmt = sa.select(ReviewItem).where(ReviewItem.review_request_id == req.id).order_by(ReviewItem.id).limit(limit + 1)
+    stmt = (sa.select(ReviewItem, Label, LabelVersion)
+            .join(LabelVersion, LabelVersion.id == ReviewItem.label_version_id)
+            .join(Label, Label.id == LabelVersion.label_id)
+            .where(ReviewItem.review_request_id == req.id).order_by(ReviewItem.id).limit(limit + 1))
     if cursor:
         stmt = stmt.where(ReviewItem.id > cursor)
-    rows = list(session.scalars(stmt))
+    rows = list(session.execute(stmt).all())
     more = len(rows) > limit
     rows = rows[:limit]
     return ReviewOut(id=req.id, change_event_id=req.change_event_id, opened_by=req.opened_by, status=req.status,
                      counts=counts, release_id=_release_id(session, req.id),
-                     items=[ReviewItemRow.model_validate(r) for r in rows],
-                     next_cursor=str(rows[-1].id) if more else None)
+                     items=[ReviewItemRow(id=i.id, status=i.status, label_version_id=i.label_version_id,
+                                          label_id=lab.id, market=lab.market_code, language=lab.language_code,
+                                          packaging_level=lab.packaging_level, version_no=v.version_no)
+                            for i, lab, v in rows],
+                     next_cursor=str(rows[-1][0].id) if more else None)
