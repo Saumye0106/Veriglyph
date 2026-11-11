@@ -67,3 +67,40 @@ def engine(db_url: URL) -> Iterator[sa.Engine]:
 def session(engine: sa.Engine) -> Iterator[Session]:
     with Session(engine) as s:
         yield s
+
+
+ROOT = os.path.dirname(BACKEND)
+LARGE = os.path.join(ROOT, "data", "synthetic", "large")
+
+
+@pytest.fixture(scope="session")
+def loaded_db_url(template_db: str) -> Iterator[URL]:
+    """The large synthetic set loaded once per run. Tests must roll back; they share this database."""
+    if not os.path.exists(os.path.join(LARGE, "load.sql")):
+        pytest.skip("large dataset not generated (scripts/data/generate_large.py)")
+    from pathlib import Path
+
+    from app.db import seed
+    from app.services import rulebase
+
+    admin = make_url(ADMIN_URL)  # type: ignore[arg-type]
+    name = f"elexis_big_{uuid.uuid4().hex[:8]}"
+    _admin_exec(admin, f'CREATE DATABASE "{name}" TEMPLATE "{template_db}"')
+    url = admin.set(database=name)
+    seed.load(url.render_as_string(hide_password=False).replace("postgresql+psycopg://", "postgresql://"), Path(LARGE))
+    engine = sa.create_engine(url)
+    with Session(engine) as s:
+        rulebase.sync_hard_rules(s)
+        s.commit()
+    engine.dispose()
+    yield url
+    _admin_exec(admin, f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
+
+
+@pytest.fixture()
+def loaded(loaded_db_url: URL) -> Iterator[Session]:
+    engine = sa.create_engine(loaded_db_url)
+    with Session(engine) as s:
+        yield s
+        s.rollback()
+    engine.dispose()

@@ -1,6 +1,7 @@
 """Small admin commands.
 
     python -m app.cli set-password reviewer@example.invalid     (prompts, or reads ELEXIS_NEW_PASSWORD)
+    python -m app.cli sync-rules                                (adds the hard-check rules that are missing)
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ from sqlalchemy.orm import Session
 from app.core.security import hash_password
 from app.db.models import AppUser
 from app.db.session import make_engine
+from app.services import rulebase
 
 
 def set_password(email: str, password: str) -> None:
@@ -29,9 +31,18 @@ def set_password(email: str, password: str) -> None:
     print(f"password set for {email}")
 
 
+def sync_rules() -> None:
+    with Session(make_engine(os.environ["ELEXIS_DATABASE_URL"])) as session:
+        created = rulebase.sync_hard_rules(session)
+        session.commit()
+    print(f"{created} rule(s) added")
+
+
 def main(argv: list[str]) -> None:
     if len(argv) == 3 and argv[1] == "set-password":
         set_password(argv[2], os.environ.get("ELEXIS_NEW_PASSWORD") or getpass.getpass("new password: "))
+    elif argv[1:] == ["sync-rules"]:
+        sync_rules()
     else:
         raise SystemExit(__doc__)
 

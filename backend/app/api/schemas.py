@@ -105,3 +105,42 @@ class VerifyOut(BaseModel):
     checked: int
     broken_at: int | None = None
     reason: str | None = None
+
+
+class CheckRunOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: uuid.UUID
+    label_version_id: uuid.UUID
+    rule_base_hash: str
+    started_at: datetime
+    finished_at: datetime | None
+    status: str
+
+
+class CheckSummary(BaseModel):
+    check_run_id: uuid.UUID
+    findings: int
+    blocking: int
+    rule_base_hash: str
+
+
+class FindingOut(BaseModel):
+    id: uuid.UUID
+    rule_version_id: uuid.UUID
+    rule_code: str
+    citation_doc: str | None
+    citation_clause: str | None
+    kind: str
+    severity: str
+    blocking: bool
+    element_key: str | None
+    expected: str
+    found: str
+    message: str
+    suggested_fix: str | None
+    status: str
+
+
+class FindingList(BaseModel):
+    check_run: CheckRunOut | None
+    findings: list[FindingOut]

@@ -115,22 +115,48 @@ def check_storage(label_range: list[int], master_range: list[int]):
     if list(label_range) != list(master_range):
         return Finding("storage_range_mismatch", "storage_c", str(master_range), str(label_range))
 
+def _not_run(check: str, why: str) -> Finding:
+    """A check that cannot run is reported, never skipped silently: compliance is unknown, not fine."""
+    return Finding("check_not_run", check, "check could run", why)
+
 def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols: list[str],
                     decoded_barcode: str | None = None) -> list[Finding]:
-    """Run every hard check on one label. `decoded_barcode` is the text read from the image."""
-    e = label["elements"]
-    code = decoded_barcode if decoded_barcode is not None else e["barcode_data"]
-    gtin = parse_gs1(code).get("01", "")
-    out = [
-        check_gtin_check_digit(gtin),
-        check_gtin_matches_master(gtin, variant.get("gtin_by_level", {}).get(label.get("packaging_level"), variant["gtin"])),
-        check_barcode_structure(code),
-        check_barcode_vs_hri(code, e["hri_text"]),
-        check_dates_valid(code),
-        check_shelf_life(code, variant["shelf_life_months"]),
-        check_required_symbols(e["symbols"], required_symbols),
-        check_approved_text(e["text_single_use"], approved["single_use"][label["language"]]),
-        check_nrl_claim(e.get("text_nrl_claim"), variant["contains_nrl"]),
-        check_storage(e["storage_c"], variant["storage_c"]),
-    ]
+    """Run every hard check on one label. `decoded_barcode` is the text read from the image.
+
+    Missing label elements or missing master data give a `check_not_run` finding for each check that
+    depends on them; the other checks still run.
+    """
+    e = label.get("elements", {})
+    code = decoded_barcode if decoded_barcode is not None else e.get("barcode_data")
+    out: list[Finding | None] = []
+
+    def need(check: str, **inputs) -> bool:
+        missing = [name for name, value in inputs.items() if value is None]
+        if missing:
+            out.append(_not_run(check, "missing " + ", ".join(missing)))
+        return not missing
+
+    level = label.get("packaging_level")
+    master_gtin = variant.get("gtin_by_level", {}).get(level, variant.get("gtin"))
+    gtin = parse_gs1(code).get("01", "") if code is not None else None
+    if need("gtin_check_digit", barcode=code):
+        out.append(check_gtin_check_digit(gtin))
+    if need("gtin_wrong_variant", barcode=code, master_gtin=master_gtin):
+        out.append(check_gtin_matches_master(gtin, master_gtin))
+    if need("barcode_structure", barcode=code):
+        out.append(check_barcode_structure(code))
+        out.append(check_dates_valid(code))
+    if need("barcode_hri_mismatch", barcode=code, hri_text=e.get("hri_text")):
+        out.append(check_barcode_vs_hri(code, e["hri_text"]))
+    if need("expiry_exceeds_shelf_life", barcode=code, shelf_life_months=variant.get("shelf_life_months")):
+        out.append(check_shelf_life(code, variant["shelf_life_months"]))
+    if need("missing_symbol", symbols=e.get("symbols"), required_symbols=required_symbols):
+        out.append(check_required_symbols(e["symbols"], required_symbols))
+    wording = approved.get("single_use", {}).get(label.get("language"))
+    if need("stale_approved_text", text_single_use=e.get("text_single_use"), approved_wording=wording):
+        out.append(check_approved_text(e["text_single_use"], wording))
+    if need("claim_contradicts_master", contains_nrl=variant.get("contains_nrl")):
+        out.append(check_nrl_claim(e.get("text_nrl_claim"), variant["contains_nrl"]))
+    if need("storage_range_mismatch", storage_c=e.get("storage_c"), master_storage_c=variant.get("storage_c")):
+        out.append(check_storage(e["storage_c"], variant["storage_c"]))
     return [f for f in out if f]

@@ -88,3 +88,13 @@ def change_body(world: dict[str, str], record: str = "CHG-1", object_type: str =
     return {"type": "storage_changed", "source_system": "mock_plm", "source_record_id": record,
             "payload": {"changed": [{"object_type": object_type, "id": world[key], "key": "storage_c",
                                      "old": [15, 30], "new": [2, 8]}]}}
+
+
+@pytest.fixture()
+def clean(engine, world):  # noqa: F811
+    """A label version that passes every hard check, plus the rule base it is checked against."""
+    from tests.db.builders import build_clean_label
+    with Session(engine) as s:
+        ids = build_clean_label(s, world["labeling_engineer"])
+        s.commit()
+    return ids

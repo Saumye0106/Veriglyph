@@ -147,3 +147,13 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 - Load a dataset: `python -m app.db.seed data/synthetic/large` after `alembic upgrade head`.
 - Known limit: deleting the newest audit rows cannot be detected from inside the table. Anchoring the head hash outside the database is still to do.
 - Agent 1 (`app/agents/change_impact.py`) on the large set: precision 1.00, recall 0.981, which is exactly the share of affected labels that element links can reach. The remainder are unlinked elements and labels still carrying superseded approved text.
+
+## 9. Agent 2 hard checks (as built)
+
+- Inputs come from the database: label elements of the version, current `product_field` rows (`valid_to IS NULL`), current `approved_text`, and the rule versions in force today.
+- Mock-PLM key convention: `product_field.key` is `<variant code>.<name>`, for example `SYN-000-00.gtin.unit`, `.shelf_life_months`, `.contains_nrl`, `.storage_c`. Variant codes are unique.
+- Every hard check has a rule row `HARD.<id>` with a version (created by `python -m app.cli sync-rules`, audited as `rule.created`). The required-symbol rule is per market and comes from the rule base data. Clauses are `TODO(verify)` and the API shows that.
+- `check_run.rule_base_hash` is the SHA-256 of the rule version ids the run used. The release gate compares it with the rule base at release time.
+- Blocking: an open finding with severity `critical` or `major`. A check that cannot run (missing element, missing master data, no rule for the market) is a `check_not_run` finding, severity `major`, so missing information never reads as compliant.
+- Each run is kept. The latest run per label version is the current result.
+- On the large set, read back from the database: 1,327 seeded defects found, 0 false alarms, 0 missed (`backend/tests/db/test_compliance_eval.py`).
