@@ -1,0 +1,19 @@
+# Local database for development. Only Postgres with pgvector for now; the API and worker join in later milestones.
+#   docker compose -f infra/docker-compose.yml up -d
+#   export ELEXIS_DATABASE_URL=postgresql+psycopg://elexis:elexis@127.0.0.1:5432/elexis
+#   cd backend && alembic upgrade head && python -m app.db.seed ../data/synthetic/large
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: elexis
+      POSTGRES_PASSWORD: elexis
+      POSTGRES_DB: elexis
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U elexis"]
+      interval: 5s
+      retries: 10
+volumes:
+  dbdata:

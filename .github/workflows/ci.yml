@@ -5,6 +5,16 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      ELEXIS_TEST_ADMIN_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -13,6 +23,11 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements-dev.txt
       - run: pip install -r backend/requirements-dev.txt
-      - name: hard checks, data generators and evaluation
+      - name: lint
+        working-directory: backend
+        run: ruff check app/core app/db app/services app/agents tests/db tests/test_audit_unit.py
+      - name: generate the large synthetic set (the database tests score Agent 1 on it)
+        run: python -I scripts/data/generate_large.py . --families 100 --seed 777 --events 1000 --recalls data/eval/recall_patterns.json
+      - name: migrations, guards, audit chain, hard checks, evaluation
         working-directory: backend
         run: python -m pytest -q

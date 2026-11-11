@@ -138,3 +138,12 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 
 - Daily logical backup. Audit data is kept for the life of the demo and never pruned by the app.
 - Production note: Part 11 expects records to be retained for the period of the device record, so retention would be set by policy.
+
+## 8. Migrations and guards (as built)
+
+- `backend/alembic/versions/0001_initial_schema.py` creates every table above and the `vector` extension.
+- `0002_database_guards.py` adds the triggers: append-only `audit_event`, `decision` and `release_package`; the chain-head check on audit inserts; reviewer must differ from the label version's author; release only when the latest decision of every review item is `approved`; `rule_version` is only ever closed with `effective_to`; `label_version` content is frozen once the state leaves `draft`.
+- Tests: `backend/tests/db/` (set `ELEXIS_TEST_ADMIN_URL`, see `conftest.py`). A superuser can still disable a trigger; the audit chain check (`audit.verify`) is what notices the edit afterwards.
+- Load a dataset: `python -m app.db.seed data/synthetic/large` after `alembic upgrade head`.
+- Known limit: deleting the newest audit rows cannot be detected from inside the table. Anchoring the head hash outside the database is still to do.
+- Agent 1 (`app/agents/change_impact.py`) on the large set: precision 1.00, recall 0.981, which is exactly the share of affected labels that element links can reach. The remainder are unlinked elements and labels still carrying superseded approved text.
