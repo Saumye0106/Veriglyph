@@ -8,9 +8,9 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.api.deps import Principal, get_session, require_roles, require_signature
-from app.api.schemas import DecisionIn, DecisionOut, ReplaceIn, ReviewIn, ReviewItemRow, ReviewOut
+from app.api.schemas import DecisionIn, DecisionOut, ReplaceIn, ReviewBrief, ReviewIn, ReviewItemRow, ReviewOut
 from app.core.errors import NotFound
-from app.db.models import ReviewItem, ReviewRequest
+from app.db.models import ReleasePackage, ReviewItem, ReviewRequest
 from app.services import review
 
 router = APIRouter(prefix="/reviews", tags=["reviews"])
@@ -24,6 +24,16 @@ def open_review(body: ReviewIn, principal: Principal = Depends(require_roles(*OP
                 session: Session = Depends(get_session)) -> ReviewOut:
     req = review.open_review(session, body.change_event_id, body.label_version_ids, principal.user.id)
     return _summary(session, req, 100, None)
+
+
+@router.get("", response_model=list[ReviewBrief])
+def list_reviews(change_event_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
+                 session: Session = Depends(get_session)) -> list[ReviewBrief]:
+    """Review requests opened for one change, newest first."""
+    rows = session.scalars(sa.select(ReviewRequest).where(ReviewRequest.change_event_id == change_event_id)
+                           .order_by(ReviewRequest.opened_at.desc()))
+    return [ReviewBrief(id=r.id, change_event_id=r.change_event_id, status=r.status,
+                        counts=_counts(session, r.id), release_id=_release_id(session, r.id)) for r in rows]
 
 
 @router.get("/{request_id}", response_model=ReviewOut)
@@ -59,9 +69,17 @@ def decide(request_id: uuid.UUID, item_id: uuid.UUID, body: DecisionIn,
                        request_status=session.get(ReviewRequest, request_id).status)
 
 
+def _counts(session: Session, request_id: uuid.UUID) -> dict[str, int]:
+    return dict(session.execute(sa.select(ReviewItem.status, sa.func.count()).where(
+        ReviewItem.review_request_id == request_id).group_by(ReviewItem.status)).all())
+
+
+def _release_id(session: Session, request_id: uuid.UUID) -> uuid.UUID | None:
+    return session.scalar(sa.select(ReleasePackage.id).where(ReleasePackage.review_request_id == request_id))
+
+
 def _summary(session: Session, req: ReviewRequest, limit: int, cursor: uuid.UUID | None) -> ReviewOut:
-    counts = dict(session.execute(sa.select(ReviewItem.status, sa.func.count()).where(
-        ReviewItem.review_request_id == req.id).group_by(ReviewItem.status)).all())
+    counts = _counts(session, req.id)
     stmt = sa.select(ReviewItem).where(ReviewItem.review_request_id == req.id).order_by(ReviewItem.id).limit(limit + 1)
     if cursor:
         stmt = stmt.where(ReviewItem.id > cursor)
@@ -69,5 +87,6 @@ def _summary(session: Session, req: ReviewRequest, limit: int, cursor: uuid.UUID
     more = len(rows) > limit
     rows = rows[:limit]
     return ReviewOut(id=req.id, change_event_id=req.change_event_id, opened_by=req.opened_by, status=req.status,
-                     counts=counts, items=[ReviewItemRow.model_validate(r) for r in rows],
+                     counts=counts, release_id=_release_id(session, req.id),
+                     items=[ReviewItemRow.model_validate(r) for r in rows],
                      next_cursor=str(rows[-1].id) if more else None)

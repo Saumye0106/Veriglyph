@@ -11,10 +11,10 @@ from sqlalchemy.orm import Session
 
 from app.agents import change_impact
 from app.api.deps import Principal, get_session, require_roles
-from app.api.schemas import ChangeIn, ChangeOut, ChangePage, ImpactItemOut, ImpactPage
+from app.api.schemas import ChangeIn, ChangeOut, ChangePage, DraftSummary, ImpactItemOut, ImpactPage
 from app.core.errors import Conflict, NotFound, ValidationFailed
 from app.db.models import ApprovedText, ChangeEvent, ImpactItem, ProductField, RuleVersion
-from app.services import audit
+from app.services import audit, drafts, workboard
 
 router = APIRouter(prefix="/changes", tags=["changes"])
 SUBMIT = ("admin", "regulatory", "labeling_engineer")
@@ -108,15 +108,34 @@ def run_impact(change_id: uuid.UUID, response: Response, principal: Principal = 
 
 @router.get("/{change_id}/impact", response_model=ImpactPage)
 def get_impact(change_id: uuid.UUID, limit: int = Query(100, ge=1, le=1000), cursor: uuid.UUID | None = None,
+               market: str | None = None, language: str | None = None,
+               stage: str | None = Query(None, pattern="^(" + "|".join(workboard.STAGES) + ")$"),
                _: Principal = Depends(require_roles(*READ)), session: Session = Depends(get_session)) -> ImpactPage:
+    """Impacted labels with market, language and how far each has got. Filter by market, language or stage."""
     _event(session, change_id)
-    base = sa.select(ImpactItem).where(ImpactItem.change_event_id == change_id)
-    total = session.scalar(sa.select(sa.func.count()).select_from(base.subquery())) or 0
-    stmt = base.order_by(ImpactItem.id).limit(limit + 1)
-    if cursor:
-        stmt = stmt.where(ImpactItem.id > cursor)
-    rows = list(session.scalars(stmt))
-    more = len(rows) > limit
-    rows = rows[:limit]
-    return ImpactPage(total=total, items=[ImpactItemOut.model_validate(r) for r in rows],
-                      next_cursor=str(rows[-1].id) if more else None)
+    total, rows, nxt = workboard.page(session, change_id, limit, cursor, market, language, stage)
+    return ImpactPage(total=total, items=[ImpactItemOut(**r) for r in rows], next_cursor=str(nxt) if nxt else None)
+
+
+@router.get("/{change_id}/progress")
+def get_progress(change_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
+                 session: Session = Depends(get_session)) -> dict[str, int]:
+    """Counts for the pipeline: impacted, drafted, checked, blocking, in review, approved, released."""
+    _event(session, change_id)
+    return workboard.progress(session, change_id)
+
+
+@router.get("/{change_id}/impact/ids")
+def get_impact_ids(change_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
+                   session: Session = Depends(get_session)) -> dict[str, list[str]]:
+    """Ids of every impacted label, for drawing the label field."""
+    _event(session, change_id)
+    return {"label_ids": [str(i) for i in workboard.impacted_label_ids(session, change_id)]}
+
+
+@router.post("/{change_id}/drafts", response_model=DraftSummary, status_code=201)
+def prepare_drafts(change_id: uuid.UUID, limit: int = Query(50, ge=1, le=200),
+                   principal: Principal = Depends(require_roles("labeling_engineer")),
+                   session: Session = Depends(get_session)) -> dict:
+    """Create and check one draft per impacted label that has none yet, up to `limit` per call."""
+    return drafts.prepare(session, change_id, principal.user.id, limit)
