@@ -129,12 +129,12 @@ def main():
               role=r, is_active="true", created_at=now)
     author = users["labeling_engineer"]
 
-    # rule + one version per market (required symbol set). Clause is TODO(verify).
-    rule_id = uid("rule", "LABEL.SYM.REQUIRED_SET")
-    T.add("rule", id=rule_id, code="LABEL.SYM.REQUIRED_SET", title="Required label symbols", kind="hard",
-          check_type="symbol_presence", created_at=now)
+    # one rule per market (required symbol set), each with version 1. Clause is TODO(verify).
     mkt_rv = {}
     for m, (_, regime) in MARKETS.items():
+        rule_id = uid("rule", "LABEL.SYM.REQUIRED_SET", m)
+        T.add("rule", id=rule_id, code=f"LABEL.SYM.REQUIRED_SET.{m}", title=f"Required label symbols ({m})",
+              kind="hard", check_type="symbol_presence", created_at=now)
         mkt_rv[m] = uid("rv", m, 1)
         T.add("rule_version", id=mkt_rv[m], rule_id=rule_id, version_no=1,
               params=json.dumps({"required": small.REQUIRED_SYMBOLS, "market": m}),
