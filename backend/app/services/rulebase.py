@@ -73,3 +73,14 @@ def symbol_rule_version(session: Session, market: str, at: datetime) -> RuleVers
 def rule_base_hash(versions: list[RuleVersion]) -> str:
     """Fingerprint of exactly the rule versions a check used. If it changes, the old check is out of date."""
     return hashlib.sha256("\n".join(sorted(str(v.id) for v in versions)).encode()).hexdigest()
+
+
+def versions_in_force(session: Session, market: str, at: datetime) -> list[RuleVersion]:
+    """Every rule version a check of a label in this market would use right now."""
+    versions = list(hard_rule_versions(session, at).values())
+    symbol = symbol_rule_version(session, market, at)
+    return versions + ([symbol] if symbol else [])
+
+
+def current_rule_base_hash(session: Session, market: str) -> str:
+    return rule_base_hash(versions_in_force(session, market, datetime.now(UTC)))

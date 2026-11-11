@@ -124,3 +124,21 @@ def test_label_content_editable_in_draft_but_frozen_after(session, world):
     session.rollback()
     session.execute(sa.text("update label_version set state='released' where id=:i"), {"i": lv})  # state moves are allowed
     session.commit()
+
+
+def test_superseded_items_do_not_count_for_the_release_gate(session, world):
+    old = u()
+    session.execute(sa.text("insert into review_item(id,review_request_id,label_version_id,status) "
+                            "values (:i,:r,:l,'superseded')"), {"i": old, "r": world["req"], "l": world["lv"]})
+    decide(session, world, "reviewer")
+    session.commit()
+    release(session, world)            # the superseded item has no decision and does not block
+    session.commit()
+
+
+def test_only_superseded_items_means_nothing_to_release(session, world):
+    session.execute(sa.text("update review_item set status='superseded' where id=:i"), {"i": world["item"]})
+    session.commit()
+    with pytest.raises(DBAPIError, match="no items"):
+        release(session, world)
+    session.rollback()

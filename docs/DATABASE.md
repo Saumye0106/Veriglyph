@@ -157,3 +157,12 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 - Blocking: an open finding with severity `critical` or `major`. A check that cannot run (missing element, missing master data, no rule for the market) is a `check_not_run` finding, severity `major`, so missing information never reads as compliant.
 - Each run is kept. The latest run per label version is the current result.
 - On the large set, read back from the database: 1,327 seeded defects found, 0 false alarms, 0 missed (`backend/tests/db/test_compliance_eval.py`).
+
+## 10. Versions, review and decisions (as built)
+
+- `POST /labels/{id}/versions` (labeling engineer only) copies an earlier version, applies element edits, and copies the element links. Known gap: if an edit sets text to the current approved wording, the link still points at the old approved text row; relinking is not done yet.
+- `POST /reviews` needs an analysed change, drafts that have a completed check run, and labels that are in the change's impact set. Versions move to `in_review`, which freezes their content.
+- A decision needs the role (regulatory or QA reviewer), a token with a password re-entry under 5 minutes old, a signature meaning, and a comment when rejecting. The author cannot decide (checked in the service and by a trigger).
+- Approval is refused when the latest check is out of date (rule base changed) or has open blocking findings. A rejected item is replaced by a fixed version with `POST /reviews/{id}/items`; the rejected item becomes `superseded`. Migration 0004 makes the release gate ignore superseded items. Nothing else about the gate changed.
+- Decisions are audit events carrying the version's content hash and the signature meaning.
+- Not built yet: finding waivers, release packages (next branch).

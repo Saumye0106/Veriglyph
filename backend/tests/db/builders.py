@@ -49,7 +49,7 @@ def build_clean_label(session: Session, author_id: str, market: str = "US", with
                   "values (:v,:k,:t,:val,:p)"), {"v": ids["lv"], "k": key, "t": kind, "val": value, "p": pos})
     x(sa.text("insert into approved_text(key,language_code,text,source_version,status,effective_from) "
               "values ('single_use','en','For single use only',1,'current',now()) on conflict do nothing"))
-    if with_symbol_rule:
+    if with_symbol_rule and not session.scalar(sa.text("select 1 from rule where code=:c"), {"c": "SYM." + market}):
         x(sa.text("insert into rule(id,code,title,kind,check_type) "
                   "values (:i,:c,'Required symbols','hard','symbol_presence')"), {"i": ids["rule"], "c": "SYM." + market})
         x(sa.text("insert into rule_version(id,rule_id,version_no,params,applies_to,severity,citation_doc,"

@@ -144,3 +144,63 @@ class FindingOut(BaseModel):
 class FindingList(BaseModel):
     check_run: CheckRunOut | None
     findings: list[FindingOut]
+
+
+class EditIn(BaseModel):
+    element_key: str = Field(min_length=1, max_length=200)
+    value: str = Field(max_length=5000)
+    element_type: str | None = Field(None, max_length=40)
+
+
+class VersionIn(BaseModel):
+    from_version_id: uuid.UUID | None = None
+    edits: list[EditIn] = Field(default_factory=list, max_length=200)
+
+
+class VersionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: uuid.UUID
+    label_id: uuid.UUID
+    version_no: int
+    state: str
+    created_by: uuid.UUID
+    file_hash: str | None
+
+
+class ReviewIn(BaseModel):
+    change_event_id: uuid.UUID
+    label_version_ids: list[uuid.UUID] = Field(min_length=1, max_length=1000)
+
+
+class ReplaceIn(BaseModel):
+    label_version_id: uuid.UUID
+
+
+class DecisionIn(BaseModel):
+    outcome: Literal["approved", "rejected"]
+    comment: str | None = Field(None, max_length=4000)
+    signature_meaning: str = Field(min_length=1, max_length=200)
+
+
+class DecisionOut(BaseModel):
+    id: uuid.UUID
+    outcome: str
+    review_item_id: uuid.UUID
+    request_status: str
+
+
+class ReviewItemRow(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: uuid.UUID
+    status: str
+    label_version_id: uuid.UUID
+
+
+class ReviewOut(BaseModel):
+    id: uuid.UUID
+    change_event_id: uuid.UUID
+    opened_by: uuid.UUID
+    status: str
+    counts: dict[str, int]
+    items: list[ReviewItemRow]
+    next_cursor: str | None
