@@ -17,7 +17,7 @@ Goal: code that a teammate can read once and change safely. Keep it plain.
 - Formatter and linter: `ruff format` and `ruff check` (rules: E, F, I, B, UP, S, SIM, RUF). Line length 100.
 - Pydantic v2 models for all API input and output and for LLM output schemas.
 - SQLAlchemy 2.0 style with typed models. No raw SQL strings except in reviewed query modules, always with bound parameters.
-- Async for I/O in API handlers. CPU-heavy work (OCR, parsing) goes to the worker.
+- API handlers are plain `def` with synchronous SQLAlchemy sessions (FastAPI runs them in a thread pool). One session and one transaction per request, so a business change and its audit event commit together. Use `async def` only for handlers that await external I/O (the LLM gateway). CPU-heavy work (OCR, parsing) goes to the worker.
 - Naming: `snake_case` for functions and variables, `PascalCase` for classes, `UPPER_SNAKE` for constants. Modules are short nouns.
 - Use `dataclass(frozen=True)` or Pydantic models for value objects. No dict-of-dicts passing between layers.
 - Raise typed exceptions from `app/core/errors.py`. Handlers map them to HTTP codes. Never `except Exception: pass`.

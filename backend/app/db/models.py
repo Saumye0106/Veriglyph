@@ -59,6 +59,8 @@ class AppUser(Base):
     password_hash: Mapped[str] = mapped_column(sa.Text)
     role: Mapped[str] = mapped_column(sa.Text)
     is_active: Mapped[bool] = mapped_column(server_default=sa.true())
+    failed_logins: Mapped[int] = mapped_column(server_default="0")
+    locked_until: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     created_at: Mapped[datetime] = now_col()
 
 
@@ -283,6 +285,7 @@ class ElementSourceLink(Base):
 # -------------------------------------------------------------------- change, impact
 class ChangeEvent(Base):
     __tablename__ = "change_event"
+    __table_args__ = (sa.UniqueConstraint("source_system", "source_record_id", name="uq_change_event_source"),)
 
     id: Mapped[uuid.UUID] = uuid_pk()
     type: Mapped[str] = mapped_column(sa.Text)

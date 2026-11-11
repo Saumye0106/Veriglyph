@@ -15,9 +15,9 @@ Scope note: we align with the *expectations* of 21 CFR Part 11 (audit trail, acc
 ## 2. Authentication
 
 - Email and password with Argon2id hashing.
-- Short-lived JWT access tokens (15 minutes) and rotating refresh tokens.
+- Short-lived JWT access tokens (15 minutes). Rotating refresh tokens are not built yet; after 15 minutes the user logs in again.
 - **Signature re-authentication:** approving or releasing needs a password re-entry within the last 5 minutes. This is the Part 11 pattern of a signature made of two components.
-- Lockout after 5 failed attempts, with a cooldown.
+- Lockout after 5 failed attempts for 15 minutes (built; login and re-authentication both count). Failed logins and lockouts are audit events.
 - Stretch: SSO with OIDC.
 
 ## 3. Authorization (RBAC)

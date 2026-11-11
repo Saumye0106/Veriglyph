@@ -3,5 +3,6 @@ target-version = "py312"
 extend-exclude = ["alembic/versions"]
 [lint]
 select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]  # Depends(...) in defaults is the FastAPI idiom
 [lint.per-file-ignores]
 "tests/**" = ["E501", "E702", "E731", "B905"]

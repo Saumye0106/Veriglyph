@@ -170,3 +170,14 @@ FastAPI generates the OpenAPI spec. The frontend client is generated from it.
 | Modular monolith | Fast to build and test. Agents can be split out later because they sit behind interfaces. |
 | Provider adapter for the LLM | Swap the model without changing agents. |
 | Human approval is a hard gate in code | Matches the 21 CFR Part 11 expectation and the product claim. |
+
+## 11. Running the API locally
+
+```
+docker compose -f infra/docker-compose.yml up -d
+export ELEXIS_DATABASE_URL=postgresql+psycopg://elexis:elexis@127.0.0.1:5432/elexis
+export ELEXIS_JWT_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(48))")
+cd backend && alembic upgrade head && python -m app.db.seed ../data/synthetic/large
+python -m app.cli set-password regulatory@example.invalid     # seeded users have no usable password
+uvicorn app.main:app_from_env --factory --reload              # docs at /docs
+```
