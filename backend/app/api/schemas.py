@@ -204,3 +204,19 @@ class ReviewOut(BaseModel):
     counts: dict[str, int]
     items: list[ReviewItemRow]
     next_cursor: str | None
+
+
+class ReleaseOut(BaseModel):
+    id: uuid.UUID
+    review_request_id: uuid.UUID
+    content_hash: str
+    released_at: datetime
+    items: int
+
+
+class ReleaseVerifyOut(BaseModel):
+    valid: bool
+    hash_ok: bool
+    signature_ok: bool
+    decisions_ok: bool
+    versions_ok: bool

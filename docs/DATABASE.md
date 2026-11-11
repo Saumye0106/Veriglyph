@@ -166,3 +166,11 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 - Approval is refused when the latest check is out of date (rule base changed) or has open blocking findings. A rejected item is replaced by a fixed version with `POST /reviews/{id}/items`; the rejected item becomes `superseded`. Migration 0004 makes the release gate ignore superseded items. Nothing else about the gate changed.
 - Decisions are audit events carrying the version's content hash and the signature meaning.
 - Not built yet: finding waivers, release packages (next branch).
+
+## 11. Release (as built)
+
+- `POST /reviews/{id}/release` (regulatory or admin, fresh password re-entry). Allowed only when the request is approved, every impacted label that was not rejected as an impact suggestion has an item, every item is approved, and each version's check is current and has no open blocking finding. The database gate (trigger) is the last line and refuses anything the service missed.
+- The package is a manifest: the approved versions with content hashes, decision ids, signer, signature meaning, check run and rule-base hash. `content_hash` is its SHA-256 and the manifest carries an HMAC-SHA256 signature made with `ELEXIS_SIGNING_KEY`. This is a demo signature that reveals tampering; it is not a qualified electronic signature. Without the key, releasing returns 503.
+- `GET /releases/{id}` returns the package, `GET /releases/{id}/verify` recomputes the hash, the signature, the decisions and the version hashes.
+- Released versions get state `released`; the request becomes `released`. Release packages cannot be edited or deleted.
+- Tested end to end on the large set: `backend/tests/db/test_full_flow_large.py` (impact, new versions, checks, review, approvals, release, verify).

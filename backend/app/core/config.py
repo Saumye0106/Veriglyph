@@ -13,6 +13,7 @@ class Settings:
     reauth_window_minutes: int = 5
     max_failed_logins: int = 5
     lockout_minutes: int = 15
+    signing_key: str = ""      # HMAC key for release packages; releasing is refused without it
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -24,4 +25,5 @@ class Settings:
             jwt_key=key,
             access_token_minutes=int(os.environ.get("ELEXIS_ACCESS_TOKEN_MINUTES", "15")),
             reauth_window_minutes=int(os.environ.get("ELEXIS_REAUTH_WINDOW_MINUTES", "5")),
+            signing_key=os.environ.get("ELEXIS_SIGNING_KEY", ""),
         )

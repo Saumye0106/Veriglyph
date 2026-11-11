@@ -36,6 +36,11 @@ class TooManyAttempts(AppError):
     code = "too_many_attempts"
 
 
+class NotConfigured(AppError):
+    status = 503
+    code = "not_configured"
+
+
 class AuditChainBroken(AppError):
     """The audit hash chain does not verify."""
 

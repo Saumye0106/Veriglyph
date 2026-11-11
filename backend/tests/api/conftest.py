@@ -26,7 +26,8 @@ def u() -> str:
 
 @pytest.fixture()
 def settings(db_url):  # noqa: F811
-    return Settings(database_url=db_url.render_as_string(hide_password=False), jwt_key="k" * 40)
+    return Settings(database_url=db_url.render_as_string(hide_password=False), jwt_key="k" * 40,
+                    signing_key="s" * 40)
 
 
 @pytest.fixture()
