@@ -8,3 +8,6 @@ data/synthetic/large/
 data/eval/impact_truth_large.json
 data/synthetic/master/
 gudid_profile.txt
+
+node_modules/
+frontend/dist/
