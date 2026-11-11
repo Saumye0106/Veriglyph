@@ -147,3 +147,30 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 - Load a dataset: `python -m app.db.seed data/synthetic/large` after `alembic upgrade head`.
 - Known limit: deleting the newest audit rows cannot be detected from inside the table. Anchoring the head hash outside the database is still to do.
 - Agent 1 (`app/agents/change_impact.py`) on the large set: precision 1.00, recall 0.981, which is exactly the share of affected labels that element links can reach. The remainder are unlinked elements and labels still carrying superseded approved text.
+
+## 9. Agent 2 hard checks (as built)
+
+- Inputs come from the database: label elements of the version, current `product_field` rows (`valid_to IS NULL`), current `approved_text`, and the rule versions in force today.
+- Mock-PLM key convention: `product_field.key` is `<variant code>.<name>`, for example `SYN-000-00.gtin.unit`, `.shelf_life_months`, `.contains_nrl`, `.storage_c`. Variant codes are unique.
+- Every hard check has a rule row `HARD.<id>` with a version (created by `python -m app.cli sync-rules`, audited as `rule.created`). The required-symbol rule is per market and comes from the rule base data. Clauses are `TODO(verify)` and the API shows that.
+- `check_run.rule_base_hash` is the SHA-256 of the rule version ids the run used. The release gate compares it with the rule base at release time.
+- Blocking: an open finding with severity `critical` or `major`. A check that cannot run (missing element, missing master data, no rule for the market) is a `check_not_run` finding, severity `major`, so missing information never reads as compliant.
+- Each run is kept. The latest run per label version is the current result.
+- On the large set, read back from the database: 1,327 seeded defects found, 0 false alarms, 0 missed (`backend/tests/db/test_compliance_eval.py`).
+
+## 10. Versions, review and decisions (as built)
+
+- `POST /labels/{id}/versions` (labeling engineer only) copies an earlier version, applies element edits, and copies the element links. Known gap: if an edit sets text to the current approved wording, the link still points at the old approved text row; relinking is not done yet.
+- `POST /reviews` needs an analysed change, drafts that have a completed check run, and labels that are in the change's impact set. Versions move to `in_review`, which freezes their content.
+- A decision needs the role (regulatory or QA reviewer), a token with a password re-entry under 5 minutes old, a signature meaning, and a comment when rejecting. The author cannot decide (checked in the service and by a trigger).
+- Approval is refused when the latest check is out of date (rule base changed) or has open blocking findings. A rejected item is replaced by a fixed version with `POST /reviews/{id}/items`; the rejected item becomes `superseded`. Migration 0004 makes the release gate ignore superseded items. Nothing else about the gate changed.
+- Decisions are audit events carrying the version's content hash and the signature meaning.
+- Not built yet: finding waivers, release packages (next branch).
+
+## 11. Release (as built)
+
+- `POST /reviews/{id}/release` (regulatory or admin, fresh password re-entry). Allowed only when the request is approved, every impacted label that was not rejected as an impact suggestion has an item, every item is approved, and each version's check is current and has no open blocking finding. The database gate (trigger) is the last line and refuses anything the service missed.
+- The package is a manifest: the approved versions with content hashes, decision ids, signer, signature meaning, check run and rule-base hash. `content_hash` is its SHA-256 and the manifest carries an HMAC-SHA256 signature made with `ELEXIS_SIGNING_KEY`. This is a demo signature that reveals tampering; it is not a qualified electronic signature. Without the key, releasing returns 503.
+- `GET /releases/{id}` returns the package, `GET /releases/{id}/verify` recomputes the hash, the signature, the decisions and the version hashes.
+- Released versions get state `released`; the request becomes `released`. Release packages cannot be edited or deleted.
+- Tested end to end on the large set: `backend/tests/db/test_full_flow_large.py` (impact, new versions, checks, review, approvals, release, verify).
