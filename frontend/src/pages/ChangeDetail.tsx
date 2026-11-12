@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, FilePlus2, ListChecks, PackageCheck, Search } from "lucide-react";
+import { ArrowRight, FilePlus2, ListChecks, PackageCheck, Search, Wrench } from "lucide-react";
 import { api } from "../api/client";
 import type { DraftSummary, ImpactPage, ImpactRow, Stage } from "../api/types";
 import { useAuth } from "../lib/auth";
@@ -10,6 +10,7 @@ import { fetchDraftVersionIds, post, useAct, useChange, useImpact, useImpactIds,
 import { Button, EmptyState, ErrorNote, OriginChip, Skeleton, StatusBadge, Time, stageTone, stageWord } from "../components/ui";
 import { FieldLegend, LabelFieldView } from "../components/LabelField";
 import { PipelineRail } from "../components/PipelineRail";
+import { FixDialog } from "../components/FixDialog";
 import { can, changeTitle, packagingLabel, plural } from "../lib/format";
 import { changeTone, changeWord } from "./Inbox";
 
@@ -30,6 +31,7 @@ export function ChangeDetail() {
   const [filters, setFilters] = useState<{ market?: string; language?: string; stage?: string }>({});
   const impact = useImpact(id, filters, analyzed);
   const [prep, setPrep] = useState<string | null>(null);
+  const [fixing, setFixing] = useState<ImpactRow | null>(null);
 
   // Colour the field by stage when the change is small enough to fetch every row at once.
   const small = (progress.data?.impacted ?? 0) > 0 && (progress.data?.impacted ?? 0) <= 1000;
@@ -152,23 +154,25 @@ export function ChangeDetail() {
           </header>
           {impact.isLoading ? <div className="body stack">{[0, 1, 2].map((i) => <Skeleton key={i} h={20} />)}</div> : rows.length === 0 ? (
             <EmptyState title="No labels match">{Object.values(filters).some(Boolean) ? "Change the filters to see more." : "This change reaches no labels."}</EmptyState>
-          ) : <ImpactTable rows={rows} />}
+          ) : <ImpactTable rows={rows} onFix={can(me?.role, "labeling_engineer") ? setFixing : undefined} />}
           <div className="body row" style={{ justifyContent: "space-between", borderTop: "1px solid var(--border)" }}>
             <span className="hint num">Showing {rows.length.toLocaleString()} of {total.toLocaleString()}</span>
             {impact.hasNextPage && <Button small loading={impact.isFetchingNextPage} onClick={() => impact.fetchNextPage()}>Load more</Button>}
           </div>
         </section>
       )}
+      <FixDialog versionId={fixing?.work?.version_id ?? null} onClose={() => setFixing(null)}
+        label={fixing ? `${fixing.market} · ${fixing.language} · ${packagingLabel(fixing.packaging_level)}` : ""} />
       <p className="hint"><Link to="/">Back to all changes</Link></p>
     </div>
   );
 }
 
-function ImpactTable({ rows }: { rows: ImpactRow[] }) {
+function ImpactTable({ rows, onFix }: { rows: ImpactRow[]; onFix?: (r: ImpactRow) => void }) {
   return (
     <div className="tablewrap">
       <table className="table">
-        <thead><tr><th>Market</th><th>Language</th><th>Level</th><th>Action and reason</th><th>Found by</th><th>Stage</th><th>Draft</th></tr></thead>
+        <thead><tr><th>Market</th><th>Language</th><th>Level</th><th>Action and reason</th><th>Found by</th><th>Stage</th><th>Draft</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.id}>
@@ -177,6 +181,7 @@ function ImpactTable({ rows }: { rows: ImpactRow[] }) {
               <td><OriginChip origin="agent" /></td>
               <td><StatusBadge tone={stageTone(r.stage)}>{stageWord(r.stage)}</StatusBadge></td>
               <td className="num">{r.work ? <>v{r.work.version_no}{r.work.findings !== null && <span className="hint"> · {r.work.findings === 0 ? "no findings" : plural(r.work.findings, "finding")}</span>}</> : <span className="hint">None</span>}</td>
+              <td>{onFix && r.work && r.stage === "blocking" && <Button small onClick={() => onFix(r)}><Wrench size={14} aria-hidden />Fix</Button>}</td>
             </tr>
           ))}
         </tbody>

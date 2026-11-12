@@ -358,3 +358,18 @@ ins { background: var(--diff-add); text-decoration: none; border-radius: 2px; pa
 .vlist li div { display: flex; flex-direction: column; font-size: 13px; } .vlist li span { color: var(--text-muted); }
 .dotspin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--primary); animation: spin 0.8s linear infinite; margin-top: 2px; }
 .focus-row { background: color-mix(in srgb, var(--focus) 18%, transparent); }
+
+/* ------------------------------------------------------------------ fix dialog */
+.wide-dialog { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; }
+.fixlist { border: 1px solid var(--border); border-radius: 8px; margin: 0 0 14px; padding: 4px 12px 8px; }
+.fixlist legend { padding: 0 6px; font-size: 13px; font-weight: 600; }
+.fixrow { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); cursor: pointer; }
+.fixrow:first-of-type { border-top: 0; }
+.fixrow.manual { cursor: default; }
+.fixrow input[type="checkbox"] { margin-top: 4px; }
+.fixrow code { font-family: var(--font-mono); font-size: 12px; }
+.fixdiff { margin-top: 6px; display: grid; gap: 4px; font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
+.fixresult { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; border: 1px solid var(--border); }
+.fixresult.clean { border-color: var(--ok); } .fixresult.clean svg { color: var(--ok); }
+.fixresult.left { border-color: var(--warn); } .fixresult.left svg { color: var(--warn); }
+.fixtitle { display: flex; align-items: center; gap: 8px; }

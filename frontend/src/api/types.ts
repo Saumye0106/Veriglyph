@@ -63,3 +63,9 @@ export interface Verify { ok: boolean; checked: number; broken_at: number | null
 export interface ReleaseSummary { id: string; review_request_id: string; content_hash: string; released_at: string; items: number }
 export interface ReleaseVerify { valid: boolean; hash_ok: boolean; signature_ok: boolean; decisions_ok: boolean; versions_ok: boolean }
 export interface ReleasePackage { id: string; content_hash: string; manifest: Record<string, unknown> & { items: Record<string, string | number>[] } }
+
+export interface Fix {
+  finding_id: string; rule: string; action: "set" | "add" | "remove" | "manual"; element_key: string | null;
+  value: string | null; summary: string; current: string | null;
+}
+export interface FixResult { version_id: string; version_no: number; check: { check_run_id: string; findings: number; blocking: number } }

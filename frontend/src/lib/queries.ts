@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
 import { api } from "../api/client";
-import type { AuditEvent, Change, DraftSummary, ImpactPage, ItemDetail, LabelField, Page, Progress, ReleasePackage, ReleaseSummary, ReleaseVerify, Review, ReviewBrief, Verify } from "../api/types";
+import type { Fix, AuditEvent, Change, DraftSummary, ImpactPage, ItemDetail, LabelField, Page, Progress, ReleasePackage, ReleaseSummary, ReleaseVerify, Review, ReviewBrief, Verify } from "../api/types";
 
 export const useChanges = (status?: string) =>
   useInfiniteQuery({
@@ -73,3 +73,8 @@ export function useAct<A, R>(fn: (a: A) => Promise<R>, invalidate: (string | und
 export const post = <R,>(path: string, body?: unknown, params?: Record<string, string | number>) =>
   api<R>(path, { method: "POST", body: body ?? {}, params });
 export type { DraftSummary, ReleaseSummary };
+
+export const useFixes = (versionId: string | undefined, enabled = true) => useQuery({
+  queryKey: ["fixes", versionId], enabled: enabled && !!versionId,
+  queryFn: () => api<{ version_id: string; fixes: Fix[] }>(`/label-versions/${versionId}/fixes`),
+});
