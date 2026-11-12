@@ -78,7 +78,7 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
     if existing:
         return existing, False
     if len(settings.signing_key) < MIN_KEY:
-        raise NotConfigured("ELEXIS_SIGNING_KEY is not set (at least 32 characters); releasing is disabled")
+        raise NotConfigured("VERIGLYPH_SIGNING_KEY is not set (at least 32 characters); releasing is disabled")
     items = list(session.scalars(sa.select(ReviewItem).where(
         ReviewItem.review_request_id == req.id, ReviewItem.status != "superseded").order_by(ReviewItem.id)))
     problems = _problems(session, req, items)
@@ -98,7 +98,7 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
                      "signature_meaning": decision.signature_meaning, "check_run_id": str(run.id),
                      "rule_base_hash": run.rule_base_hash})
     manifest: dict[str, Any] = {
-        "format": "elexis-release-1", "review_request_id": str(req.id), "change_event_id": str(req.change_event_id),
+        "format": "veriglyph-release-1", "review_request_id": str(req.id), "change_event_id": str(req.change_event_id),
         "released_at": audit.iso_utc(released_at), "released_by": str(releaser.id),
         "reauth_at": audit.iso_utc(reauth_at) if reauth_at else None, "items": rows}
     content_hash = _hash(manifest)

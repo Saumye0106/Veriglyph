@@ -91,9 +91,9 @@ python3 -I scripts/data/build_master_dataset.py . --families 60 \
     --gudid data/synthetic/ref/gudid_profile.json
 ```
 
-Writes `data/synthetic/master/elexis_master_dataset.json` (git-ignored; 60 families gives about
+Writes `data/synthetic/master/veriglyph_master_dataset.json` (git-ignored; 60 families gives about
 8,000 labels, 100k elements, 2 million lines, 85 MB pretty-printed; use `--compact` for a small file
-or raise `--families` for more) and `elexis_answer_keys.json` beside it.
+or raise `--families` for more) and `veriglyph_answer_keys.json` beside it.
 
 The document nests: `sources` > `reference` (markets, languages, rules, approved texts, the 74-symbol
 registry with licences) > `products` > `variants` > `labels` > `elements`, each element carrying its

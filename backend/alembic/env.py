@@ -1,4 +1,4 @@
-"""Alembic environment. The database URL comes from ELEXIS_DATABASE_URL, or from a connection that
+"""Alembic environment. The database URL comes from VERIGLYPH_DATABASE_URL, or from a connection that
 a caller (the tests) puts in config.attributes["connection"]."""
 
 import os
@@ -17,7 +17,7 @@ target_metadata = Base.metadata
 def run_migrations() -> None:
     connection = config.attributes.get("connection")
     if connection is None:
-        url = os.environ["ELEXIS_DATABASE_URL"]
+        url = os.environ["VERIGLYPH_DATABASE_URL"]
         with create_engine(url).connect() as connection:
             _run(connection)
     else:

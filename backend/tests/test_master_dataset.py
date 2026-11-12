@@ -20,7 +20,7 @@ def build(tmp, *extra, families=4):
 @pytest.fixture(scope="module")
 def plain(tmp_path_factory):
     out = build(tmp_path_factory.mktemp("plain"))
-    return out, json.load(open(out / "elexis_master_dataset.json", encoding="utf-8"))
+    return out, json.load(open(out / "veriglyph_master_dataset.json", encoding="utf-8"))
 
 @pytest.fixture(scope="module")
 def real(tmp_path_factory):
@@ -28,7 +28,7 @@ def real(tmp_path_factory):
     for n, o in (("pmn", PMN), ("rec", RECALLS), ("gud", GUDID)):
         (t / f"{n}.json").write_text(json.dumps(o))
     out = build(t, "--pmn", str(t / "pmn.json"), "--recalls", str(t / "rec.json"), "--gudid", str(t / "gud.json"), families=12)
-    return t, json.load(open(out / "elexis_master_dataset.json", encoding="utf-8")), json.load(open(t / "data/synthetic/large/manifest.json"))
+    return t, json.load(open(out / "veriglyph_master_dataset.json", encoding="utf-8")), json.load(open(t / "data/synthetic/large/manifest.json"))
 
 def test_counts_match_tables(plain):
     out, m = plain
@@ -55,10 +55,10 @@ def test_every_link_resolves_to_real_object(plain):
 
 def test_master_contains_no_answers(plain):
     out, _ = plain
-    text = (out / "elexis_master_dataset.json").read_text(encoding="utf-8")
+    text = (out / "veriglyph_master_dataset.json").read_text(encoding="utf-8")
     for banned in ["defect_type", "seeded_defects", "ground_truth", "expected_label_ids", "impact_truth"]:
         assert banned not in text, banned
-    keys = json.load(open(out / "elexis_answer_keys.json", encoding="utf-8"))
+    keys = json.load(open(out / "veriglyph_answer_keys.json", encoding="utf-8"))
     assert keys["seeded_defects"]["defects"] and keys["impact_truth"]
 
 def test_sources_block_is_honest_when_nothing_supplied(plain):

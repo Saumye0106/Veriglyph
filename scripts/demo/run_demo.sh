@@ -2,25 +2,25 @@
 # One command to a running demo: migrate, load the large synthetic set (first run only), add the hard-check rules,
 # give the five demo users a password, then start the API (8000) and the UI (5173).
 #
-#   export ELEXIS_DATABASE_URL=postgresql+psycopg://elexis:elexis@127.0.0.1:5432/elexis   # e.g. from infra/docker-compose.yml
+#   export VERIGLYPH_DATABASE_URL=postgresql+psycopg://veriglyph:veriglyph@127.0.0.1:5432/veriglyph   # e.g. from infra/docker-compose.yml
 #   scripts/demo/run_demo.sh
 #
 # Demo only: the password below is for local use on seeded synthetic data. Never reuse it anywhere real.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-: "${ELEXIS_DATABASE_URL:?set ELEXIS_DATABASE_URL}"
-export ELEXIS_JWT_KEY="${ELEXIS_JWT_KEY:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')}"
-export ELEXIS_SIGNING_KEY="${ELEXIS_SIGNING_KEY:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')}"
-DEMO_PASSWORD="${ELEXIS_DEMO_PASSWORD:-elexis-demo-2026}"
+: "${VERIGLYPH_DATABASE_URL:?set VERIGLYPH_DATABASE_URL}"
+export VERIGLYPH_JWT_KEY="${VERIGLYPH_JWT_KEY:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')}"
+export VERIGLYPH_SIGNING_KEY="${VERIGLYPH_SIGNING_KEY:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')}"
+DEMO_PASSWORD="${VERIGLYPH_DEMO_PASSWORD:-veriglyph-demo-2026}"
 
 cd backend
 python3 -m alembic upgrade head
-if [ "$(psql "${ELEXIS_DATABASE_URL/+psycopg/}" -Atc 'select count(*) from label' 2>/dev/null || echo 0)" = "0" ]; then
+if [ "$(psql "${VERIGLYPH_DATABASE_URL/+psycopg/}" -Atc 'select count(*) from label' 2>/dev/null || echo 0)" = "0" ]; then
   python3 -m app.db.seed ../data/synthetic/large
 fi
 python3 -m app.cli sync-rules
 for role in admin regulatory labeling_engineer qa_reviewer auditor; do
-  ELEXIS_NEW_PASSWORD="$DEMO_PASSWORD" python3 -m app.cli set-password "$role@example.invalid"
+  VERIGLYPH_NEW_PASSWORD="$DEMO_PASSWORD" python3 -m app.cli set-password "$role@example.invalid"
 done
 
 python3 -m uvicorn app.main:app_from_env --factory --port 8000 &

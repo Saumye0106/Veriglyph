@@ -12,7 +12,7 @@ from app.db.session import make_engine, make_session_factory
 
 def create_app(settings: Settings | None = None, session_factory: sessionmaker[Session] | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
-    app = FastAPI(title="Project Elexis API", version="0.1.0")
+    app = FastAPI(title="Veriglyph API", version="0.1.0")
     app.state.settings = settings
     app.state.session_factory = session_factory or make_session_factory(make_engine(settings.database_url))
     errors.install(app)

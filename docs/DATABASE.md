@@ -143,7 +143,7 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 
 - `backend/alembic/versions/0001_initial_schema.py` creates every table above and the `vector` extension.
 - `0002_database_guards.py` adds the triggers: append-only `audit_event`, `decision` and `release_package`; the chain-head check on audit inserts; reviewer must differ from the label version's author; release only when the latest decision of every review item is `approved`; `rule_version` is only ever closed with `effective_to`; `label_version` content is frozen once the state leaves `draft`.
-- Tests: `backend/tests/db/` (set `ELEXIS_TEST_ADMIN_URL`, see `conftest.py`). A superuser can still disable a trigger; the audit chain check (`audit.verify`) is what notices the edit afterwards.
+- Tests: `backend/tests/db/` (set `VERIGLYPH_TEST_ADMIN_URL`, see `conftest.py`). A superuser can still disable a trigger; the audit chain check (`audit.verify`) is what notices the edit afterwards.
 - Load a dataset: `python -m app.db.seed data/synthetic/large` after `alembic upgrade head`.
 - Known limit: deleting the newest audit rows cannot be detected from inside the table. Anchoring the head hash outside the database is still to do.
 - Agent 1 (`app/agents/change_impact.py`) on the large set: precision 1.00, recall 0.981, which is exactly the share of affected labels that element links can reach. The remainder are unlinked elements and labels still carrying superseded approved text.
@@ -170,7 +170,7 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 ## 11. Release (as built)
 
 - `POST /reviews/{id}/release` (regulatory or admin, fresh password re-entry). Allowed only when the request is approved, every impacted label that was not rejected as an impact suggestion has an item, every item is approved, and each version's check is current and has no open blocking finding. The database gate (trigger) is the last line and refuses anything the service missed.
-- The package is a manifest: the approved versions with content hashes, decision ids, signer, signature meaning, check run and rule-base hash. `content_hash` is its SHA-256 and the manifest carries an HMAC-SHA256 signature made with `ELEXIS_SIGNING_KEY`. This is a demo signature that reveals tampering; it is not a qualified electronic signature. Without the key, releasing returns 503.
+- The package is a manifest: the approved versions with content hashes, decision ids, signer, signature meaning, check run and rule-base hash. `content_hash` is its SHA-256 and the manifest carries an HMAC-SHA256 signature made with `VERIGLYPH_SIGNING_KEY`. This is a demo signature that reveals tampering; it is not a qualified electronic signature. Without the key, releasing returns 503.
 - `GET /releases/{id}` returns the package, `GET /releases/{id}/verify` recomputes the hash, the signature, the decisions and the version hashes.
 - Released versions get state `released`; the request becomes `released`. Release packages cannot be edited or deleted.
 - Tested end to end on the large set: `backend/tests/db/test_full_flow_large.py` (impact, new versions, checks, review, approvals, release, verify).

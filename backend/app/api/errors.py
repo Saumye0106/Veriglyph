@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.errors import AppError
 
-log = logging.getLogger("elexis")
+log = logging.getLogger("veriglyph")
 
 
 def _body(request: Request, code: str, message: str, status: int) -> JSONResponse:

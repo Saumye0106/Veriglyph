@@ -175,9 +175,9 @@ FastAPI generates the OpenAPI spec. The frontend client is generated from it.
 
 ```
 docker compose -f infra/docker-compose.yml up -d
-export ELEXIS_DATABASE_URL=postgresql+psycopg://elexis:elexis@127.0.0.1:5432/elexis
-export ELEXIS_JWT_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(48))")
-export ELEXIS_SIGNING_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(48))")   # release packages are signed with this
+export VERIGLYPH_DATABASE_URL=postgresql+psycopg://veriglyph:veriglyph@127.0.0.1:5432/veriglyph
+export VERIGLYPH_JWT_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(48))")
+export VERIGLYPH_SIGNING_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(48))")   # release packages are signed with this
 cd backend && alembic upgrade head && python -m app.db.seed ../data/synthetic/large
 python -m app.cli sync-rules                                  # adds the hard-check rules to the rule base
 python -m app.cli set-password regulatory@example.invalid     # seeded users have no usable password

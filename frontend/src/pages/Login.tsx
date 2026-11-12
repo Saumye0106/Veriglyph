@@ -38,12 +38,12 @@ export function Login() {
 
   return (
     <div className="login">
-      <section className="login-story" aria-label="What Elexis does">
-        <div className="brand"><Logo size={26} />Elexis</div>
+      <section className="login-story" aria-label="What Veriglyph does">
+        <div className="brand"><Logo size={26} />Veriglyph</div>
         <div>
           <h1>Every label change, traced to the person who signed it.</h1>
           <p className="sub" style={{ maxWidth: "46ch", marginTop: 12 }}>
-            A supplier changes a product field. Elexis finds the labels it touches, checks the corrected drafts, and
+            A supplier changes a product field. Veriglyph finds the labels it touches, checks the corrected drafts, and
             records each human decision in a chain that cannot be edited without showing.
           </p>
         </div>
