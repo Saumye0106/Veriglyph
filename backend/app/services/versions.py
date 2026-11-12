@@ -19,6 +19,7 @@ class Edit:
     element_key: str
     value: str
     element_type: str | None = None   # only for a new element
+    remove: bool = False              # drop the element from the new version
 
 
 def content_hash(elements: list[dict]) -> str:
@@ -52,9 +53,14 @@ def create_version(session: Session, label_id: uuid.UUID, author_id: uuid.UUID, 
         by_key.setdefault(el.element_key, []).append(el)
     new_values = {el.id: el.value for el in source}
     additions: list[Edit] = []
+    removed: set[uuid.UUID] = set()
     for edit in edits:
         matches = by_key.get(edit.element_key, [])
-        if len(matches) == 1:
+        if edit.remove:
+            if len(matches) != 1:
+                raise ValidationFailed(f"element {edit.element_key} appears {len(matches)} times; cannot remove by key")
+            removed.add(matches[0].id)
+        elif len(matches) == 1:
             new_values[matches[0].id] = edit.value
         elif len(matches) > 1:
             raise ValidationFailed(f"element {edit.element_key} appears {len(matches)} times; cannot edit by key")
@@ -74,6 +80,8 @@ def create_version(session: Session, label_id: uuid.UUID, author_id: uuid.UUID, 
     session.flush()
     copied: list[dict] = []
     for el in source:
+        if el.id in removed:
+            continue
         clone = LabelElement(label_version_id=version.id, element_key=el.element_key, element_type=el.element_type,
                              value=new_values[el.id], locale=el.locale, bbox=el.bbox,
                              ocr_confidence=el.ocr_confidence, position=el.position)

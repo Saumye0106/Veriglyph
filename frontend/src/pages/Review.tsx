@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2, Circle, ShieldCheck, XOctagon, Clock3, Stamp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle, ShieldCheck, XOctagon, Clock3, Stamp, Wrench } from "lucide-react";
 import { api } from "../api/client";
 import type { AuditEvent, Page, ReviewItemRow } from "../api/types";
 import { useAuth } from "../lib/auth";
@@ -12,6 +12,7 @@ import { Button, EmptyState, ErrorNote, Hash, Skeleton, StatusBadge } from "../c
 import { DiffView } from "../components/DiffView";
 import { FindingCard } from "../components/FindingCard";
 import { SignDialog } from "../components/SignDialog";
+import { FixDialog } from "../components/FixDialog";
 
 const DECISION_MEANINGS = ["Reviewed and approved for release", "Reviewed and rejected"];
 const itemIcon = (s: string) => s === "approved" ? <CheckCircle2 size={15} color="var(--ok)" aria-label="Approved" />
@@ -31,6 +32,7 @@ export function ReviewPage() {
   const [filter, setFilter] = useState<"all" | "waiting" | "done">("all");
   const [dialog, setDialog] = useState<"approve" | "reject" | "release" | null>(null);
   const [sealed, setSealed] = useState<Sealed | null>(null);
+  const [fixing, setFixing] = useState(false);
 
   const items = useMemo(() => (review.data?.items ?? []).filter((i) => i.status !== "superseded"), [review.data]);
   const shown = items.filter((i) => filter === "all" || (filter === "waiting" ? i.status === "pending" : i.status !== "pending"));
@@ -164,6 +166,9 @@ export function ReviewPage() {
                       <p>{detail.decision.signature_meaning}</p>
                       {detail.decision.comment && <p className="sub">“{detail.decision.comment}”</p>}
                       <p className="sub"><Clock3 size={13} aria-hidden /> {localTime(detail.decision.decided_at)}</p>
+                      {detail.status === "rejected" && can(me?.role, "labeling_engineer") && (
+                        <Button small variant="primary" onClick={() => setFixing(true)}><Wrench size={14} aria-hidden />Fix and send again</Button>
+                      )}
                     </div>
                   ) : !canDecide ? <p className="sub">Your role can read this review but not decide it.</p>
                     : detail.check && !detail.check.current ? <p className="sub">The check is out of date. Run the check again before deciding.</p>
@@ -183,6 +188,13 @@ export function ReviewPage() {
         </aside>
       </div>
 
+      <FixDialog versionId={fixing ? detail?.version.id ?? null : null} onClose={() => setFixing(false)}
+        label={detail ? `${detail.label.market} · ${detail.label.language}` : ""}
+        onApplied={async (r) => {
+          if (r.check.blocking) return;      // still blocked: keep fixing before it goes back to the reviewer
+          await post(`/reviews/${id}/items`, { label_version_id: r.version_id });
+          toast.ok("Sent back for review.");
+        }} />
       <SignDialog open={dialog === "approve"} onOpenChange={(o) => !o && setDialog(null)} title="Approve this label"
         summary={detail ? <>{detail.label.market} · {detail.label.language} · {packagingLabel(detail.label.packaging_level)}, version {detail.version.version_no}. Your signature is recorded in the audit trail.</> : null}
         confirmLabel="Approve and sign" meanings={[DECISION_MEANINGS[0]]} onSign={(v) => sign("approved")(v)} />

@@ -183,3 +183,17 @@ python -m app.cli sync-rules                                  # adds the hard-ch
 python -m app.cli set-password regulatory@example.invalid     # seeded users have no usable password
 uvicorn app.main:app_from_env --factory --reload              # docs at /docs
 ```
+
+
+## Fixing blocking findings
+
+`GET /label-versions/{id}/fixes` lists what the latest check found and what can be corrected. `POST /label-versions/{id}/fix`
+applies the chosen corrections as a new draft (same change, version number + 1) and checks it again.
+
+- Only deterministic corrections are proposed, and the server builds the edits itself: storage range and approved wording
+  from the product master and approved text, the printed UDI text from the barcode, the unit GTIN from the master, missing
+  symbols, and removal of a latex-free claim the master contradicts. Dates, barcode structure and missing inputs stay
+  manual: the engineer types the value and the re-check decides.
+- Only a draft or a rejected version can be fixed, and only by a labeling engineer. The earlier draft stays in the history.
+- For a rejected review item the UI sends the new draft back with `POST /reviews/{id}/items` once it has no blocking
+  findings.

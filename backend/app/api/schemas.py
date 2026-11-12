@@ -265,3 +265,30 @@ class LabelField(BaseModel):
     market: list[int]
     language: list[int]
     packaging: list[int]
+
+
+class FixOut(BaseModel):
+    finding_id: uuid.UUID
+    rule: str
+    action: str
+    element_key: str | None
+    value: str | None
+    summary: str
+    current: str | None = None
+
+
+class FixList(BaseModel):
+    version_id: uuid.UUID
+    fixes: list[FixOut]
+
+
+class FixIn(BaseModel):
+    """Findings to fix with the proposals above, plus any edits the engineer typed for the manual ones."""
+    finding_ids: list[uuid.UUID] = Field(default_factory=list, max_length=200)
+    edits: list[EditIn] = Field(default_factory=list, max_length=50)
+
+
+class FixResult(BaseModel):
+    version_id: uuid.UUID
+    version_no: int
+    check: CheckSummary
