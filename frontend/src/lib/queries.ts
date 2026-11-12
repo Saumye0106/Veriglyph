@@ -11,7 +11,7 @@ export const useChanges = (status?: string) =>
     select: (d) => ({ ...d, pages: d.pages.map((p) => ({ ...p, items: status ? p.items.filter((c) => c.status === status) : p.items })) }),
   });
 
-export const useChange = (id: string) => useQuery({ queryKey: ["change", id], queryFn: () => api<Change>(`/changes/${id}`) });
+export const useChange = (id: string) => useQuery({ queryKey: ["change", id], enabled: !!id, queryFn: () => api<Change>(`/changes/${id}`) });
 export const useProgress = (id: string, enabled = true) =>
   useQuery({ queryKey: ["progress", id], queryFn: () => api<Progress>(`/changes/${id}/progress`), enabled });
 export const useImpact = (id: string, filters: { market?: string; language?: string; stage?: string }, enabled = true) =>

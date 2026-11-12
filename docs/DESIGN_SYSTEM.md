@@ -143,3 +143,9 @@ Rule ids and UDI strings are always monospace.
 - Icons: Lucide.
 - Storybook for components, with an accessibility check addon.
 - Visual states to cover in each story: default, hover, focus, disabled, loading, error, empty.
+
+## 10. Reviewer UI as built
+
+The UI lives in `frontend/` (see its README). Two things go beyond the screens in section 4: the "label field" on the
+change page (every label as a dot, grouped by market, lit by stage) and the release page, which hashes the manifest in
+the browser and compares it with the stored hash next to the server's own verification.
