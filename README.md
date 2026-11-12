@@ -19,9 +19,9 @@ change received → impact → drafts → checks → review → release
 1. **Impact (Agent 1).** A deterministic SQL pass follows the links from the changed field or text to every label
    element that uses it. Each result keeps its reason. No model is involved, so the list is repeatable.
 2. **Drafts.** The labeling engineer prepares new drafts for the affected labels, in bulk.
-3. **Checks (Agent 2).** Eleven hard checks run on every draft: GTIN check digit and variant, barcode structure, printed
+3. **Checks (Agent 2).** Ten hard checks run on every draft: GTIN check digit and variant, barcode structure, printed
    UDI against barcode data, dates, expiry against shelf life, required symbols, approved wording, storage range and
-   claims against the product master. Every finding carries a citation. A clause nobody has verified against the source
+   claims against the product master. A check that cannot run (missing input) is reported, never skipped. Every finding carries a citation. A clause nobody has verified against the source
    standard is marked `TODO(verify)` and shown as "source clause not yet verified"; nothing is invented.
 4. **Fix path.** For findings where the right value follows from data, the system proposes the exact correction and
    the engineer applies it. Dates and barcode structure stay manual.
@@ -86,7 +86,7 @@ and check that the append-only and separation-of-duties guards hold.
 
 ## Status
 
-Working: change intake, impact analysis, bulk drafts, the eleven hard checks, the fix path, the review and signing
+Working: change intake, impact analysis, bulk drafts, the ten hard checks, the fix path, the review and signing
 flow, release with verification, the audit chain, and the reviewer UI.
 
 Not built yet: the soft checks (an LLM pass for wording problems the hard rules cannot catch), refresh tokens, finding
