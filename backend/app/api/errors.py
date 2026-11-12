@@ -7,11 +7,12 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import DBAPIError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.errors import AppError
 
-log = logging.getLogger("elexis")
+log = logging.getLogger("veriglyph")
 
 
 def _body(request: Request, code: str, message: str, status: int) -> JSONResponse:
@@ -41,6 +42,17 @@ def install(app: FastAPI) -> None:
         first = exc.errors()[0] if exc.errors() else {}
         where = ".".join(str(p) for p in first.get("loc", []))
         return _body(request, "validation_failed", f"{where}: {first.get('msg', 'invalid input')}", 422)
+
+    @app.exception_handler(DBAPIError)
+    async def database_conflict(request: Request, exc: DBAPIError) -> JSONResponse:
+        """A rule the database enforces (unique key, trigger guard) refused the write: a conflict, not a crash."""
+        state = getattr(exc.orig, "sqlstate", None) or ""
+        if state.startswith("23") or state == "P0001":
+            text = str(getattr(getattr(exc.orig, "diag", None), "message_primary", "") or "")
+            retry = "this change conflicts with another update; reload and retry"
+            detail = text if state == "P0001" and text else retry
+            return _body(request, "conflict", detail, 409)
+        return await unexpected(request, exc)
 
     @app.exception_handler(Exception)
     async def unexpected(request: Request, exc: Exception) -> JSONResponse:

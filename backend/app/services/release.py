@@ -28,7 +28,7 @@ from app.db.models import (
     ReviewItem,
     ReviewRequest,
 )
-from app.services import audit, review
+from app.services import audit, review, rulebase
 
 MIN_KEY = 32
 
@@ -50,16 +50,18 @@ def _problems(session: Session, req: ReviewRequest, items: list[ReviewItem]) -> 
         ImpactItem.change_event_id == req.change_event_id, ImpactItem.accepted.is_not(False))))
     if impacted - covered:
         out.append(f"{len(impacted - covered)} impacted label(s) have no review item")
+    current: dict[str, str] = {}      # rule-base hash per market: the same for every label of that market
     for item in items:
         lv = session.get(LabelVersion, item.label_version_id)
         label = session.get(Label, lv.label_id)
-        latest = session.scalars(sa.select(Decision).where(Decision.review_item_id == item.id)
-                                 .order_by(Decision.decided_at.desc())).first()
+        latest = review.latest_decision(session, item.id)
         if item.status != "approved" or latest is None or latest.outcome != "approved" or lv.state != "approved":
             out.append(f"label version {lv.id} is not approved")
             continue
         run = review.latest_check(session, lv.id)
-        if run is None or not review.check_is_current(session, run, label.market_code):
+        if label.market_code not in current:
+            current[label.market_code] = rulebase.current_rule_base_hash(session, label.market_code)
+        if run is None or run.rule_base_hash != current[label.market_code]:
             out.append(f"label version {lv.id}: the check is missing or the rule base changed since; check it again")
         elif review.blocking_findings(session, run):
             out.append(f"label version {lv.id} has open blocking findings")
@@ -76,7 +78,7 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
     if existing:
         return existing, False
     if len(settings.signing_key) < MIN_KEY:
-        raise NotConfigured("ELEXIS_SIGNING_KEY is not set (at least 32 characters); releasing is disabled")
+        raise NotConfigured("VERIGLYPH_SIGNING_KEY is not set (at least 32 characters); releasing is disabled")
     items = list(session.scalars(sa.select(ReviewItem).where(
         ReviewItem.review_request_id == req.id, ReviewItem.status != "superseded").order_by(ReviewItem.id)))
     problems = _problems(session, req, items)
@@ -88,8 +90,7 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
     rows = []
     for item in items:
         lv = session.get(LabelVersion, item.label_version_id)
-        decision = session.scalars(sa.select(Decision).where(Decision.review_item_id == item.id)
-                                   .order_by(Decision.decided_at.desc())).first()
+        decision = review.latest_decision(session, item.id)
         run = review.latest_check(session, lv.id)
         rows.append({"label_id": str(lv.label_id), "label_version_id": str(lv.id), "version_no": lv.version_no,
                      "content_hash": lv.file_hash, "decision_id": str(decision.id),
@@ -97,7 +98,7 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
                      "signature_meaning": decision.signature_meaning, "check_run_id": str(run.id),
                      "rule_base_hash": run.rule_base_hash})
     manifest: dict[str, Any] = {
-        "format": "elexis-release-1", "review_request_id": str(req.id), "change_event_id": str(req.change_event_id),
+        "format": "veriglyph-release-1", "review_request_id": str(req.id), "change_event_id": str(req.change_event_id),
         "released_at": audit.iso_utc(released_at), "released_by": str(releaser.id),
         "reauth_at": audit.iso_utc(reauth_at) if reauth_at else None, "items": rows}
     content_hash = _hash(manifest)

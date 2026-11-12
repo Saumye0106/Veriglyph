@@ -1,4 +1,4 @@
-# Elexis reviewer UI
+# Veriglyph reviewer UI
 
 React, TypeScript and Vite. It talks to the FastAPI backend and holds no business rules: impact, checks, separation of
 duties and the release gate all live on the server. Styling follows `docs/DESIGN_SYSTEM.md` (tokens as CSS variables).
@@ -7,12 +7,12 @@ duties and the release gate all live on the server. Styling follows `docs/DESIGN
 
 From the repo root, with a Postgres 16 + pgvector database:
 
-    export ELEXIS_DATABASE_URL=postgresql+psycopg://elexis:elexis@127.0.0.1:5432/elexis
+    export VERIGLYPH_DATABASE_URL=postgresql+psycopg://veriglyph:veriglyph@127.0.0.1:5432/veriglyph
     scripts/demo/run_demo.sh
 
 The script migrates, loads the 13,230-label synthetic set on first run, adds the hard-check rules, sets a demo password
 for the five demo accounts, and starts the API (8000) and this UI (5173). The login page lists the demo accounts
-only when `VITE_DEMO=1`. Set `ELEXIS_API` to point the dev proxy at another API.
+only when `VITE_DEMO=1`. Set `VERIGLYPH_API` to point the dev proxy at another API.
 
 ## Scripts
 

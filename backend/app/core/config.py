@@ -17,13 +17,13 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
-        key = os.environ.get("ELEXIS_JWT_KEY", "")
+        key = os.environ.get("VERIGLYPH_JWT_KEY", "")
         if len(key) < 32:
-            raise RuntimeError("ELEXIS_JWT_KEY must be set to a random string of at least 32 characters")
+            raise RuntimeError("VERIGLYPH_JWT_KEY must be set to a random string of at least 32 characters")
         return cls(
-            database_url=os.environ["ELEXIS_DATABASE_URL"],
+            database_url=os.environ["VERIGLYPH_DATABASE_URL"],
             jwt_key=key,
-            access_token_minutes=int(os.environ.get("ELEXIS_ACCESS_TOKEN_MINUTES", "15")),
-            reauth_window_minutes=int(os.environ.get("ELEXIS_REAUTH_WINDOW_MINUTES", "5")),
-            signing_key=os.environ.get("ELEXIS_SIGNING_KEY", ""),
+            access_token_minutes=int(os.environ.get("VERIGLYPH_ACCESS_TOKEN_MINUTES", "15")),
+            reauth_window_minutes=int(os.environ.get("VERIGLYPH_REAUTH_WINDOW_MINUTES", "5")),
+            signing_key=os.environ.get("VERIGLYPH_SIGNING_KEY", ""),
         )

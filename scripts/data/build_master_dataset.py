@@ -100,7 +100,7 @@ def main():
          "how": "barcode_data follows GS1 AI syntax (01)(11)(17)(10); images optional"},
     ]
     master = {
-        "dataset": {"name": "Project Elexis synthetic medical-device labeling dataset", "fictional": True,
+        "dataset": {"name": "Veriglyph synthetic medical-device labeling dataset", "fictional": True,
                     "seed": manifest["seed"], "generator": "scripts/data/generate_large.py",
                     "counts": {"products": len(products), "variants": sum(len(p["variants"]) for p in products),
                                "labels": manifest["labels"], "label_elements": manifest["elements"],
@@ -125,7 +125,7 @@ def main():
     out = root / a.out; out.mkdir(parents=True, exist_ok=True)
     kw = dict(ensure_ascii=False) if a.compact else dict(ensure_ascii=False, indent=2)
     if a.compact: kw["separators"] = (",", ":")
-    with open(out / "elexis_master_dataset.json", "w", encoding="utf-8") as fh:
+    with open(out / "veriglyph_master_dataset.json", "w", encoding="utf-8") as fh:
         json.dump(master, fh, **kw)
     gt = json.load(open(root / "data/eval/ground_truth_large.json"))
     it = json.load(open(root / "data/eval/impact_truth_large.json"))
@@ -135,14 +135,14 @@ def main():
     impact = [{"change_event_id": e["change_event_id"], "type": e["type"],
                "expected": [pos[x] for x in e["expected_label_ids"]],
                "reachable_via_links": [pos[x] for x in e["reachable_via_links_label_ids"]]} for e in it["events"]]
-    with open(out / "elexis_answer_keys.json", "w", encoding="utf-8") as fh:
+    with open(out / "veriglyph_answer_keys.json", "w", encoding="utf-8") as fh:
         json.dump({"note": "ANSWER KEYS. Never read from app code. Keep separate from the dataset.",
                    "seeded_defects": {k: gt[k] for k in ("seed", "label_count", "clean_label_count", "defects")},
                    "label_ids": label_ids,
                    "impact_truth_note": it["note"] + " Lists hold indexes into label_ids.",
                    "impact_truth": impact}, fh, **kw)
-    n = sum(1 for _ in open(out / "elexis_master_dataset.json", encoding="utf-8"))
-    print(f"elexis_master_dataset.json: {n:,} lines, {(out / 'elexis_master_dataset.json').stat().st_size/1e6:.1f} MB")
+    n = sum(1 for _ in open(out / "veriglyph_master_dataset.json", encoding="utf-8"))
+    print(f"veriglyph_master_dataset.json: {n:,} lines, {(out / 'veriglyph_master_dataset.json').stat().st_size/1e6:.1f} MB")
 
 if __name__ == "__main__":
     main()

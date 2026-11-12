@@ -7,28 +7,25 @@ import sqlalchemy as sa
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
-from app.api.deps import Principal, get_session, require_roles, require_signature
+from app.api.deps import DB, DECIDE, OPEN, READ, Principal, require_roles, require_signature
 from app.api.schemas import DecisionIn, DecisionOut, ReplaceIn, ReviewBrief, ReviewIn, ReviewItemRow, ReviewOut
 from app.core.errors import NotFound
 from app.db.models import Label, LabelVersion, ReleasePackage, ReviewItem, ReviewRequest
 from app.services import review
 
 router = APIRouter(prefix="/reviews", tags=["reviews"])
-OPEN = ("admin", "regulatory", "labeling_engineer")
-DECIDE = ("regulatory", "qa_reviewer")
-READ = ("admin", "regulatory", "labeling_engineer", "qa_reviewer", "auditor")
 
 
 @router.post("", response_model=ReviewOut, status_code=201)
 def open_review(body: ReviewIn, principal: Principal = Depends(require_roles(*OPEN)),
-                session: Session = Depends(get_session)) -> ReviewOut:
+                session: Session = DB) -> ReviewOut:
     req = review.open_review(session, body.change_event_id, body.label_version_ids, principal.user.id)
     return _summary(session, req, 100, None)
 
 
 @router.get("", response_model=list[ReviewBrief])
 def list_reviews(change_event_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
-                 session: Session = Depends(get_session)) -> list[ReviewBrief]:
+                 session: Session = DB) -> list[ReviewBrief]:
     """Review requests opened for one change, newest first."""
     rows = session.scalars(sa.select(ReviewRequest).where(ReviewRequest.change_event_id == change_event_id)
                            .order_by(ReviewRequest.opened_at.desc()))
@@ -38,7 +35,7 @@ def list_reviews(change_event_id: uuid.UUID, _: Principal = Depends(require_role
 
 @router.get("/{request_id}", response_model=ReviewOut)
 def get_review(request_id: uuid.UUID, limit: int = Query(100, ge=1, le=500), cursor: uuid.UUID | None = None,
-               _: Principal = Depends(require_roles(*READ)), session: Session = Depends(get_session)) -> ReviewOut:
+               _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> ReviewOut:
     req = session.get(ReviewRequest, request_id)
     if req is None:
         raise NotFound("review request not found")
@@ -47,14 +44,14 @@ def get_review(request_id: uuid.UUID, limit: int = Query(100, ge=1, le=500), cur
 
 @router.get("/{request_id}/items/{item_id}")
 def get_item(request_id: uuid.UUID, item_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
-             session: Session = Depends(get_session)) -> dict[str, Any]:
+             session: Session = DB) -> dict[str, Any]:
     """The reviewer's page: what changed, why this label is affected, the check result and any decision."""
     return review.item_detail(session, request_id, item_id)
 
 
 @router.post("/{request_id}/items", response_model=ReviewItemRow, status_code=201)
 def replace_item(request_id: uuid.UUID, body: ReplaceIn, principal: Principal = Depends(require_roles(*OPEN)),
-                 session: Session = Depends(get_session)) -> ReviewItemRow:
+                 session: Session = DB) -> ReviewItemRow:
     item = review.replace_item(session, request_id, body.label_version_id, principal.user.id)
     return ReviewItemRow(id=item.id, status=item.status, label_version_id=item.label_version_id)
 
@@ -62,7 +59,7 @@ def replace_item(request_id: uuid.UUID, body: ReplaceIn, principal: Principal = 
 @router.post("/{request_id}/items/{item_id}/decision", response_model=DecisionOut, status_code=201)
 def decide(request_id: uuid.UUID, item_id: uuid.UUID, body: DecisionIn,
            _: Principal = Depends(require_roles(*DECIDE)), principal: Principal = Depends(require_signature),
-           session: Session = Depends(get_session)) -> DecisionOut:
+           session: Session = DB) -> DecisionOut:
     """Needs a recent password re-entry (POST /auth/reauth) in the token."""
     d = review.decide(session, request_id, item_id, principal.user, principal.claims.reauth_at, body.outcome,
                       body.comment, body.signature_meaning)

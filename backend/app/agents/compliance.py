@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import re
 import uuid
-from dataclasses import dataclass
 from datetime import UTC, datetime
 
 import sqlalchemy as sa
@@ -31,15 +30,6 @@ from app.rules.hard_checks import run_hard_checks
 from app.services import audit, rulebase
 
 _RANGE = re.compile(r"^\s*(-?\d+)\s*-\s*(-?\d+)\s*C?\s*$")
-
-
-@dataclass
-class Inputs:
-    label: dict
-    variant: dict
-    approved: dict
-    required_symbols: list[str] | None
-    element_ids: dict[str, uuid.UUID]
 
 
 def _parse_range(text: str) -> list[int] | None:

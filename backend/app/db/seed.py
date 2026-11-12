@@ -1,6 +1,6 @@
 """Load a synthetic dataset folder (CSV files plus load.sql from scripts/data/generate_large.py) into the database.
 
-    ELEXIS_DATABASE_URL=postgresql+psycopg://... python -m app.db.seed data/synthetic/large
+    VERIGLYPH_DATABASE_URL=postgresql+psycopg://... python -m app.db.seed data/synthetic/large
 
 The tables must already exist (alembic upgrade head). Files load in foreign-key order using COPY.
 Run once into an empty database; a second run fails on duplicate keys, on purpose.
@@ -48,7 +48,7 @@ def load(conninfo: str, folder: Path) -> dict[str, int]:
 def main(argv: list[str]) -> None:
     if len(argv) != 2:
         raise SystemExit("usage: python -m app.db.seed <dataset folder>")
-    url = os.environ["ELEXIS_DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://")
+    url = os.environ["VERIGLYPH_DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://")
     for table, n in load(url, Path(argv[1])).items():
         print(f"{table:22s}{n:>9,d}")
 

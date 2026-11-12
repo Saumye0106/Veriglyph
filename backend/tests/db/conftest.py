@@ -1,6 +1,6 @@
 """Database test fixtures.
 
-Set ELEXIS_TEST_ADMIN_URL to a Postgres superuser URL (with the pgvector extension available), e.g.
+Set VERIGLYPH_TEST_ADMIN_URL to a Postgres superuser URL (with the pgvector extension available), e.g.
 postgresql+psycopg://postgres@127.0.0.1:5433/postgres. Without it these tests are skipped.
 A template database is migrated once per run; each test gets a fresh copy of it.
 """
@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from alembic import command
 
-ADMIN_URL = os.environ.get("ELEXIS_TEST_ADMIN_URL")
+ADMIN_URL = os.environ.get("VERIGLYPH_TEST_ADMIN_URL")
 BACKEND = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -32,9 +32,9 @@ def _admin_exec(url: URL, statement: str) -> None:
 @pytest.fixture(scope="session")
 def template_db() -> Iterator[str]:
     if not ADMIN_URL:
-        pytest.skip("ELEXIS_TEST_ADMIN_URL is not set")
+        pytest.skip("VERIGLYPH_TEST_ADMIN_URL is not set")
     admin = make_url(ADMIN_URL)
-    name = f"elexis_tpl_{uuid.uuid4().hex[:8]}"
+    name = f"veriglyph_tpl_{uuid.uuid4().hex[:8]}"
     _admin_exec(admin, f'CREATE DATABASE "{name}"')
     engine = sa.create_engine(admin.set(database=name))
     cfg = Config(os.path.join(BACKEND, "alembic.ini"))
@@ -50,7 +50,7 @@ def template_db() -> Iterator[str]:
 @pytest.fixture()
 def db_url(template_db: str) -> Iterator[URL]:
     admin = make_url(ADMIN_URL)  # type: ignore[arg-type]
-    name = f"elexis_t_{uuid.uuid4().hex[:10]}"
+    name = f"veriglyph_t_{uuid.uuid4().hex[:10]}"
     _admin_exec(admin, f'CREATE DATABASE "{name}" TEMPLATE "{template_db}"')
     yield admin.set(database=name)
     _admin_exec(admin, f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
@@ -84,7 +84,7 @@ def loaded_db_url(template_db: str) -> Iterator[URL]:
     from app.services import rulebase
 
     admin = make_url(ADMIN_URL)  # type: ignore[arg-type]
-    name = f"elexis_big_{uuid.uuid4().hex[:8]}"
+    name = f"veriglyph_big_{uuid.uuid4().hex[:8]}"
     _admin_exec(admin, f'CREATE DATABASE "{name}" TEMPLATE "{template_db}"')
     url = admin.set(database=name)
     seed.load(url.render_as_string(hide_password=False).replace("postgresql+psycopg://", "postgresql://"), Path(LARGE))

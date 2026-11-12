@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 type Mode = "system" | "light" | "dark";
-const KEY = "elexis.theme";
+const KEY = "veriglyph.theme";
 
 function read(): Mode {
   try { const v = localStorage.getItem(KEY); if (v === "light" || v === "dark") return v; } catch { /* ignore */ }

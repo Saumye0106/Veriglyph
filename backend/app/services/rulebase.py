@@ -46,7 +46,7 @@ def _in_force(at: datetime) -> sa.ColumnElement[bool]:
 
 
 def hard_rule_versions(session: Session, at: datetime) -> dict[str, RuleVersion]:
-    """The version in force for each catalog check, by rule id. Raises if one is missing or ambiguous."""
+    """The version in force for each catalog check, by rule id (highest if two overlap). Raises if one is missing."""
     found: dict[str, RuleVersion] = {}
     rows = session.execute(
         sa.select(Rule.code, RuleVersion).join(RuleVersion, RuleVersion.rule_id == Rule.id)
