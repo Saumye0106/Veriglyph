@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import sqlalchemy as sa
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_session
+from app.api.deps import DB
 
 router = APIRouter(tags=["health"])
 
@@ -15,6 +15,6 @@ def health() -> dict[str, str]:
 
 
 @router.get("/ready")
-def ready(session: Session = Depends(get_session)) -> dict[str, str]:
+def ready(session: Session = DB) -> dict[str, str]:
     session.execute(sa.text("select 1"))
     return {"status": "ready"}

@@ -6,7 +6,7 @@ import { api } from "../api/client";
 import type { DraftSummary, ImpactPage, ImpactRow, Stage } from "../api/types";
 import { useAuth } from "../lib/auth";
 import { useToast } from "../lib/toast";
-import { post, useAct, useChange, useImpact, useImpactIds, useLabelField, useProgress, useReviewsFor } from "../lib/queries";
+import { fetchDraftVersionIds, post, useAct, useChange, useImpact, useImpactIds, useLabelField, useProgress, useReviewsFor } from "../lib/queries";
 import { Button, EmptyState, ErrorNote, OriginChip, Skeleton, StatusBadge, Time, stageTone, stageWord } from "../components/ui";
 import { FieldLegend, LabelFieldView } from "../components/LabelField";
 import { PipelineRail } from "../components/PipelineRail";
@@ -39,11 +39,10 @@ export function ChangeDetail() {
     queryFn: () => api<ImpactPage>(`/changes/${id}/impact`, { params: { limit: 1000 } }),
   });
   const stages = useMemo(() => new Map<string, Stage>((stageRows.data?.items ?? []).map((r) => [r.label_id, r.stage])), [stageRows.data]);
-  const drafts = useMemo(() => (stageRows.data?.items ?? []).filter((r) => r.stage === "drafted"), [stageRows.data]);
 
   const refresh = [["change", id], ["progress", id], ["impact", id], ["impact-stages", id], ["reviews-for", id], ["impact-ids", id]];
   const analyze = useAct(() => post(`/changes/${id}/impact`), refresh);
-  const open = useAct((versionIds: string[]) => post<{ id: string }>("/reviews", { change_event_id: id, label_version_ids: versionIds }), refresh);
+  const open = useAct(async () => post<{ id: string }>("/reviews", { change_event_id: id, label_version_ids: await fetchDraftVersionIds(id) }), refresh);
 
   async function prepare() {
     try {
@@ -68,7 +67,7 @@ export function ChangeDetail() {
   const p = progress.data;
   const review = reviews.data?.[0];
   const notDrafted = (p?.impacted ?? 0) - (p?.drafted ?? 0);
-  const readyForReview = !!p && p.impacted > 0 && p.drafted === p.impacted && p.blocking === 0 && p.in_review + p.approved + p.released + p.rejected === 0 && drafts.length === p.impacted;
+  const readyForReview = !!p && p.impacted > 0 && p.drafted === p.impacted && p.blocking === 0 && p.in_review + p.approved + p.released + p.rejected === 0;
   const rows = impact.data?.pages.flatMap((pg) => pg.items) ?? [];
   const total = impact.data?.pages[0]?.total ?? 0;
 
@@ -87,7 +86,7 @@ export function ChangeDetail() {
             <Button variant="primary" loading={!!prep} onClick={prepare}><FilePlus2 size={16} aria-hidden />{prep ?? `Prepare ${plural(notDrafted, "draft")} and check`}</Button>
           )}
           {readyForReview && !review && can(me?.role, "admin", "regulatory", "labeling_engineer") && (
-            <Button variant="primary" loading={open.isPending} onClick={() => open.mutate(drafts.map((d) => d.work!.version_id), { onSuccess: (r) => { toast.ok("Review opened."); navigate(`/reviews/${r.id}`); }, onError: toast.fail })}><ListChecks size={16} aria-hidden />Open review</Button>
+            <Button variant="primary" loading={open.isPending} onClick={() => open.mutate(undefined, { onSuccess: (r) => { toast.ok("Review opened."); navigate(`/reviews/${r.id}`); }, onError: toast.fail })}><ListChecks size={16} aria-hidden />Open review</Button>
           )}
           {review && <Button variant={review.release_id ? "secondary" : "primary"} onClick={() => navigate(`/reviews/${review.id}`)}><ListChecks size={16} aria-hidden />Go to review<ArrowRight size={15} aria-hidden /></Button>}
           {review?.release_id && <Button variant="primary" onClick={() => navigate(`/releases/${review.release_id}`)}><PackageCheck size={16} aria-hidden />View release</Button>}

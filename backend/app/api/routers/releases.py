@@ -6,7 +6,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
-from app.api.deps import Principal, get_session, get_settings, require_roles, require_signature
+from app.api.deps import DB, READ, RELEASE, Principal, get_settings, require_roles, require_signature
 from app.api.schemas import ReleaseOut, ReleaseVerifyOut
 from app.core.config import Settings
 from app.core.errors import NotFound
@@ -14,8 +14,6 @@ from app.db.models import ReleasePackage
 from app.services import release
 
 router = APIRouter(tags=["releases"])
-RELEASE = ("admin", "regulatory")
-READ = ("admin", "regulatory", "labeling_engineer", "qa_reviewer", "auditor")
 
 
 def _out(pkg: ReleasePackage) -> ReleaseOut:
@@ -25,7 +23,7 @@ def _out(pkg: ReleasePackage) -> ReleaseOut:
 
 @router.post("/reviews/{request_id}/release", response_model=ReleaseOut, status_code=201)
 def create_release(request_id: uuid.UUID, response: Response, _: Principal = Depends(require_roles(*RELEASE)),
-                   principal: Principal = Depends(require_signature), session: Session = Depends(get_session),
+                   principal: Principal = Depends(require_signature), session: Session = DB,
                    settings: Settings = Depends(get_settings)) -> ReleaseOut:
     """Needs a recent password re-entry. Asking again returns the existing package with 200."""
     pkg, created = release.release(session, settings, request_id, principal.user, principal.claims.reauth_at)
@@ -35,7 +33,7 @@ def create_release(request_id: uuid.UUID, response: Response, _: Principal = Dep
 
 @router.get("/releases/{release_id}")
 def get_release(release_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
-                session: Session = Depends(get_session)) -> dict[str, Any]:
+                session: Session = DB) -> dict[str, Any]:
     """The release package: the signed manifest."""
     pkg = session.get(ReleasePackage, release_id)
     if pkg is None:
@@ -45,6 +43,6 @@ def get_release(release_id: uuid.UUID, _: Principal = Depends(require_roles(*REA
 
 @router.get("/releases/{release_id}/verify", response_model=ReleaseVerifyOut)
 def verify_release(release_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
-                   session: Session = Depends(get_session),
+                   session: Session = DB,
                    settings: Settings = Depends(get_settings)) -> dict[str, Any]:
     return release.verify(session, settings, release_id)

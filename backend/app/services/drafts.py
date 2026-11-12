@@ -31,11 +31,12 @@ def prepare(session: Session, change_id: uuid.UUID, author_id: uuid.UUID, limit:
                ImpactItem.label_id.not_in(answered))
         .order_by(ImpactItem.label_id)))
     batch, remaining = waiting[:limit], max(len(waiting) - limit, 0)
+    approved = compliance.approved_dict(session)     # the same for every label in the batch
     created: list[str] = []
     blocking = 0
     for label_id in batch:
         version = versions.create_version(session, label_id, author_id, [], change_event_id=change_id)
-        run = compliance.run(session, version.id, actor_id=author_id)
+        run = compliance.run(session, version.id, actor_id=author_id, approved=approved)
         blocking += 1 if review.blocking_findings(session, run) else 0
         created.append(str(version.id))
     return {"created": len(created), "with_blocking": blocking, "remaining": remaining, "version_ids": created}

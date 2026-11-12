@@ -36,6 +36,15 @@ def latest_check(session: Session, version_id: uuid.UUID) -> CheckRun | None:
                            .order_by(CheckRun.started_at.desc(), CheckRun.id.desc())).first()
 
 
+def latest_decision(session: Session, item_id: uuid.UUID) -> Decision | None:
+    return session.scalars(sa.select(Decision).where(Decision.review_item_id == item_id)
+                           .order_by(Decision.decided_at.desc())).first()
+
+
+# critical first, then major, minor, info (a plain ORDER BY on the text would put info before major)
+SEVERITY_ORDER = sa.case({"critical": 0, "major": 1, "minor": 2, "info": 3}, value=Finding.severity, else_=4)
+
+
 def blocking_findings(session: Session, run: CheckRun) -> int:
     return session.scalar(sa.select(sa.func.count()).select_from(Finding).where(
         Finding.check_run_id == run.id, Finding.status == "open", Finding.severity.in_(BLOCKING_SEVERITIES))) or 0
@@ -52,8 +61,8 @@ def _request(session: Session, request_id: uuid.UUID) -> ReviewRequest:
     return req
 
 
-def _item(session: Session, request_id: uuid.UUID, item_id: uuid.UUID) -> ReviewItem:
-    item = session.get(ReviewItem, item_id)
+def _item(session: Session, request_id: uuid.UUID, item_id: uuid.UUID, lock: bool = False) -> ReviewItem:
+    item = session.get(ReviewItem, item_id, with_for_update=lock)
     if item is None or item.review_request_id != request_id:
         raise NotFound("review item not found")
     return item
@@ -155,7 +164,7 @@ def decide(session: Session, request_id: uuid.UUID, item_id: uuid.UUID, reviewer
     if reauth_at is None:
         raise PermissionDenied("sign with a fresh password re-entry")
     req = _request(session, request_id)
-    item = _item(session, request_id, item_id)
+    item = _item(session, request_id, item_id, lock=True)   # two signers at once: the second waits, then sees "decided"
     if req.status not in OPEN_STATUSES or item.status != "pending":
         raise Conflict(f"item is {item.status} in a {req.status} request; it cannot be decided")
     lv = session.get(LabelVersion, item.label_version_id)
@@ -223,15 +232,14 @@ def item_detail(session: Session, request_id: uuid.UUID, item_id: uuid.UUID) -> 
                       RuleVersion.citation_version, RuleVersion.version_no)
             .join(RuleVersion, RuleVersion.id == Finding.rule_version_id)
             .join(Rule, Rule.id == RuleVersion.rule_id).where(Finding.check_run_id == run.id)
-            .order_by(Finding.severity, Rule.code)).all()
+            .order_by(SEVERITY_ORDER, Rule.code)).all()
         findings = [{"id": f.id, "rule_code": code, "rule_version_no": vno, "severity": f.severity,
                      "status": f.status, "kind": f.kind, "blocking": f.severity in BLOCKING_SEVERITIES,
                      "message": f.message, "expected": f.expected, "found": f.found,
                      "suggested_fix": f.suggested_fix, "citation_doc": doc, "citation_clause": clause,
                      "citation_version": cver}
                     for f, code, doc, clause, cver, vno in rows]
-    decision = session.scalars(sa.select(Decision).where(Decision.review_item_id == item.id)
-                               .order_by(Decision.decided_at.desc())).first()
+    decision = latest_decision(session, item.id)
     reasons = list(session.scalars(sa.select(ImpactItem.reason).where(
         ImpactItem.change_event_id == req.change_event_id, ImpactItem.label_id == label.id)))
     return {

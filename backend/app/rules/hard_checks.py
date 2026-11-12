@@ -5,7 +5,10 @@ regulatory clause behind each one is TODO(verify) until checked against the
 source standard (AGENTS.md rule 7).
 """
 from __future__ import annotations
-import calendar, datetime as dt, re
+
+import calendar
+import datetime as dt
+import re
 from dataclasses import dataclass
 
 CITATION_TODO = "TODO(verify)"

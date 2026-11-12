@@ -20,9 +20,11 @@ export function ReleasePage() {
 
   useEffect(() => {
     if (!body) return;
+    let current = true;
     const text = canonicalJson(body);
     // Changing one character stands in for someone editing the package after release.
-    sha256Hex(tampered ? text.replace(/[0-9a-f]/, (c) => (c === "0" ? "1" : "0")) : text).then(setLocal);
+    sha256Hex(tampered ? text.replace(/[0-9a-f]/, (c) => (c === "0" ? "1" : "0")) : text).then((h) => { if (current) setLocal(h); });
+    return () => { current = false; };
   }, [body, tampered]);
 
   if (rel.isLoading) return <div className="page"><Skeleton h={28} w={300} /><Skeleton h={300} /></div>;

@@ -10,16 +10,13 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.agents import change_impact
-from app.api.deps import Principal, get_session, require_roles
+from app.api.deps import DB, READ, RUN, SUBMIT, Principal, require_roles
 from app.api.schemas import ChangeIn, ChangeOut, ChangePage, DraftSummary, ImpactItemOut, ImpactPage
 from app.core.errors import Conflict, NotFound, ValidationFailed
 from app.db.models import ApprovedText, ChangeEvent, ImpactItem, ProductField, RuleVersion
 from app.services import audit, drafts, workboard
 
 router = APIRouter(prefix="/changes", tags=["changes"])
-SUBMIT = ("admin", "regulatory", "labeling_engineer")
-RUN = ("admin", "regulatory", "labeling_engineer", "qa_reviewer")
-READ = ("admin", "regulatory", "labeling_engineer", "qa_reviewer", "auditor")
 TABLES = {"product_field": ProductField, "rule_version": RuleVersion, "approved_text": ApprovedText}
 
 
@@ -44,7 +41,7 @@ def _event(session: Session, change_id: uuid.UUID) -> ChangeEvent:
 
 @router.post("", response_model=ChangeOut, status_code=201)
 def submit(body: ChangeIn, response: Response, principal: Principal = Depends(require_roles(*SUBMIT)),
-           session: Session = Depends(get_session)) -> ChangeEvent:
+           session: Session = DB) -> ChangeEvent:
     """Idempotent on (source_system, source_record_id): the same record again returns the stored change."""
     payload = body.payload.model_dump(mode="json")
     existing = session.scalar(sa.select(ChangeEvent).where(
@@ -74,8 +71,11 @@ def submit(body: ChangeIn, response: Response, principal: Principal = Depends(re
 
 @router.get("", response_model=ChangePage)
 def list_changes(limit: int = Query(50, ge=1, le=200), cursor: str | None = None,
-                 _: Principal = Depends(require_roles(*READ)), session: Session = Depends(get_session)) -> ChangePage:
+                 status: str | None = Query(None, pattern="^(received|analyzed)$"),
+                 _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> ChangePage:
     stmt = sa.select(ChangeEvent).order_by(ChangeEvent.received_at.desc(), ChangeEvent.id.desc()).limit(limit + 1)
+    if status:
+        stmt = stmt.where(ChangeEvent.status == status)
     if cursor:
         at, ident = _decode(cursor)
         stmt = stmt.where(sa.tuple_(ChangeEvent.received_at, ChangeEvent.id) < sa.tuple_(at, ident))
@@ -97,13 +97,13 @@ def list_changes(limit: int = Query(50, ge=1, le=200), cursor: str | None = None
 
 @router.get("/{change_id}", response_model=ChangeOut)
 def get_change(change_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
-               session: Session = Depends(get_session)) -> ChangeEvent:
+               session: Session = DB) -> ChangeEvent:
     return _event(session, change_id)
 
 
 @router.post("/{change_id}/impact", status_code=201)
 def run_impact(change_id: uuid.UUID, response: Response, principal: Principal = Depends(require_roles(*RUN)),
-               session: Session = Depends(get_session)) -> dict[str, int | str]:
+               session: Session = DB) -> dict[str, int | str]:
     """Run Agent 1. Running it again returns the stored result instead of duplicating it."""
     event = _event(session, change_id)
     if event.status != "received":
@@ -119,7 +119,7 @@ def run_impact(change_id: uuid.UUID, response: Response, principal: Principal = 
 def get_impact(change_id: uuid.UUID, limit: int = Query(100, ge=1, le=1000), cursor: uuid.UUID | None = None,
                market: str | None = None, language: str | None = None,
                stage: str | None = Query(None, pattern="^(" + "|".join(workboard.STAGES) + ")$"),
-               _: Principal = Depends(require_roles(*READ)), session: Session = Depends(get_session)) -> ImpactPage:
+               _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> ImpactPage:
     """Impacted labels with market, language and how far each has got. Filter by market, language or stage."""
     _event(session, change_id)
     total, rows, nxt = workboard.page(session, change_id, limit, cursor, market, language, stage)
@@ -128,7 +128,7 @@ def get_impact(change_id: uuid.UUID, limit: int = Query(100, ge=1, le=1000), cur
 
 @router.get("/{change_id}/progress")
 def get_progress(change_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
-                 session: Session = Depends(get_session)) -> dict[str, int]:
+                 session: Session = DB) -> dict[str, int]:
     """Counts for the pipeline: impacted, drafted, checked, blocking, in review, approved, released."""
     _event(session, change_id)
     return workboard.progress(session, change_id)
@@ -136,7 +136,7 @@ def get_progress(change_id: uuid.UUID, _: Principal = Depends(require_roles(*REA
 
 @router.get("/{change_id}/impact/ids")
 def get_impact_ids(change_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
-                   session: Session = Depends(get_session)) -> dict[str, list[str]]:
+                   session: Session = DB) -> dict[str, list[str]]:
     """Ids of every impacted label, for drawing the label field."""
     _event(session, change_id)
     return {"label_ids": [str(i) for i in workboard.impacted_label_ids(session, change_id)]}
@@ -145,6 +145,6 @@ def get_impact_ids(change_id: uuid.UUID, _: Principal = Depends(require_roles(*R
 @router.post("/{change_id}/drafts", response_model=DraftSummary, status_code=201)
 def prepare_drafts(change_id: uuid.UUID, limit: int = Query(50, ge=1, le=200),
                    principal: Principal = Depends(require_roles("labeling_engineer")),
-                   session: Session = Depends(get_session)) -> dict:
+                   session: Session = DB) -> dict:
     """Create and check one draft per impacted label that has none yet, up to `limit` per call."""
     return drafts.prepare(session, change_id, principal.user.id, limit)

@@ -184,7 +184,7 @@ class VersionOut(BaseModel):
 
 class ReviewIn(BaseModel):
     change_event_id: uuid.UUID
-    label_version_ids: list[uuid.UUID] = Field(min_length=1, max_length=1000)
+    label_version_ids: list[uuid.UUID] = Field(min_length=1, max_length=5000)
 
 
 class ReplaceIn(BaseModel):

@@ -6,9 +6,8 @@ export const useChanges = (status?: string) =>
   useInfiniteQuery({
     queryKey: ["changes", status ?? "all"],
     initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }) => api<Page<Change>>("/changes", { params: { limit: 25, cursor: pageParam } }),
+    queryFn: ({ pageParam }) => api<Page<Change>>("/changes", { params: { limit: 25, cursor: pageParam, status } }),
     getNextPageParam: (p) => p.next_cursor ?? undefined,
-    select: (d) => ({ ...d, pages: d.pages.map((p) => ({ ...p, items: status ? p.items.filter((c) => c.status === status) : p.items })) }),
   });
 
 export const useChange = (id: string) => useQuery({ queryKey: ["change", id], enabled: !!id, queryFn: () => api<Change>(`/changes/${id}`) });
@@ -26,7 +25,27 @@ export const useLabelField = () =>
   useQuery({ queryKey: ["label-field"], staleTime: Infinity, queryFn: () => api<LabelField>("/labels/field") });
 export const useReviewsFor = (changeId: string) =>
   useQuery({ queryKey: ["reviews-for", changeId], queryFn: () => api<ReviewBrief[]>("/reviews", { params: { change_event_id: changeId } }) });
-export const useReview = (id: string) => useQuery({ queryKey: ["review", id], queryFn: () => api<Review>(`/reviews/${id}`, { params: { limit: 500 } }) });
+export async function fetchReview(id: string): Promise<Review> {
+  let review = await api<Review>(`/reviews/${id}`, { params: { limit: 500 } });
+  while (review.next_cursor) {
+    const more = await api<Review>(`/reviews/${id}`, { params: { limit: 500, cursor: review.next_cursor } });
+    review = { ...review, ...more, items: [...review.items, ...more.items] };
+  }
+  return review;
+}
+export const useReview = (id: string) => useQuery({ queryKey: ["review", id], queryFn: () => fetchReview(id) });
+
+/** Version ids of every draft for a change, read page by page (a change can reach more labels than one page holds). */
+export async function fetchDraftVersionIds(changeId: string): Promise<string[]> {
+  const ids: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await api<ImpactPage>(`/changes/${changeId}/impact`, { params: { limit: 1000, cursor, stage: "drafted" } });
+    ids.push(...page.items.flatMap((r) => (r.work ? [r.work.version_id] : [])));
+    cursor = page.next_cursor ?? undefined;
+  } while (cursor);
+  return ids;
+}
 export const useItem = (reviewId: string, itemId: string | undefined) =>
   useQuery({ queryKey: ["item", reviewId, itemId], enabled: !!itemId, queryFn: () => api<ItemDetail>(`/reviews/${reviewId}/items/${itemId}`) });
 export const useRelease = (id: string) => useQuery({ queryKey: ["release", id], queryFn: () => api<ReleasePackage>(`/releases/${id}`) });

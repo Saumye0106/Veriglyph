@@ -7,15 +7,14 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.agents import compliance
-from app.api.deps import Principal, get_session, require_roles
+from app.api.deps import DB, READ, RUN, Principal, require_roles
 from app.api.schemas import CheckRunOut, CheckSummary, FindingList, FindingOut
 from app.core.errors import NotFound
 from app.db.models import CheckRun, Finding, LabelElement, LabelVersion, Rule, RuleVersion
 from app.rules.catalog import BLOCKING_SEVERITIES
+from app.services import review
 
 router = APIRouter(prefix="/label-versions", tags=["checks"])
-RUN = ("admin", "regulatory", "labeling_engineer", "qa_reviewer")
-READ = ("admin", "regulatory", "labeling_engineer", "qa_reviewer", "auditor")
 
 
 def _version(session: Session, version_id: uuid.UUID) -> LabelVersion:
@@ -27,7 +26,7 @@ def _version(session: Session, version_id: uuid.UUID) -> LabelVersion:
 
 @router.post("/{version_id}/check", response_model=CheckSummary, status_code=201)
 def run_check(version_id: uuid.UUID, principal: Principal = Depends(require_roles(*RUN)),
-              session: Session = Depends(get_session)) -> CheckSummary:
+              session: Session = DB) -> CheckSummary:
     """Run Agent 2 (hard checks). Each call stores a new check run; the latest one is the current result."""
     _version(session, version_id)
     run = compliance.run(session, version_id, actor_id=principal.user.id)
@@ -38,11 +37,14 @@ def run_check(version_id: uuid.UUID, principal: Principal = Depends(require_role
 
 @router.get("/{version_id}/findings", response_model=FindingList)
 def list_findings(version_id: uuid.UUID, run_id: uuid.UUID | None = None,
-                  _: Principal = Depends(require_roles(*READ)), session: Session = Depends(get_session)) -> FindingList:
+                  _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> FindingList:
     """Findings of the latest check run, or of the run given."""
     _version(session, version_id)
     stmt = sa.select(CheckRun).where(CheckRun.label_version_id == version_id)
-    stmt = stmt.where(CheckRun.id == run_id) if run_id else stmt.order_by(CheckRun.started_at.desc()).limit(1)
+    if run_id:
+        stmt = stmt.where(CheckRun.id == run_id)
+    else:
+        stmt = stmt.order_by(CheckRun.started_at.desc(), CheckRun.id.desc()).limit(1)
     run = session.scalars(stmt).first()
     if run is None:
         if run_id:
@@ -53,7 +55,7 @@ def list_findings(version_id: uuid.UUID, run_id: uuid.UUID | None = None,
         .join(RuleVersion, RuleVersion.id == Finding.rule_version_id)
         .join(Rule, Rule.id == RuleVersion.rule_id)
         .outerjoin(LabelElement, LabelElement.id == Finding.label_element_id)
-        .where(Finding.check_run_id == run.id).order_by(Finding.severity, Rule.code, Finding.id)).all()
+        .where(Finding.check_run_id == run.id).order_by(review.SEVERITY_ORDER, Rule.code, Finding.id)).all()
     return FindingList(
         check_run=CheckRunOut.model_validate(run),
         findings=[FindingOut(

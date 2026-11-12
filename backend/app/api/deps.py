@@ -16,6 +16,13 @@ from app.db.models import AppUser
 
 bearer = HTTPBearer(auto_error=False)
 
+# Who may do what. One place, so a router cannot drift from the others.
+READ = ("admin", "regulatory", "labeling_engineer", "qa_reviewer", "auditor")
+RUN = ("admin", "regulatory", "labeling_engineer", "qa_reviewer")
+SUBMIT = OPEN = ("admin", "regulatory", "labeling_engineer")
+DECIDE = ("regulatory", "qa_reviewer")
+RELEASE = ("admin", "regulatory")
+
 
 def get_settings(request: Request) -> Settings:
     return request.app.state.settings  # type: ignore[no-any-return]
@@ -32,6 +39,11 @@ def get_session(request: Request) -> Iterator[Session]:
             raise
 
 
+# Function scope: the transaction commits before the response is sent. With the default (request) scope the commit
+# would run after the client already has its answer, so "created" could be reported for a write that then fails.
+DB = Depends(get_session, scope="function")
+
+
 @dataclass(frozen=True)
 class Principal:
     user: AppUser
@@ -44,7 +56,7 @@ class Principal:
 
 def current_principal(
     creds: HTTPAuthorizationCredentials | None = Depends(bearer),
-    session: Session = Depends(get_session),
+    session: Session = DB,
     settings: Settings = Depends(get_settings),
 ) -> Principal:
     if creds is None:
