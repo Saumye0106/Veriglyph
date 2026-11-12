@@ -1,0 +1,187 @@
+import { useMemo, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, FilePlus2, ListChecks, PackageCheck, Search } from "lucide-react";
+import { api } from "../api/client";
+import type { DraftSummary, ImpactPage, ImpactRow, Stage } from "../api/types";
+import { useAuth } from "../lib/auth";
+import { useToast } from "../lib/toast";
+import { post, useAct, useChange, useImpact, useImpactIds, useLabelField, useProgress, useReviewsFor } from "../lib/queries";
+import { Button, EmptyState, ErrorNote, OriginChip, Skeleton, StatusBadge, Time, stageTone, stageWord } from "../components/ui";
+import { FieldLegend, LabelFieldView } from "../components/LabelField";
+import { PipelineRail } from "../components/PipelineRail";
+import { can, changeTitle, packagingLabel, plural } from "../lib/format";
+import { changeTone, changeWord } from "./Inbox";
+
+const STAGES: Stage[] = ["not_drafted", "drafted", "blocking", "in_review", "approved", "released", "rejected"];
+
+export function ChangeDetail() {
+  const { id = "" } = useParams();
+  const navigate = useNavigate();
+  const { me } = useAuth();
+  const toast = useToast();
+  const qc = useQueryClient();
+  const change = useChange(id);
+  const analyzed = !!change.data && change.data.status !== "received";
+  const progress = useProgress(id, analyzed);
+  const ids = useImpactIds(id, analyzed);
+  const field = useLabelField();
+  const reviews = useReviewsFor(id);
+  const [filters, setFilters] = useState<{ market?: string; language?: string; stage?: string }>({});
+  const impact = useImpact(id, filters, analyzed);
+  const [prep, setPrep] = useState<string | null>(null);
+
+  // Colour the field by stage when the change is small enough to fetch every row at once.
+  const small = (progress.data?.impacted ?? 0) > 0 && (progress.data?.impacted ?? 0) <= 1000;
+  const stageRows = useQuery({
+    queryKey: ["impact-stages", id, progress.data],
+    enabled: analyzed && small,
+    queryFn: () => api<ImpactPage>(`/changes/${id}/impact`, { params: { limit: 1000 } }),
+  });
+  const stages = useMemo(() => new Map<string, Stage>((stageRows.data?.items ?? []).map((r) => [r.label_id, r.stage])), [stageRows.data]);
+  const drafts = useMemo(() => (stageRows.data?.items ?? []).filter((r) => r.stage === "drafted"), [stageRows.data]);
+
+  const refresh = [["change", id], ["progress", id], ["impact", id], ["impact-stages", id], ["reviews-for", id], ["impact-ids", id]];
+  const analyze = useAct(() => post(`/changes/${id}/impact`), refresh);
+  const open = useAct((versionIds: string[]) => post<{ id: string }>("/reviews", { change_event_id: id, label_version_ids: versionIds }), refresh);
+
+  async function prepare() {
+    try {
+      let made = 0;
+      for (;;) {
+        const r = await post<DraftSummary>(`/changes/${id}/drafts`, undefined, { limit: 50 });
+        made += r.created;
+        setPrep(`Prepared and checked ${made.toLocaleString()} drafts${r.remaining ? `, ${r.remaining.toLocaleString()} to go` : ""}`);
+        if (r.remaining === 0 || r.created === 0) break;
+      }
+      toast.ok(made === 0 ? "Every impacted label already has a draft." : `Prepared and checked ${plural(made, "draft")}.`);
+    } catch (e) { toast.fail(e); }
+    finally {
+      setPrep(null);
+      await Promise.all([...refresh, ["chain-head"], ["audit"]].map((k) => qc.invalidateQueries({ queryKey: k })));
+    }
+  }
+
+  if (change.isLoading) return <div className="stack"><Skeleton h={32} w={320} /><Skeleton h={80} /><Skeleton h={300} /></div>;
+  if (change.isError || !change.data) return <ErrorNote error={change.error} />;
+  const c = change.data;
+  const p = progress.data;
+  const review = reviews.data?.[0];
+  const notDrafted = (p?.impacted ?? 0) - (p?.drafted ?? 0);
+  const readyForReview = !!p && p.impacted > 0 && p.drafted === p.impacted && p.blocking === 0 && p.in_review + p.approved + p.released + p.rejected === 0 && drafts.length === p.impacted;
+  const rows = impact.data?.pages.flatMap((pg) => pg.items) ?? [];
+  const total = impact.data?.pages[0]?.total ?? 0;
+
+  return (
+    <div className="stack" style={{ gap: 20 }}>
+      <div className="pagehead" style={{ marginBottom: 0 }}>
+        <div>
+          <div className="row wrap"><h1>{changeTitle(c.type)}</h1><StatusBadge tone={changeTone(c.status)}>{changeWord(c.status)}</StatusBadge></div>
+          <p className="sub"><span className="mono">{c.source_system}</span> <span className="mono">{c.source_record_id}</span> · received <Time ts={c.received_at} /></p>
+        </div>
+        <div className="row wrap">
+          {!analyzed && can(me?.role, "admin", "regulatory", "labeling_engineer", "qa_reviewer") && (
+            <Button variant="primary" loading={analyze.isPending} onClick={() => analyze.mutate(undefined, { onSuccess: () => toast.ok("Impact analysis done."), onError: toast.fail })}><Search size={16} aria-hidden />Find affected labels</Button>
+          )}
+          {analyzed && notDrafted > 0 && can(me?.role, "labeling_engineer") && (
+            <Button variant="primary" loading={!!prep} onClick={prepare}><FilePlus2 size={16} aria-hidden />{prep ?? `Prepare ${plural(notDrafted, "draft")} and check`}</Button>
+          )}
+          {readyForReview && !review && can(me?.role, "admin", "regulatory", "labeling_engineer") && (
+            <Button variant="primary" loading={open.isPending} onClick={() => open.mutate(drafts.map((d) => d.work!.version_id), { onSuccess: (r) => { toast.ok("Review opened."); navigate(`/reviews/${r.id}`); }, onError: toast.fail })}><ListChecks size={16} aria-hidden />Open review</Button>
+          )}
+          {review && <Button variant={review.release_id ? "secondary" : "primary"} onClick={() => navigate(`/reviews/${review.id}`)}><ListChecks size={16} aria-hidden />Go to review<ArrowRight size={15} aria-hidden /></Button>}
+          {review?.release_id && <Button variant="primary" onClick={() => navigate(`/releases/${review.release_id}`)}><PackageCheck size={16} aria-hidden />View release</Button>}
+        </div>
+      </div>
+
+      <PipelineRail change={c} progress={p} />
+
+      <section className="panel" aria-labelledby="field-h">
+        <header><h2 id="field-h">Where this change lands</h2><span className="hint">All {field.data ? field.data.ids.length.toLocaleString() : "…"} labels, grouped by market</span></header>
+        <div className="body">
+          {analyzed && p && (
+            <div className="bignum" aria-live="polite">
+              <span className="n num">{p.impacted.toLocaleString()}</span>
+              <span>of {field.data ? field.data.ids.length.toLocaleString() : "…"} labels need action
+                {field.data && field.data.ids.length > 0 && <span className="hint"> ({((p.impacted / field.data.ids.length) * 100).toFixed(p.impacted / field.data.ids.length < 0.01 ? 2 : 1)}%). The rest are untouched and need no review.</span>}
+              </span>
+            </div>
+          )}
+          {!analyzed && <p className="hint" style={{ marginBottom: 12 }}>Run the impact analysis to light up the labels this change reaches.</p>}
+          {field.isLoading ? <Skeleton h={260} /> : field.data ? (
+            <>
+              <LabelFieldView field={field.data} impacted={ids.data?.label_ids ?? []} stages={small ? stages : undefined} market={filters.market} onPickMarket={(m) => setFilters((f) => ({ ...f, market: m }))} />
+              <FieldLegend withStages={small} />
+            </>
+          ) : <ErrorNote error={field.error} />}
+        </div>
+      </section>
+
+      <section className="panel" aria-labelledby="what-h">
+        <header><h2 id="what-h">What changed in the source</h2><span className="hint">{plural(c.payload.changed.length, "field")}</span></header>
+        <div className="tablewrap">
+          <table className="table">
+            <thead><tr><th>Object</th><th>Key</th><th>Before</th><th>After</th></tr></thead>
+            <tbody>
+              {c.payload.changed.map((o) => (
+                <tr key={o.id}>
+                  <td>{o.object_type.replaceAll("_", " ")}</td><td className="mono">{o.key}</td>
+                  <td><span className="diffval del"><span aria-hidden>−</span><span className="sr-only">removed </span>{String(JSON.stringify(o.old) ?? "")}</span></td>
+                  <td><span className="diffval add"><span aria-hidden>+</span><span className="sr-only">added </span>{String(JSON.stringify(o.new) ?? "")}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {analyzed && (
+        <section className="panel" aria-labelledby="imp-h">
+          <header>
+            <h2 id="imp-h">Labels to update</h2>
+            <div className="row wrap">
+              <select className="select" style={{ width: "auto", minHeight: 32 }} aria-label="Filter by market" value={filters.market ?? ""} onChange={(e) => setFilters((f) => ({ ...f, market: e.target.value || undefined }))}>
+                <option value="">All markets</option>{field.data?.markets.map((m) => <option key={m}>{m}</option>)}
+              </select>
+              <select className="select" style={{ width: "auto", minHeight: 32 }} aria-label="Filter by language" value={filters.language ?? ""} onChange={(e) => setFilters((f) => ({ ...f, language: e.target.value || undefined }))}>
+                <option value="">All languages</option>{field.data?.languages.map((m) => <option key={m}>{m}</option>)}
+              </select>
+              <select className="select" style={{ width: "auto", minHeight: 32 }} aria-label="Filter by stage" value={filters.stage ?? ""} onChange={(e) => setFilters((f) => ({ ...f, stage: e.target.value || undefined }))}>
+                <option value="">Any stage</option>{STAGES.map((s) => <option key={s} value={s}>{stageWord(s)}</option>)}
+              </select>
+            </div>
+          </header>
+          {impact.isLoading ? <div className="body stack">{[0, 1, 2].map((i) => <Skeleton key={i} h={20} />)}</div> : rows.length === 0 ? (
+            <EmptyState title="No labels match">{Object.values(filters).some(Boolean) ? "Change the filters to see more." : "This change reaches no labels."}</EmptyState>
+          ) : <ImpactTable rows={rows} />}
+          <div className="body row" style={{ justifyContent: "space-between", borderTop: "1px solid var(--border)" }}>
+            <span className="hint num">Showing {rows.length.toLocaleString()} of {total.toLocaleString()}</span>
+            {impact.hasNextPage && <Button small loading={impact.isFetchingNextPage} onClick={() => impact.fetchNextPage()}>Load more</Button>}
+          </div>
+        </section>
+      )}
+      <p className="hint"><Link to="/">Back to all changes</Link></p>
+    </div>
+  );
+}
+
+function ImpactTable({ rows }: { rows: ImpactRow[] }) {
+  return (
+    <div className="tablewrap">
+      <table className="table">
+        <thead><tr><th>Market</th><th>Language</th><th>Level</th><th>Action and reason</th><th>Found by</th><th>Stage</th><th>Draft</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.id}>
+              <td><strong>{r.market}</strong></td><td className="mono">{r.language}</td><td>{packagingLabel(r.packaging_level)}</td>
+              <td style={{ maxWidth: 420 }}><div>{r.required_action}</div><div className="hint">{r.reason}</div></td>
+              <td><OriginChip origin="agent" /></td>
+              <td><StatusBadge tone={stageTone(r.stage)}>{stageWord(r.stage)}</StatusBadge></td>
+              <td className="num">{r.work ? <>v{r.work.version_no}{r.work.findings !== null && <span className="hint"> · {r.work.findings === 0 ? "no findings" : plural(r.work.findings, "finding")}</span>}</> : <span className="hint">None</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

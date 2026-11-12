@@ -1,0 +1,86 @@
+import { useState, type FormEvent } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { XOctagon } from "lucide-react";
+import { useAuth } from "../lib/auth";
+import { Button } from "../components/ui";
+import { Logo } from "../components/Shell";
+import { ROLE_LABELS } from "../lib/format";
+
+const DEMO = import.meta.env.VITE_DEMO === "1";
+const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD ?? "";
+const DEMO_USERS = ["labeling_engineer", "regulatory", "qa_reviewer", "auditor", "admin"];
+
+// A sample of what the audit trail looks like, so the first screen shows the product's idea: each entry carries the hash of the one before.
+const SAMPLE = [
+  { n: 4818, what: "Change received", detail: "GTIN changed, PLM record 2291", hash: "9c1e07ab" },
+  { n: 4819, what: "Impact computed", detail: "10 labels need action", hash: "41b7d2e0" },
+  { n: 4820, what: "Check completed", detail: "No findings from 10 checks", hash: "e8a3f510" },
+  { n: 4821, what: "Decision made", detail: "Reviewed and approved", hash: "a3f9c1d4" },
+];
+
+export function Login() {
+  const { me, login } = useAuth();
+  const navigate = useNavigate();
+  const loc = useLocation() as { state?: { from?: string } };
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (me) return <Navigate to={loc.state?.from ?? "/"} replace />;
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true); setError(null);
+    try { await login(email, password); navigate(loc.state?.from ?? "/", { replace: true }); }
+    catch (err) { setError(err instanceof Error ? err.message : "Could not sign in."); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <div className="login">
+      <section className="login-story" aria-label="What Elexis does">
+        <div className="brand"><Logo size={26} />Elexis</div>
+        <div>
+          <h1>Every label change, traced to the person who signed it.</h1>
+          <p className="sub" style={{ maxWidth: "46ch", marginTop: 12 }}>
+            A supplier changes a product field. Elexis finds the labels it touches, checks the corrected drafts, and
+            records each human decision in a chain that cannot be edited without showing.
+          </p>
+        </div>
+        <ol className="sample" aria-label="Sample audit entries">
+          {SAMPLE.map((s, i) => (
+            <li key={s.n}>
+              <span className="node" aria-hidden />
+              <div className="row" style={{ justifyContent: "space-between" }}>
+                <strong>{s.what}</strong><code className="hashchip">{s.hash}</code>
+              </div>
+              <div className="hint">{s.detail}</div>
+              {i > 0 && <div className="prev mono">holds {SAMPLE[i - 1].hash}</div>}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="login-form">
+        <form onSubmit={submit} className="stack" style={{ width: "min(360px, 100%)" }}>
+          <div><h2 style={{ fontSize: 20 }}>Sign in</h2><p className="sub">Use the account your administrator gave you.</p></div>
+          <div className="field"><label htmlFor="email">Email</label>
+            <input id="email" className="input" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+          <div className="field"><label htmlFor="pw">Password</label>
+            <input id="pw" className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+          {error && <div className="errtext" role="alert"><XOctagon size={16} aria-hidden />{error}</div>}
+          <Button variant="primary" type="submit" loading={busy}>Sign in</Button>
+          {DEMO && (
+            <details className="demo">
+              <summary>Demo accounts</summary>
+              <div className="stack" style={{ gap: 8, marginTop: 8 }}>
+                {DEMO_USERS.map((r) => (
+                  <Button key={r} type="button" small onClick={() => { setEmail(`${r}@example.invalid`); setPassword(DEMO_PASSWORD); }}>{ROLE_LABELS[r]}</Button>
+                ))}
+              </div>
+            </details>
+          )}
+        </form>
+      </section>
+    </div>
+  );
+}

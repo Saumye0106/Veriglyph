@@ -1,0 +1,56 @@
+import { useMutation, useQuery, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
+import { api } from "../api/client";
+import type { AuditEvent, Change, DraftSummary, ImpactPage, ItemDetail, LabelField, Page, Progress, ReleasePackage, ReleaseSummary, ReleaseVerify, Review, ReviewBrief, Verify } from "../api/types";
+
+export const useChanges = (status?: string) =>
+  useInfiniteQuery({
+    queryKey: ["changes", status ?? "all"],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) => api<Page<Change>>("/changes", { params: { limit: 25, cursor: pageParam } }),
+    getNextPageParam: (p) => p.next_cursor ?? undefined,
+    select: (d) => ({ ...d, pages: d.pages.map((p) => ({ ...p, items: status ? p.items.filter((c) => c.status === status) : p.items })) }),
+  });
+
+export const useChange = (id: string) => useQuery({ queryKey: ["change", id], enabled: !!id, queryFn: () => api<Change>(`/changes/${id}`) });
+export const useProgress = (id: string, enabled = true) =>
+  useQuery({ queryKey: ["progress", id], queryFn: () => api<Progress>(`/changes/${id}/progress`), enabled });
+export const useImpact = (id: string, filters: { market?: string; language?: string; stage?: string }, enabled = true) =>
+  useInfiniteQuery({
+    queryKey: ["impact", id, filters], enabled, initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) => api<ImpactPage>(`/changes/${id}/impact`, { params: { limit: 50, cursor: pageParam, ...filters } }),
+    getNextPageParam: (p) => p.next_cursor ?? undefined,
+  });
+export const useImpactIds = (id: string, enabled = true) =>
+  useQuery({ queryKey: ["impact-ids", id], enabled, queryFn: () => api<{ label_ids: string[] }>(`/changes/${id}/impact/ids`) });
+export const useLabelField = () =>
+  useQuery({ queryKey: ["label-field"], staleTime: Infinity, queryFn: () => api<LabelField>("/labels/field") });
+export const useReviewsFor = (changeId: string) =>
+  useQuery({ queryKey: ["reviews-for", changeId], queryFn: () => api<ReviewBrief[]>("/reviews", { params: { change_event_id: changeId } }) });
+export const useReview = (id: string) => useQuery({ queryKey: ["review", id], queryFn: () => api<Review>(`/reviews/${id}`, { params: { limit: 500 } }) });
+export const useItem = (reviewId: string, itemId: string | undefined) =>
+  useQuery({ queryKey: ["item", reviewId, itemId], enabled: !!itemId, queryFn: () => api<ItemDetail>(`/reviews/${reviewId}/items/${itemId}`) });
+export const useRelease = (id: string) => useQuery({ queryKey: ["release", id], queryFn: () => api<ReleasePackage>(`/releases/${id}`) });
+export const useReleaseVerify = (id: string) => useQuery({ queryKey: ["release-verify", id], queryFn: () => api<ReleaseVerify>(`/releases/${id}/verify`) });
+export const useChainHead = () =>
+  useQuery({ queryKey: ["chain-head"], refetchInterval: 20000, queryFn: async () => (await api<Page<AuditEvent>>("/audit", { params: { limit: 1 } })).items[0] ?? null });
+export const useAudit = (filters: { action?: string; object_type?: string }) =>
+  useInfiniteQuery({
+    queryKey: ["audit", filters], initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) => api<Page<AuditEvent>>("/audit", { params: { limit: 50, cursor: pageParam, ...filters } }),
+    getNextPageParam: (p) => p.next_cursor ?? undefined,
+  });
+export const useVerifyChain = () => useMutation({ mutationFn: () => api<Verify>("/audit/verify") });
+
+/** Anything that writes also moves the audit chain, so refresh the chain head and the screens that show state. */
+export function useAct<A, R>(fn: (a: A) => Promise<R>, invalidate: (string | undefined)[][] = []) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: async () => {
+      await Promise.all([["chain-head"], ["audit"], ...invalidate].map((k) => qc.invalidateQueries({ queryKey: k as string[] })));
+    },
+  });
+}
+export const post = <R,>(path: string, body?: unknown, params?: Record<string, string | number>) =>
+  api<R>(path, { method: "POST", body: body ?? {}, params });
+export type { DraftSummary, ReleaseSummary };

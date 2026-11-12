@@ -29,7 +29,8 @@ def content_hash(elements: list[dict]) -> str:
 
 
 def create_version(session: Session, label_id: uuid.UUID, author_id: uuid.UUID, edits: list[Edit],
-                   from_version_id: uuid.UUID | None = None) -> LabelVersion:
+                   from_version_id: uuid.UUID | None = None,
+                   change_event_id: uuid.UUID | None = None) -> LabelVersion:
     label = session.get(Label, label_id)
     if label is None:
         raise NotFound("label not found")
@@ -62,7 +63,12 @@ def create_version(session: Session, label_id: uuid.UUID, author_id: uuid.UUID, 
         else:
             raise ValidationFailed(f"element {edit.element_key} does not exist; give element_type to add it")
 
-    version = LabelVersion(label_id=label_id, version_no=top + 1, content=base.content, created_by=author_id,
+    content = dict(base.content or {})
+    if change_event_id is not None:      # lets the work board tell which versions answer which change
+        content["created_for_change"] = str(change_event_id)
+    else:
+        content.pop("created_for_change", None)
+    version = LabelVersion(label_id=label_id, version_no=top + 1, content=content, created_by=author_id,
                            state="draft")
     session.add(version)
     session.flush()
@@ -90,6 +96,7 @@ def create_version(session: Session, label_id: uuid.UUID, author_id: uuid.UUID, 
     audit.append(session, actor_type="user", actor_id=author_id, action="label_version.created",
                  object_type="label_version", object_id=version.id,
                  after={"label_id": str(label_id), "version_no": version.version_no, "from_version": str(base.id),
-                        "edited_elements": sorted({e.element_key for e in edits}), "content_hash": version.file_hash})
+                        "edited_elements": sorted({e.element_key for e in edits}), "content_hash": version.file_hash,
+                        "change_event_id": str(change_event_id) if change_event_id else None})
     session.flush()
     return version

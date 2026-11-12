@@ -57,6 +57,15 @@ class ChangeOut(BaseModel):
     payload: dict[str, Any]
     received_at: datetime
     status: str
+    impacted: int | None = None
+
+
+class WorkOut(BaseModel):
+    version_id: uuid.UUID
+    version_no: int
+    state: str
+    findings: int | None
+    blocking: int | None
 
 
 class ImpactItemOut(BaseModel):
@@ -67,6 +76,11 @@ class ImpactItemOut(BaseModel):
     reason: str
     origin: str
     accepted: bool | None
+    market: str | None = None
+    language: str | None = None
+    packaging_level: str | None = None
+    stage: str | None = None
+    work: WorkOut | None = None
 
 
 class ImpactPage(BaseModel):
@@ -92,6 +106,7 @@ class AuditEventOut(BaseModel):
     before: dict[str, Any] | None
     after: dict[str, Any] | None
     reason: str | None
+    prev_hash: str
     hash: str
 
 
@@ -190,10 +205,14 @@ class DecisionOut(BaseModel):
 
 
 class ReviewItemRow(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     status: str
     label_version_id: uuid.UUID
+    label_id: uuid.UUID | None = None
+    market: str | None = None
+    language: str | None = None
+    packaging_level: str | None = None
+    version_no: int | None = None
 
 
 class ReviewOut(BaseModel):
@@ -202,6 +221,7 @@ class ReviewOut(BaseModel):
     opened_by: uuid.UUID
     status: str
     counts: dict[str, int]
+    release_id: uuid.UUID | None = None
     items: list[ReviewItemRow]
     next_cursor: str | None
 
@@ -220,3 +240,28 @@ class ReleaseVerifyOut(BaseModel):
     signature_ok: bool
     decisions_ok: bool
     versions_ok: bool
+
+
+class ReviewBrief(BaseModel):
+    id: uuid.UUID
+    change_event_id: uuid.UUID
+    status: str
+    counts: dict[str, int]
+    release_id: uuid.UUID | None = None
+
+
+class DraftSummary(BaseModel):
+    created: int
+    with_blocking: int
+    remaining: int
+    version_ids: list[str]
+
+
+class LabelField(BaseModel):
+    markets: list[str]
+    languages: list[str]
+    packaging_levels: list[str]
+    ids: list[str]
+    market: list[int]
+    language: list[int]
+    packaging: list[int]
