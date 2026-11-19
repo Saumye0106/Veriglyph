@@ -10,9 +10,13 @@ export function StatusBadge({ tone, children }: { tone: Tone; children: ReactNod
   return <span className={`badge ${tone}`}><Icon size={13} aria-hidden />{children}</span>;
 }
 
-export function OriginChip({ origin }: { origin: "agent" | "human" }) {
+/** Who did it. An agent is named by number and job, so nobody has to guess which one acted. */
+export function OriginChip({ origin, agent }: { origin: "agent" | "human"; agent?: 1 | 2 }) {
   const Icon = origin === "agent" ? Sparkles : UserCheck;
-  return <span className={`badge ${origin}`}><Icon size={13} aria-hidden />{origin === "agent" ? "Agent" : "Human"}</span>;
+  const word = origin === "human" ? "Human" : agent === 2 ? "Agent 2 · checks" : agent === 1 ? "Agent 1 · impact" : "Agent";
+  const why = agent === 1 ? "Agent 1 follows the database links from the changed data to labels. No model, same answer every time."
+    : agent === 2 ? "Agent 2 runs fixed checks against the product master and approved wording." : undefined;
+  return <span className={`badge ${origin}`} title={why}><Icon size={13} aria-hidden />{word}</span>;
 }
 
 export function SeverityTag({ severity }: { severity: string }) {

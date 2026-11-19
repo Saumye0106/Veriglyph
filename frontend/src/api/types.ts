@@ -69,3 +69,16 @@ export interface Fix {
   value: string | null; summary: string; current: string | null;
 }
 export interface FixResult { version_id: string; version_no: number; check: { check_run_id: string; findings: number; blocking: number } }
+
+export interface AgentOne { ran_at: string; labels: number; triggered_by: "agent" | "user"; method: string; detail: string }
+export interface AgentTwo { last_run_at: string; runs: number; labels_checked: number; blocking: number; rule_base_hash: string | null; rule_bases_used: number; method: string; detail: string }
+export interface Activity { change_id: string; agent1: AgentOne | null; agent2: AgentTwo | null; progress: Progress; blocked_drafts: number; fixable_drafts: number }
+export interface CheckItem {
+  rule_id: string; title: string; severity: string; status: "passed" | "found" | "not_run"; blocking: boolean;
+  citation_doc: string | null; citation_clause: string | null; finding_ids: string[]; detail: string | null;
+}
+export interface Checklist { version_id: string; check_run_id: string | null; items: CheckItem[]; passed?: number; found?: number; not_run?: number }
+export type TaskKind = "decide" | "release" | "fix_blocking" | "rework_rejected" | "prepare_drafts" | "run_impact";
+export interface Task { kind: TaskKind; change_id: string; change_type: string; source_record_id: string; count: number; review_id?: string; fixable?: number }
+export interface WorkQueue { role: Role; tasks: Task[] }
+export interface BulkFixResult { fixed: number; still_blocking: number; needs_person: number; remaining: number }

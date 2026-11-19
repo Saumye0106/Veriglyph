@@ -5,7 +5,7 @@ from fastapi import APIRouter, FastAPI
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.api import errors
-from app.api.routers import audit, auth, changes, health, label_versions, labels, releases, reviews
+from app.api.routers import audit, auth, changes, health, label_versions, labels, releases, reviews, work
 from app.core.config import Settings
 from app.db.session import make_engine, make_session_factory
 
@@ -17,7 +17,7 @@ def create_app(settings: Settings | None = None, session_factory: sessionmaker[S
     app.state.session_factory = session_factory or make_session_factory(make_engine(settings.database_url))
     errors.install(app)
     api = APIRouter(prefix="/api/v1")
-    for module in (health, auth, changes, label_versions, labels, releases, reviews, audit):
+    for module in (health, auth, changes, label_versions, labels, releases, reviews, audit, work):
         api.include_router(module.router)
     app.include_router(api)
     return app

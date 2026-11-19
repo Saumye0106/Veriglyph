@@ -11,6 +11,7 @@ import { can, changeTitle, localTime, packagingLabel, plural } from "../lib/form
 import { Button, EmptyState, ErrorNote, Hash, Skeleton, StatusBadge } from "../components/ui";
 import { DiffView } from "../components/DiffView";
 import { FindingCard } from "../components/FindingCard";
+import { Checklist } from "../components/Checklist";
 import { SignDialog } from "../components/SignDialog";
 import { FixDialog } from "../components/FixDialog";
 
@@ -143,6 +144,7 @@ export function ReviewPage() {
                 <div className="stack" style={{ padding: 12 }}>
                   {detail.check?.findings.length ? detail.check.findings.map((f) => <FindingCard key={f.id} f={f} />)
                     : <p className="sub">{detail.check ? "All rule checks passed for this draft." : "No check has run on this draft yet."}</p>}
+                  {detail.check && <Checklist versionId={detail.version.id} />}
                 </div>
               </section>
 
