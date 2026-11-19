@@ -3,6 +3,7 @@ import { useAuth } from "./lib/auth";
 import { Shell } from "./components/Shell";
 import { Login } from "./pages/Login";
 import { Inbox } from "./pages/Inbox";
+import { WorkPage } from "./pages/Work";
 import { ChangeDetail } from "./pages/ChangeDetail";
 import { ReviewPage } from "./pages/Review";
 import { ReleasePage } from "./pages/Release";
@@ -22,7 +23,8 @@ export function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route element={<Protected />}>
-        <Route index element={<Inbox />} />
+        <Route index element={<WorkPage />} />
+        <Route path="changes" element={<Inbox />} />
         <Route path="changes/:id" element={<ChangeDetail />} />
         <Route path="reviews/:id" element={<ReviewPage />} />
         <Route path="releases/:id" element={<ReleasePage />} />

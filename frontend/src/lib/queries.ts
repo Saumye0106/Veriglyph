@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
 import { api } from "../api/client";
-import type { Fix, AuditEvent, Change, DraftSummary, ImpactPage, ItemDetail, LabelField, Page, Progress, ReleasePackage, ReleaseSummary, ReleaseVerify, Review, ReviewBrief, Verify } from "../api/types";
+import type { Activity, Checklist, WorkQueue, Fix, AuditEvent, Change, DraftSummary, ImpactPage, ItemDetail, LabelField, Page, Progress, ReleasePackage, ReleaseSummary, ReleaseVerify, Review, ReviewBrief, Verify } from "../api/types";
 
 export const useChanges = (status?: string) =>
   useInfiniteQuery({
@@ -78,3 +78,9 @@ export const useFixes = (versionId: string | undefined, enabled = true) => useQu
   queryKey: ["fixes", versionId], enabled: enabled && !!versionId,
   queryFn: () => api<{ version_id: string; fixes: Fix[] }>(`/label-versions/${versionId}/fixes`),
 });
+
+export const useWork = () => useQuery({ queryKey: ["work"], refetchInterval: 30000, queryFn: () => api<WorkQueue>("/work") });
+export const useActivity = (changeId: string, enabled = true) =>
+  useQuery({ queryKey: ["activity", changeId], enabled: enabled && !!changeId, queryFn: () => api<Activity>(`/changes/${changeId}/activity`) });
+export const useChecklist = (versionId: string | undefined) =>
+  useQuery({ queryKey: ["checklist", versionId], enabled: !!versionId, queryFn: () => api<Checklist>(`/label-versions/${versionId}/checklist`) });

@@ -41,7 +41,8 @@ export function Shell() {
       <header className="topbar">
         <Link to="/" className="brand"><Logo />Veriglyph</Link>
         <nav className="nav" aria-label="Main">
-          <NavLink to="/" end>Changes</NavLink>
+          <NavLink to="/" end>Your work</NavLink>
+          <NavLink to="/changes">Changes</NavLink>
           <NavLink to="/audit">Audit trail</NavLink>
         </nav>
         <div className="grow" />

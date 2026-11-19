@@ -11,6 +11,7 @@ import { Button, EmptyState, ErrorNote, OriginChip, Skeleton, StatusBadge, Time,
 import { FieldLegend, LabelFieldView } from "../components/LabelField";
 import { PipelineRail } from "../components/PipelineRail";
 import { FixDialog } from "../components/FixDialog";
+import { AgentStrip } from "../components/AgentStrip";
 import { can, changeTitle, packagingLabel, plural } from "../lib/format";
 import { changeTone, changeWord } from "./Inbox";
 
@@ -96,6 +97,7 @@ export function ChangeDetail() {
       </div>
 
       <PipelineRail change={c} progress={p} />
+      {analyzed && <AgentStrip changeId={id} canFix={can(me?.role, "labeling_engineer")} refresh={refresh} />}
 
       <section className="panel" aria-labelledby="field-h">
         <header><h2 id="field-h">Where this change lands</h2><span className="hint">All {field.data ? field.data.ids.length.toLocaleString() : "…"} labels, grouped by market</span></header>
@@ -163,7 +165,7 @@ export function ChangeDetail() {
       )}
       <FixDialog versionId={fixing?.work?.version_id ?? null} onClose={() => setFixing(null)}
         label={fixing ? `${fixing.market} · ${fixing.language} · ${packagingLabel(fixing.packaging_level)}` : ""} />
-      <p className="hint"><Link to="/">Back to all changes</Link></p>
+      <p className="hint"><Link to="/changes">Back to all changes</Link></p>
     </div>
   );
 }
@@ -178,7 +180,7 @@ function ImpactTable({ rows, onFix }: { rows: ImpactRow[]; onFix?: (r: ImpactRow
             <tr key={r.id}>
               <td><strong>{r.market}</strong></td><td className="mono">{r.language}</td><td>{packagingLabel(r.packaging_level)}</td>
               <td style={{ maxWidth: 420 }}><div>{r.required_action}</div><div className="hint">{r.reason}</div></td>
-              <td><OriginChip origin="agent" /></td>
+              <td><OriginChip origin="agent" agent={1} /></td>
               <td><StatusBadge tone={stageTone(r.stage)}>{stageWord(r.stage)}</StatusBadge></td>
               <td className="num">{r.work ? <>v{r.work.version_no}{r.work.findings !== null && <span className="hint"> · {r.work.findings === 0 ? "no findings" : plural(r.work.findings, "finding")}</span>}</> : <span className="hint">None</span>}</td>
               <td>{onFix && r.work && r.stage === "blocking" && <Button small onClick={() => onFix(r)}><Wrench size={14} aria-hidden />Fix</Button>}</td>

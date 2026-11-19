@@ -197,3 +197,18 @@ applies the chosen corrections as a new draft (same change, version number + 1) 
 - Only a draft or a rejected version can be fixed, and only by a labeling engineer. The earlier draft stays in the history.
 - For a rejected review item the UI sends the new draft back with `POST /reviews/{id}/items` once it has no blocking
   findings.
+
+## Work queues and agent visibility
+
+These endpoints only read existing tables or call the services behind the single-label endpoints. They add no audit,
+signature or release logic of their own.
+
+- `GET /work` lists what the signed-in role can act on: engineers get drafts to prepare, blocked drafts (with how many have a
+  fix ready) and rejected drafts; QA reviewers get items waiting for a decision, never ones they authored; regulatory also gets
+  new changes to analyze and approved reviews ready to release. Auditors get an empty queue.
+- `GET /changes/{id}/activity` says what Agent 1 and Agent 2 did for a change: when, how many labels, how many blocked, and the
+  rule-base hash of the latest check. Agent 1 comes from its `impact.computed` audit event, Agent 2 from the check runs.
+- `GET /label-versions/{id}/checklist` lists every rule in force for the label's market with its outcome: passed, found, or
+  could not run. A pass is shown, not inferred from silence.
+- `POST /changes/{id}/fixes/apply?limit=50` applies every deterministic fix to the blocked drafts, up to `limit` a call. A draft
+  with nothing fixable is counted as `needs_person` and left alone. Engineers only.

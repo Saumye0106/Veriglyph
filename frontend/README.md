@@ -20,7 +20,7 @@ only when `VITE_DEMO=1`. Set `VERIGLYPH_API` to point the dev proxy at another A
 
 ## What is where
 
-- `src/pages`: Login, Inbox, ChangeDetail (pipeline, label field, impact table), Review, Release, Audit.
+- `src/pages`: Login, Work (home: queue per role), Inbox (all changes), ChangeDetail (pipeline, agent cards, label field, impact table), Review (with the full check list), Release, Audit.
 - `src/components`: LabelField (canvas, one dot per label), DiffView, FindingCard, SignDialog, PipelineRail, Shell.
 - `src/lib/format.ts`: `canonicalJson` and `sha256Hex` match the server's hashing, so the release page can re-hash the
   manifest in the browser and compare it with the stored hash.

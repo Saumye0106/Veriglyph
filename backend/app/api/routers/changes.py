@@ -14,7 +14,7 @@ from app.api.deps import DB, READ, RUN, SUBMIT, Principal, require_roles
 from app.api.schemas import ChangeIn, ChangeOut, ChangePage, DraftSummary, ImpactItemOut, ImpactPage
 from app.core.errors import Conflict, NotFound, ValidationFailed
 from app.db.models import ApprovedText, ChangeEvent, ImpactItem, ProductField, RuleVersion
-from app.services import audit, drafts, workboard
+from app.services import agentwork, audit, drafts, workboard
 
 router = APIRouter(prefix="/changes", tags=["changes"])
 TABLES = {"product_field": ProductField, "rule_version": RuleVersion, "approved_text": ApprovedText}
@@ -148,3 +148,16 @@ def prepare_drafts(change_id: uuid.UUID, limit: int = Query(50, ge=1, le=200),
                    session: Session = DB) -> dict:
     """Create and check one draft per impacted label that has none yet, up to `limit` per call."""
     return drafts.prepare(session, change_id, principal.user.id, limit)
+
+
+@router.get("/{change_id}/activity")
+def get_activity(change_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> dict:
+    """What Agent 1 and Agent 2 did for this change: when, how much, with which rule base."""
+    return agentwork.activity(session, change_id)
+
+
+@router.post("/{change_id}/fixes/apply", status_code=201)
+def apply_fixes(change_id: uuid.UUID, limit: int = Query(50, ge=1, le=200),
+                principal: Principal = Depends(require_roles("labeling_engineer")), session: Session = DB) -> dict:
+    """Apply every deterministic fix Agent 2 proposes to the blocked drafts of this change, up to `limit` drafts."""
+    return agentwork.fix_blocked(session, change_id, principal.user.id, limit)
