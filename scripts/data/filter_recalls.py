@@ -1,8 +1,9 @@
 """Pick labeling-related recalls out of openFDA device enforcement JSON.
 
 Matches on reason_for_recall only. Output keeps recall number, class, product
-type and the reason text; it drops firm, address, UDI and lot/expiry data
-(code_info), so no real identifiers enter the repo. Use the output as the
+type, date and the matched categories. It drops the reason text itself (it names real
+firms and products), plus firm, address, UDI and lot/expiry data (code_info), so no real
+identifiers enter the repo. Use the output as the
 pattern library for seeded defects, not as label content.
 
 Usage: python3 -I filter_recalls.py <enforcement.json|dir> <out.json>
@@ -44,7 +45,7 @@ def main(src, dst):
                          "classification": r.get("classification"),
                          "product_type": r.get("product_type"),
                          "report_date": r.get("report_date"),
-                         "categories": cats, "reason_for_recall": reason.strip()})
+                         "categories": cats})
     pathlib.Path(dst).parent.mkdir(parents=True, exist_ok=True)
     json.dump({"source": "openFDA device enforcement", "scanned": prior or total,
                "kept": len(keep), "records": keep}, open(dst, "w"), indent=1)

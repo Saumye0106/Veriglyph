@@ -1,0 +1,13 @@
+# PLACEHOLDER passages for soft-check retrieval. These are our own plain-language paraphrases written for tests and the
+# demo. They are NOT quotations from any standard or regulation. Replace with the real, licensed rule text before any
+# finding is shown as a regulatory citation. TODO(verify)
+- rule: HARD.storage_range_mismatch
+  text: Storage and handling conditions printed on the label must agree with the validated storage range for the product.
+- rule: HARD.claim_contradicts_master
+  text: A latex-free claim on the label may only appear when the product master confirms the device contains no natural rubber latex.
+- rule: HARD.stale_approved_text
+  text: Instructions for use wording such as single use only must match the currently approved text for the market and language.
+- rule: HARD.expiry_exceeds_shelf_life
+  text: The use-by date must not be later than the validated shelf life allows from the date of manufacture.
+- rule: HARD.barcode_hri_mismatch
+  text: The human-readable unique device identifier must carry the same data as the machine-readable barcode beside it.

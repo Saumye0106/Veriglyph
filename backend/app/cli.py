@@ -2,6 +2,7 @@
 
     python -m app.cli set-password reviewer@example.invalid     (prompts, or reads VERIGLYPH_NEW_PASSWORD)
     python -m app.cli sync-rules                                (adds the hard-check rules that are missing)
+    python -m app.cli seed-passages [file.yaml]                 (loads placeholder rule passages for retrieval)
 """
 from __future__ import annotations
 
@@ -38,11 +39,38 @@ def sync_rules() -> None:
     print(f"{created} rule(s) added")
 
 
+def seed_passages(path: str) -> None:
+    from pathlib import Path
+
+    import yaml
+
+    from app.db.models import Rule, RulePassage, RuleVersion
+    from app.services import passages
+
+    rows = yaml.safe_load(Path(path).read_text())
+    added = 0
+    with Session(make_engine(os.environ["VERIGLYPH_DATABASE_URL"])) as session:
+        for r in rows:
+            rv = session.scalars(sa.select(RuleVersion).join(Rule, Rule.id == RuleVersion.rule_id)
+                                 .where(Rule.code == r["rule"]).order_by(RuleVersion.version_no.desc())).first()
+            if rv is None:
+                raise SystemExit(f"no rule {r['rule']} (run sync-rules first)")
+            if session.scalar(sa.select(RulePassage.id).where(RulePassage.rule_version_id == rv.id,
+                                                              RulePassage.text == r["text"])):
+                continue
+            passages.add_passage(session, rv.id, r["text"])
+            added += 1
+        session.commit()
+    print(f"{added} passage(s) added")
+
+
 def main(argv: list[str]) -> None:
     if len(argv) == 3 and argv[1] == "set-password":
         set_password(argv[2], os.environ.get("VERIGLYPH_NEW_PASSWORD") or getpass.getpass("new password: "))
     elif argv[1:] == ["sync-rules"]:
         sync_rules()
+    elif argv[1:2] == ["seed-passages"] and len(argv) <= 3:
+        seed_passages(argv[2] if len(argv) == 3 else "data/rules/passages.yaml")
     else:
         raise SystemExit(__doc__)
 

@@ -212,3 +212,16 @@ signature or release logic of their own.
   could not run. A pass is shown, not inferred from silence.
 - `POST /changes/{id}/fixes/apply?limit=50` applies every deterministic fix to the blocked drafts, up to `limit` a call. A draft
   with nothing fixable is counted as `needs_person` and left alone. Engineers only.
+
+## Rule passage retrieval (foundation for soft checks)
+
+`app/services/passages.py` stores rule passages with an embedding and finds the closest ones to a piece of label text.
+`supported()` is the PRD FR-12 gate: a candidate soft finding with no passage above `MIN_SIMILARITY` is dropped.
+
+- The embedder (`app/retrieval/embed.py`) is local and deterministic (hashed words and word pairs, 1024 dimensions). It
+  needs no download or network and matches on shared wording, not meaning. A real model can replace `embed()` if it returns
+  1024 floats.
+- `data/rules/passages.yaml` holds **placeholder** passages, our own paraphrases and not quotations. Load them with
+  `python -m app.cli seed-passages`. They must be replaced with licensed rule text before any soft finding is shown as a
+  regulatory citation (TODO(verify)).
+- Nothing calls an LLM yet. Soft findings are not produced; this is the retrieval layer they will sit on.
