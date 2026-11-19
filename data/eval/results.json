@@ -1,0 +1,82 @@
+{
+ "defects": {
+  "labels_checked": 6327,
+  "seeded_labels": 1327,
+  "clean_labels_sampled": 5000,
+  "seeded": 1327,
+  "caught": 1327,
+  "recall": 1.0,
+  "by_type": {
+   "barcode_hri_mismatch": {
+    "seeded": 140,
+    "caught": 140,
+    "recall": 1.0
+   },
+   "claim_contradicts_master": {
+    "seeded": 82,
+    "caught": 82,
+    "recall": 1.0
+   },
+   "expiry_exceeds_shelf_life": {
+    "seeded": 281,
+    "caught": 281,
+    "recall": 1.0
+   },
+   "expiry_invalid_date": {
+    "seeded": 298,
+    "caught": 298,
+    "recall": 1.0
+   },
+   "gtin_check_digit": {
+    "seeded": 106,
+    "caught": 106,
+    "recall": 1.0
+   },
+   "gtin_wrong_variant": {
+    "seeded": 104,
+    "caught": 104,
+    "recall": 1.0
+   },
+   "missing_symbol": {
+    "seeded": 149,
+    "caught": 149,
+    "recall": 1.0
+   },
+   "stale_approved_text": {
+    "seeded": 74,
+    "caught": 74,
+    "recall": 1.0
+   },
+   "storage_range_mismatch": {
+    "seeded": 93,
+    "caught": 93,
+    "recall": 1.0
+   }
+  },
+  "findings": 1327,
+  "false_findings": 0,
+  "false_alarm_rate": 0.0,
+  "false_by_rule": {},
+  "seconds": 62.5,
+  "ms_per_label": 9.9
+ },
+ "impact": {
+  "events": 400,
+  "recall_vs_truth": 0.9809036855377924,
+  "precision": 1.0,
+  "recall_vs_link_reachable": 1.0,
+  "seconds_per_event": 0.025,
+  "recall_by_event_type": {
+   "approved_text_revised": 0.9769,
+   "approved_text_source_revised": 0.9764,
+   "ec_rep_changed": 0.9802,
+   "gtin_changed": 1.0,
+   "manufacturer_address_changed": 0.9789,
+   "nrl_flag_changed": 0.9744,
+   "product_renamed": 0.9773,
+   "required_symbols_revised": 1.0,
+   "shelf_life_changed": 1.0,
+   "storage_changed": 0.9797
+  }
+ }
+}
