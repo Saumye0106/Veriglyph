@@ -12,7 +12,7 @@ from app.api.schemas import CheckRunOut, CheckSummary, FindingList, FindingOut, 
 from app.core.errors import Conflict, NotFound, ValidationFailed
 from app.db.models import CheckRun, Finding, LabelElement, LabelVersion, Rule, RuleVersion
 from app.rules.catalog import BLOCKING_SEVERITIES
-from app.services import agentwork, fixes, review, versions
+from app.services import agentwork, fixes, review, trace, versions
 
 router = APIRouter(prefix="/label-versions", tags=["checks"])
 
@@ -98,6 +98,19 @@ def apply_fix(version_id: uuid.UUID, body: FixIn, principal: Principal = Depends
 
 
 @router.get("/{version_id}/checklist")
-def get_checklist(version_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> dict:
+def get_checklist(version_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
+                  session: Session = DB) -> dict:
     """Every rule in force for this label, marked passed, found or could not run, from the latest check."""
     return agentwork.checklist(session, version_id)
+
+
+@router.get("/{version_id}/trace")
+def get_trace(version_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> dict:
+    """Each element with its source and findings, plus the change, review and release."""
+    return trace.trace(session, version_id)
+
+
+@router.get("/{version_id}/export")
+def get_export(version_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> dict:
+    """The trace and the audit events for this version as JSON, with the whole chain re-verified."""
+    return trace.export(session, version_id)
