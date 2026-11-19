@@ -122,3 +122,7 @@ all 210 is about 5.2 million and takes a long time.
 mostly sterile-barrier seal failures (packaging defects, not labeling). `data/eval/recall_patterns.json`
 was re-categorised in place with the new rules (4,611 -> 2,671 records). Re-run it on the raw file when you
 can, because the tighter rules may also admit some records the old rules missed.
+
+**Recall text removed.** The `reason_for_recall` text named real firms and products, so `recall_patterns.json` now keeps
+only recall number, class, product type, date and the matched categories. The generators only ever read the categories.
+`filter_recalls.py` still reads the reason text to categorise, and no longer writes it.
