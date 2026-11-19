@@ -20,13 +20,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
-import sqlalchemy as sa  # noqa: E402
-from sqlalchemy.orm import Session  # noqa: E402
-
-from app.agents import change_impact, compliance  # noqa: E402
-from app.db.models import ChangeEvent, Finding, Rule, RuleVersion  # noqa: E402
-from app.db.session import make_engine  # noqa: E402
-from app.services.agentwork import CHECK_TYPE_TO_ID  # noqa: E402
+import sqlalchemy as sa
+from app.agents import change_impact, compliance
+from app.db.models import ChangeEvent, Finding, Rule, RuleVersion
+from app.db.session import make_engine
+from app.services.agentwork import CHECK_TYPE_TO_ID
+from sqlalchemy.orm import Session
 
 BATCH = 100
 
