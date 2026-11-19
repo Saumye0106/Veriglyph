@@ -11,7 +11,7 @@ nothing to the database. Raw output: `data/eval/results.json`. Seed 777, 5,000 c
 | Defects caught, hard checks | 100% | **1,327 of 1,327 (100%)** | all nine seeded defect types, each 100% |
 | False alarms | under 10% | **0 of 1,327 findings (0%)** | 5,000 clean labels sampled, zero findings on them |
 | Impact list recall (Agent 1) | not set | **98.1%** against the full truth, **100%** against what the links can reach | precision 100% |
-| Time to list impacted labels | 10x faster than manual | **25 ms per event** (median set up, 400 events) | the manual baseline was not measured, see below |
+| Time to list impacted labels | 10x faster than manual | **25 ms per event** (mean over 400 events) | the manual baseline was not measured, see below |
 | Trace completeness | 95% | **98.0%** (164,297 of 167,702 elements have a source link) | source link only, not a full chain |
 | Approval integrity | 0 releases without a named approver | 0 | enforced by database triggers, covered by tests |
 | Check time | | 10 ms per label | |
