@@ -89,3 +89,18 @@ def test_failures_for_unknown_emails_are_recorded_then_throttled(client, engine)
     assert len(rows) <= 6 and rows[-1].action == "auth.login_throttled"
     assert rows[0].after["email"] == "nobody0@example.invalid" and rows[0].after["source"]
     assert login(client).status_code == 200                       # real users are unaffected by the throttle
+
+
+def test_admin_can_unlock_a_locked_account_and_it_is_audited(client, engine, as_role, world):
+    for _ in range(5):
+        login(client, password="wrong wrong wrong")
+    assert login(client).status_code == 429
+    url = f"/api/v1/auth/users/{world['qa_reviewer']}/unlock"
+    assert client.post(url, headers=as_role("regulatory")).status_code == 403       # only an admin
+    assert client.post(url, headers=as_role("admin")).status_code == 200
+    assert login(client).status_code == 200
+    with Session(engine) as s:
+        row = s.execute(sa.text("select actor_type, object_id from audit_event where action='auth.unlocked'")).one()
+    assert row.object_id == world["qa_reviewer"] and row.actor_type == "user"
+    missing = client.post("/api/v1/auth/users/00000000-0000-0000-0000-000000000000/unlock", headers=as_role("admin"))
+    assert missing.status_code == 404
