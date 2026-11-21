@@ -7,7 +7,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
-from app.core.errors import AuthFailed, TooManyAttempts
+from app.core.errors import AuthFailed, NotFound, TooManyAttempts
 from app.core.security import DUMMY_HASH, create_access_token, verify_password
 from app.db.models import AppUser
 from app.services import audit
@@ -82,3 +82,14 @@ def reauthenticate(session: Session, settings: Settings, user_id, password: str)
     audit.append(session, actor_type="user", actor_id=user.id, action="auth.reauth", object_type="app_user",
                  object_id=user.id)
     return create_access_token(settings.jwt_key, user.id, user.role, settings.access_token_minutes, reauth_at=now)
+
+
+def unlock(session: Session, admin_id, user_id) -> None:
+    """An administrator clears a lockout early. The reset is recorded with who did it."""
+    user = session.get(AppUser, user_id)
+    if user is None:
+        raise NotFound("no such user")
+    user.failed_logins = 0
+    user.locked_until = None
+    audit.append(session, actor_type="user", actor_id=admin_id, action="auth.unlocked", object_type="app_user",
+                 object_id=user.id)
