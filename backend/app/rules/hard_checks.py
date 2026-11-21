@@ -112,7 +112,8 @@ def check_approved_text(text: str, approved: str, element: str = "text_single_us
 
 def check_nrl_claim(claim: str | None, master_contains_nrl: bool):
     if claim and master_contains_nrl:
-        return Finding("claim_contradicts_master", "text_nrl_claim", "no latex-free claim (master: contains NRL)", claim)
+        return Finding("claim_contradicts_master", "text_nrl_claim", "no latex-free claim (master: contains NRL)",
+                       claim)
 
 def check_storage(label_range: list[int], master_range: list[int]):
     if list(label_range) != list(master_range):

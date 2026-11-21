@@ -27,7 +27,7 @@ from app.db.models import (
 from app.rules import catalog
 from app.rules.hard_checks import Finding as RawFinding
 from app.rules.hard_checks import run_hard_checks
-from app.services import audit, rulebase
+from app.services import audit, rulebase, soft_checks
 
 _RANGE = re.compile(r"^\s*(-?\d+)\s*-\s*(-?\d+)\s*C?\s*$")
 
@@ -87,8 +87,10 @@ def approved_dict(session: Session) -> dict:
 
 
 def run(session: Session, label_version_id: uuid.UUID, actor_id: uuid.UUID | None = None,
-        approved: dict | None = None) -> CheckRun:
-    """Check one label version and store a CheckRun with its findings. The caller owns the transaction."""
+        approved: dict | None = None, judge: soft_checks.Judge | None = None) -> CheckRun:
+    """Check one label version and store a CheckRun with its findings. The caller owns the transaction.
+
+    The ten hard checks always run. Soft (wording) checks run only when a judge is given."""
     lv = session.get(LabelVersion, label_version_id)
     if lv is None:
         raise NotFound("label version not found")
@@ -100,7 +102,8 @@ def run(session: Session, label_version_id: uuid.UUID, actor_id: uuid.UUID | Non
 
     hard = rulebase.hard_rule_versions(session, now)
     symbol_rv = rulebase.symbol_rule_version(session, label.market_code, now)
-    versions: list[RuleVersion] = list(hard.values()) + ([symbol_rv] if symbol_rv else [])
+    soft = rulebase.soft_rule_versions(session, now)
+    versions: list[RuleVersion] = list(hard.values()) + ([symbol_rv] if symbol_rv else []) + soft
     required = symbol_rv.params.get("required") if symbol_rv else None
 
     label_d, element_ids = label_dict(label, elements)
@@ -112,6 +115,7 @@ def run(session: Session, label_version_id: uuid.UUID, actor_id: uuid.UUID | Non
     session.add(run_)
     session.flush()
     stored = [_store(session, run_, f, hard, symbol_rv, element_ids) for f in raw]
+    stored += soft_checks.run(session, run_, elements, judge, soft)
     run_.status, run_.finished_at = "completed", datetime.now(UTC)
     actor = {"actor_type": "user", "actor_id": actor_id} if actor_id else {"actor_type": "agent"}
     for f in stored:

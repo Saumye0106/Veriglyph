@@ -262,3 +262,7 @@ changes are `regulation_update`. `market_addition` has no event type because add
 ## Second approver for weaker rules
 
 Posting a rule version that lowers the severity (critical > major > minor > info) no longer creates it. It files a row in `rule_change_proposal` (migration 0006) and returns the proposal id. A different admin or regulatory user, with a recent password re-entry, approves or rejects it at `POST /rules/proposals/{id}/decision`; approval creates the version, rejection needs a comment. A database check stops the decider from being the proposer. Keeping or raising a severity still applies at once. The audit trail has `rule.change_proposed`, `rule.change_approved` and `rule.change_rejected`.
+
+## Soft checks and the judge
+
+`services/soft_checks.py` runs wording checks after the hard ones. For each text element it retrieves the closest rule passages (`passages.search`), drops any that are not close enough (`passages.supported`), and asks a judge, a callable `(text, passage) -> Verdict`, whether the text breaks that passage. A violation becomes a `soft` finding that cites the passage. Soft findings are advisory: severity is capped at `minor` so they never block a review, because there is no waiver path yet for a judge's false alarm. `compliance.run(..., judge=None)` runs no soft checks, which is the default; no judge ships yet, since that needs an LLM key. Soft rule versions in force are part of the rule-base hash, so adding one makes earlier checks show as out of date.
