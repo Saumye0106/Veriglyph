@@ -173,8 +173,17 @@ def fix_blocked(session: Session, change_id: uuid.UUID, author_id: uuid.UUID, li
 
 
 # ------------------------------------------------------------------------------------------ work queues
-def _changes(session: Session, limit: int = 30) -> list[ChangeEvent]:
-    return list(session.scalars(sa.select(ChangeEvent).order_by(ChangeEvent.received_at.desc()).limit(limit)))
+PER_KIND = 20          # entries shown per kind of task; `totals` carries the true count
+SCAN_CHANGES = 100     # analyzed, not yet released changes whose progress is computed for the engineer's queue
+
+
+def _in_flight(session: Session) -> list[ChangeEvent]:
+    """Analyzed changes that no release has closed, oldest first: the ones that can still have work in them."""
+    return list(session.scalars(
+        sa.select(ChangeEvent).where(
+            ChangeEvent.status == "analyzed",
+            ~sa.exists().where(ReviewRequest.change_event_id == ChangeEvent.id, ReviewRequest.status == "released"))
+        .order_by(ChangeEvent.received_at, ChangeEvent.id).limit(SCAN_CHANGES)))
 
 
 def _entry(event: ChangeEvent, kind: str, count: int, **extra: Any) -> dict[str, Any]:
@@ -183,15 +192,18 @@ def _entry(event: ChangeEvent, kind: str, count: int, **extra: Any) -> dict[str,
 
 
 def queue(session: Session, user: AppUser) -> dict[str, Any]:
-    """What this person can act on now. Each entry names the change (and review) to open."""
-    role, tasks = user.role, []
-    changes = _changes(session)
+    """What this person can act on now, oldest waiting first. Each entry names the change (and review) to open.
+
+    At most PER_KIND entries are listed for each kind of task; `totals` has the full count so nothing is hidden.
+    """
+    role, tasks, totals = user.role, [], {}
     if role in ("regulatory", "admin"):
-        tasks += [_entry(e, "run_impact", 1) for e in changes if e.status == "received"]
+        waiting = ChangeEvent.status == "received"
+        totals["run_impact"] = session.scalar(sa.select(sa.func.count()).select_from(ChangeEvent).where(waiting)) or 0
+        tasks += [_entry(e, "run_impact", 1) for e in session.scalars(
+            sa.select(ChangeEvent).where(waiting).order_by(ChangeEvent.received_at, ChangeEvent.id).limit(PER_KIND))]
     if role == "labeling_engineer":
-        for e in changes:
-            if e.status != "analyzed":
-                continue
+        for e in _in_flight(session):
             p = workboard.progress(session, e.id)
             todo = p["impacted"] - p["drafted"]
             if todo > 0:
@@ -201,27 +213,28 @@ def queue(session: Session, user: AppUser) -> dict[str, Any]:
                                     fixable=fixable_count(session, blocked_versions(session, e.id))))
             if p["rejected"] > 0:
                 tasks.append(_entry(e, "rework_rejected", p["rejected"]))
-    if role in ("qa_reviewer", "regulatory", "admin"):
-        pending = session.execute(
+    if role in ("qa_reviewer", "regulatory"):
+        rows = session.execute(
             sa.select(ReviewRequest.id, ReviewRequest.change_event_id, sa.func.count(ReviewItem.id))
             .join(ReviewItem, ReviewItem.review_request_id == ReviewRequest.id)
             .join(LabelVersion, LabelVersion.id == ReviewItem.label_version_id)
             .where(ReviewRequest.status.in_(review.OPEN_STATUSES), ReviewItem.status == "pending",
                    LabelVersion.created_by != user.id)
-            .group_by(ReviewRequest.id, ReviewRequest.change_event_id)).all() if role != "admin" else []
-        by_id = {e.id: e for e in changes}
-        for req_id, change_id, n in pending:
-            event = by_id.get(change_id) or session.get(ChangeEvent, change_id)
-            tasks.append(_entry(event, "decide", n, review_id=req_id))
+            .group_by(ReviewRequest.id, ReviewRequest.change_event_id).order_by(ReviewRequest.id)).all()
+        tasks += [_entry(session.get(ChangeEvent, change_id), "decide", n, review_id=req_id)
+                  for req_id, change_id, n in rows]
     if role in ("regulatory", "admin"):
-        ready = session.execute(sa.text(
+        rows = session.execute(sa.text(
             "SELECT r.id, r.change_event_id, count(i.id) AS n FROM review_request r "
             "JOIN review_item i ON i.review_request_id = r.id AND i.status = 'approved' "
-            "WHERE r.status = 'approved' GROUP BY r.id, r.change_event_id")).all()
-        by_id = {e.id: e for e in changes}
-        for req_id, change_id, n in ready:
-            event = by_id.get(change_id) or session.get(ChangeEvent, change_id)
-            tasks.append(_entry(event, "release", n, review_id=req_id))
+            "WHERE r.status = 'approved' GROUP BY r.id, r.change_event_id ORDER BY r.id")).all()
+        tasks += [_entry(session.get(ChangeEvent, change_id), "release", n, review_id=req_id)
+                  for req_id, change_id, n in rows]
     order = {"decide": 0, "release": 1, "fix_blocking": 2, "rework_rejected": 3, "prepare_drafts": 4, "run_impact": 5}
-    tasks.sort(key=lambda t: (order[t["kind"]], str(t["change_id"])))
-    return {"role": role, "tasks": tasks}
+    tasks.sort(key=lambda t: order[t["kind"]])        # stable: within a kind the oldest stays first
+    shown: list[dict[str, Any]] = []
+    for kind in order:
+        mine = [t for t in tasks if t["kind"] == kind]
+        totals[kind] = max(totals.get(kind, 0), len(mine))
+        shown += mine[:PER_KIND]
+    return {"role": role, "tasks": shown, "totals": {k: v for k, v in totals.items() if v}}

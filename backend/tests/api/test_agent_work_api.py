@@ -1,5 +1,8 @@
 """Agent activity, the per-label checklist, the bulk fix and the work queues."""
 
+import sqlalchemy as sa
+from sqlalchemy.orm import Session
+
 from tests.api.test_review_api import check, decide, flow, open_review  # noqa: F401
 
 API = "/api/v1"
@@ -75,3 +78,19 @@ def test_work_queues_follow_the_role_and_the_stage(client, flow, as_role, engine
     assert "decide" not in kinds(client, as_role, "qa_reviewer")
     assert kinds(client, as_role, "regulatory")["release"]["review_id"] == rv["id"]
     assert client.get(f"{API}/work").status_code == 401
+
+
+def test_queue_is_not_limited_to_the_newest_changes(client, flow, as_role, engine):  # noqa: F811
+    """Regression: the queue only looked at the 30 newest changes, so older waiting work vanished."""
+    from tests.api.conftest import change_body
+    with Session(engine) as s:
+        field = str(s.scalar(sa.text("select id from product_field where key like '%.storage_c' limit 1")))
+    for n in range(35):       # newer than the analyzed flow change; none of them analyzed
+        body = change_body({"field": field}, record=f"CHG-N{n}")
+        assert client.post(f"{API}/changes", json=body, headers=as_role("regulatory")).status_code == 201
+    eng = client.get(f"{API}/work", headers=as_role("labeling_engineer")).json()
+    assert "prepare_drafts" in {t["kind"] for t in eng["tasks"]}      # the older, analyzed change is still there
+    reg = client.get(f"{API}/work", headers=as_role("regulatory")).json()
+    assert reg["totals"]["run_impact"] == 35
+    shown = [t for t in reg["tasks"] if t["kind"] == "run_impact"]
+    assert 0 < len(shown) <= 20                                       # a page of them, with the true total beside it

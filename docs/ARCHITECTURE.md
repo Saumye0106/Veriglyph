@@ -246,3 +246,11 @@ The PRD names four categories; stored events keep the specific type they arrived
 types onto the categories and every change response carries `category`: storage, shelf life, latex flag, GTIN, manufacturer,
 EC rep and name changes are `product_parameter_change`; required-symbol changes are `symbol_standard_update`; approved-text
 changes are `regulation_update`. `market_addition` has no event type because adding a market is not modelled in the data.
+
+## Audit fixes (November 2026 review)
+
+- **Work queue.** `/work` no longer looks at only the newest changes. Each kind of task shows the oldest 20 and the response carries `totals` with the true counts; the page says "N more".
+- **Rule versions.** A new version that leaves out `params` or `applies_to` inherits them from the previous version. Symbol rules must name their markets and required symbols. `POST /rules` stores its reason in the `rule.created` audit event.
+- **Login throttling.** Failures for an email that does not exist record the email tried and the source address. After `max_failed_logins` from one source within the lockout window, one `auth.login_throttled` event is written and further attempts get 429 without a new audit row. Failures for real accounts and the lockout are unchanged.
+- **Export cost.** Exports verify the audit chain through `services/chain_cache.py`: the last verified point is kept in memory, only newer events are checked, and a full walk happens every 5 minutes. `/audit/verify` always walks the whole chain. An edit to an old row can go unseen by an export for up to 5 minutes.
+- **Signing key.** `VERIGLYPH_SIGNING_KEY` (32+ characters) is required at startup, like the JWT key.

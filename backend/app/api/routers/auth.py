@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
 from app.api.deps import DB, Principal, current_principal, get_settings
@@ -12,9 +12,10 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 @router.post("/login", response_model=TokenOut)
-def login(body: LoginIn, session: Session = DB,
+def login(body: LoginIn, request: Request, session: Session = DB,
           settings: Settings = Depends(get_settings)) -> TokenOut:
-    return TokenOut(access_token=auth.login(session, settings, body.email, body.password))
+    return TokenOut(access_token=auth.login(session, settings, body.email, body.password,
+                                                    request.client.host if request.client else "unknown"))
 
 
 @router.post("/reauth", response_model=TokenOut)

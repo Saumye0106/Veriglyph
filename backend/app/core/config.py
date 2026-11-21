@@ -20,10 +20,14 @@ class Settings:
         key = os.environ.get("VERIGLYPH_JWT_KEY", "")
         if len(key) < 32:
             raise RuntimeError("VERIGLYPH_JWT_KEY must be set to a random string of at least 32 characters")
+        signing = os.environ.get("VERIGLYPH_SIGNING_KEY", "")
+        if len(signing) < 32:
+            raise RuntimeError("VERIGLYPH_SIGNING_KEY must be set to a random string of at least 32 characters; "
+                               "release packages are signed with it")
         return cls(
             database_url=os.environ["VERIGLYPH_DATABASE_URL"],
             jwt_key=key,
             access_token_minutes=int(os.environ.get("VERIGLYPH_ACCESS_TOKEN_MINUTES", "15")),
             reauth_window_minutes=int(os.environ.get("VERIGLYPH_REAUTH_WINDOW_MINUTES", "5")),
-            signing_key=os.environ.get("VERIGLYPH_SIGNING_KEY", ""),
+            signing_key=signing,
         )
