@@ -70,6 +70,12 @@ def symbol_rule_version(session: Session, market: str, at: datetime) -> RuleVers
     return versions[0] if versions else None
 
 
+def soft_rule_versions(session: Session, at: datetime) -> list[RuleVersion]:
+    """Soft (wording) rule versions in force. They are part of the rule base even when no judge is configured."""
+    return list(session.scalars(sa.select(RuleVersion).join(Rule, Rule.id == RuleVersion.rule_id)
+                                .where(Rule.kind == "soft", _in_force(at)).order_by(RuleVersion.id)))
+
+
 def rule_base_hash(versions: list[RuleVersion]) -> str:
     """Fingerprint of exactly the rule versions a check used. If it changes, the old check is out of date."""
     return hashlib.sha256("\n".join(sorted(str(v.id) for v in versions)).encode()).hexdigest()
@@ -79,7 +85,7 @@ def versions_in_force(session: Session, market: str, at: datetime) -> list[RuleV
     """Every rule version a check of a label in this market would use right now."""
     versions = list(hard_rule_versions(session, at).values())
     symbol = symbol_rule_version(session, market, at)
-    return versions + ([symbol] if symbol else [])
+    return versions + ([symbol] if symbol else []) + soft_rule_versions(session, at)
 
 
 def current_rule_base_hash(session: Session, market: str) -> str:
