@@ -75,3 +75,44 @@ def test_rule_creation_records_the_reason_in_the_audit_trail(client, as_role):
     assert client.post(f"{API}/rules", json=body, headers=as_role("regulatory")).status_code == 201
     items = client.get(f"{API}/audit?action=rule.created", headers=as_role("auditor")).json()["items"]
     assert items and items[0]["reason"] == "added for the soft checks"
+
+
+LOWER = {"severity": "minor", "effective_from": "2026-10-20T00:00:00+00:00", "reason": "wording is advisory in this market"}
+
+
+def test_lowering_a_severity_waits_for_a_second_person(client, flow, as_role):  # noqa: F811
+    """Regression for the audit point: one regulatory user could weaken a rule alone."""
+    code = "HARD.storage_range_mismatch"
+    r = client.post(f"{API}/rules/{code}/versions", json=LOWER, headers=as_role("regulatory"))
+    assert r.status_code == 201 and r.json()["status"] == "pending"
+    assert client.get(f"{API}/rules/{code}", headers=as_role("auditor")).json()["versions"][0]["version_no"] == 1
+    pid = r.json()["proposal_id"]
+    decide = f"{API}/rules/proposals/{pid}/decision"
+    ok = {"outcome": "approved"}
+    assert client.post(decide, json=ok, headers=as_role("regulatory", 1)).status_code == 403     # not their own
+    assert client.post(decide, json=ok, headers=as_role("admin")).status_code == 403             # no fresh signature
+    assert client.post(decide, json=ok, headers=as_role("auditor", 1)).status_code == 403        # wrong role
+    done = client.post(decide, json=ok, headers=as_role("admin", 1))
+    assert done.status_code == 200 and done.json()["version"]["severity"] == "minor"
+    h = client.get(f"{API}/rules/{code}", headers=as_role("auditor")).json()
+    assert h["versions"][0]["version_no"] == 2 and h["versions"][0]["severity"] == "minor"
+    assert client.post(decide, json=ok, headers=as_role("admin", 1)).status_code == 409          # decided once
+    actions = [a["action"] for a in client.get(f"{API}/audit", headers=as_role("auditor")).json()["items"]]
+    assert "rule.change_proposed" in actions and "rule.change_approved" in actions
+
+
+def test_a_rejected_proposal_changes_nothing_and_needs_a_comment(client, flow, as_role):  # noqa: F811
+    code = "HARD.storage_range_mismatch"
+    pid = client.post(f"{API}/rules/{code}/versions", json=LOWER, headers=as_role("regulatory")).json()["proposal_id"]
+    decide = f"{API}/rules/proposals/{pid}/decision"
+    assert client.post(decide, json={"outcome": "rejected"}, headers=as_role("admin", 1)).status_code == 422
+    r = client.post(decide, json={"outcome": "rejected", "comment": "keep it blocking"}, headers=as_role("admin", 1))
+    assert r.status_code == 200 and r.json()["status"] == "rejected"
+    assert len(client.get(f"{API}/rules/{code}", headers=as_role("auditor")).json()["versions"]) == 1
+    listed = client.get(f"{API}/rules/proposals?status=rejected", headers=as_role("auditor")).json()
+    assert [p["id"] for p in listed] == [pid]
+
+
+def test_keeping_or_raising_a_severity_still_applies_at_once(client, flow, as_role):  # noqa: F811
+    r = client.post(f"{API}/rules/HARD.storage_range_mismatch/versions", json=NEW, headers=as_role("regulatory"))
+    assert r.status_code == 201 and r.json()["version_no"] == 2

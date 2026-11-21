@@ -12,11 +12,11 @@ from typing import Any
 import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
-from app.core.errors import Conflict, NotFound, ValidationFailed
-from app.db.models import Rule, RuleVersion
+from app.core.errors import Conflict, NotFound, PermissionDenied, ValidationFailed
+from app.db.models import Rule, RuleChangeProposal, RuleVersion
 from app.services import audit, rulebase
 
-SEVERITIES = ("critical", "major", "minor", "info")
+SEVERITIES = ("critical", "major", "minor", "info")      # strongest first
 # the hard catalog checks are code, so they can only be versioned, not created
 NEW_RULE_CHECK_TYPES = (rulebase.SYMBOL_CHECK_TYPE, "text_semantic")
 
@@ -73,13 +73,44 @@ def _check(severity: str, effective_from: datetime) -> None:
         raise ValidationFailed("effective_from needs a time zone")
 
 
+def _latest(session: Session, rule: Rule) -> RuleVersion:
+    return session.scalars(sa.select(RuleVersion).where(RuleVersion.rule_id == rule.id)
+                           .order_by(RuleVersion.version_no.desc())).first()
+
+
+def _weakens(latest: RuleVersion, severity: str) -> bool:
+    return SEVERITIES.index(severity) > SEVERITIES.index(latest.severity)
+
+
 def add_version(session: Session, code: str, actor_id: uuid.UUID, *, severity: str, effective_from: datetime,
                 params: dict | None, applies_to: dict | None, citation_doc: str | None, citation_clause: str | None,
                 citation_version: str | None, source_url: str | None, reason: str) -> dict[str, Any]:
+    """Make a new version now, or, when it lowers the severity, file a proposal for a second person to approve."""
     _check(severity, effective_from)
     rule = _rule(session, code)
-    latest = session.scalars(sa.select(RuleVersion).where(RuleVersion.rule_id == rule.id)
-                             .order_by(RuleVersion.version_no.desc())).first()
+    latest = _latest(session, rule)
+    if _weakens(latest, severity):
+        payload = {"severity": severity, "effective_from": effective_from.isoformat(), "params": params,
+                   "applies_to": applies_to, "citation_doc": citation_doc, "citation_clause": citation_clause,
+                   "citation_version": citation_version, "source_url": source_url}
+        proposal = RuleChangeProposal(rule_id=rule.id, payload=payload, reason=reason, proposed_by=actor_id)
+        session.add(proposal)
+        session.flush()
+        audit.append(session, actor_type="user", actor_id=actor_id, action="rule.change_proposed",
+                     object_type="rule_change_proposal", object_id=proposal.id,
+                     before={"code": code, "severity": latest.severity}, after={"severity": severity}, reason=reason)
+        return {"proposal_id": proposal.id, "status": "pending", "needs": "approval by a second person"}
+    return _create_version(session, rule, latest, actor_id, severity=severity, effective_from=effective_from,
+                           params=params, applies_to=applies_to, citation_doc=citation_doc,
+                           citation_clause=citation_clause, citation_version=citation_version,
+                           source_url=source_url, reason=reason)
+
+
+def _create_version(session: Session, rule: Rule, latest: RuleVersion, actor_id: uuid.UUID, *, severity: str,
+                    effective_from: datetime, params: dict | None, applies_to: dict | None,
+                    citation_doc: str | None, citation_clause: str | None, citation_version: str | None,
+                    source_url: str | None, reason: str) -> dict[str, Any]:
+    code = rule.code
     if effective_from <= latest.effective_from:
         raise Conflict("effective_from must be after the latest version's start")
     # What the request leaves out carries over from the version it replaces, so a severity bump cannot drop the scope.
@@ -127,3 +158,43 @@ def add_rule(session: Session, actor_id: uuid.UUID, *, code: str, title: str, ch
     audit.append(session, actor_type="user", actor_id=actor_id, action="rule.created", object_type="rule_version",
                  object_id=version.id, after={"code": code, "version_no": 1, "severity": severity}, reason=reason)
     return history(session, code)
+
+
+def _proposal_out(p: RuleChangeProposal, code: str) -> dict[str, Any]:
+    return {"id": p.id, "code": code, "status": p.status, "reason": p.reason, "proposed_by": p.proposed_by,
+            "proposed_at": p.proposed_at, "severity": p.payload["severity"], "decided_by": p.decided_by,
+            "decided_at": p.decided_at, "decision_comment": p.decision_comment}
+
+
+def proposals(session: Session, status: str | None = None) -> list[dict[str, Any]]:
+    q = sa.select(RuleChangeProposal, Rule.code).join(Rule, Rule.id == RuleChangeProposal.rule_id)
+    if status:
+        q = q.where(RuleChangeProposal.status == status)
+    return [_proposal_out(p, code) for p, code in session.execute(q.order_by(RuleChangeProposal.proposed_at.desc()))]
+
+
+def decide_proposal(session: Session, proposal_id: uuid.UUID, actor_id: uuid.UUID, outcome: str,
+                    comment: str | None) -> dict[str, Any]:
+    """Approve (which creates the version) or reject. The proposer cannot decide their own proposal."""
+    p = session.get(RuleChangeProposal, proposal_id, with_for_update=True)
+    if p is None:
+        raise NotFound("proposal not found")
+    if p.status != "pending":
+        raise Conflict("this proposal was already decided")
+    if p.proposed_by == actor_id:
+        raise PermissionDenied("a proposal needs a second person: you cannot decide your own")
+    if outcome == "rejected" and not comment:
+        raise ValidationFailed("a rejection needs a comment")
+    rule = session.get(Rule, p.rule_id)
+    result: dict[str, Any] = {}
+    if outcome == "approved":
+        d = p.payload
+        result = _create_version(session, rule, _latest(session, rule), p.proposed_by,
+                                 severity=d["severity"], effective_from=datetime.fromisoformat(d["effective_from"]),
+                                 params=d["params"], applies_to=d["applies_to"], citation_doc=d["citation_doc"],
+                                 citation_clause=d["citation_clause"], citation_version=d["citation_version"],
+                                 source_url=d["source_url"], reason=p.reason)
+    p.status, p.decided_by, p.decided_at, p.decision_comment = outcome, actor_id, datetime.now(UTC), comment
+    audit.append(session, actor_type="user", actor_id=actor_id, action=f"rule.change_{outcome}",
+                 object_type="rule_change_proposal", object_id=p.id, after={"code": rule.code}, reason=comment)
+    return {**_proposal_out(p, rule.code), "version": result or None}

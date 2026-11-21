@@ -239,6 +239,29 @@ class RuleVersion(Base):
     supersedes_id: Mapped[uuid.UUID | None] = fk("rule_version.id", nullable=True)
 
 
+class RuleChangeProposal(Base):
+    """A request to lower a rule's severity. Another person approves it, and only then is a version created."""
+
+    __tablename__ = "rule_change_proposal"
+    __table_args__ = (
+        _in("status", ("pending", "approved", "rejected"), "rule_change_proposal_status"),
+        sa.CheckConstraint("decided_by IS NULL OR decided_by <> proposed_by", name="rule_change_proposal_other_person"),
+        sa.CheckConstraint("(status = 'pending') = (decided_by IS NULL)", name="rule_change_proposal_decided"),
+        sa.Index("ix_rule_change_proposal_status", "status", "proposed_at"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    rule_id: Mapped[uuid.UUID] = fk("rule.id")
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    reason: Mapped[str] = mapped_column(sa.Text)
+    proposed_by: Mapped[uuid.UUID] = fk("app_user.id")
+    proposed_at: Mapped[datetime] = now_col()
+    status: Mapped[str] = mapped_column(sa.Text, server_default="pending")
+    decided_by: Mapped[uuid.UUID | None] = fk("app_user.id", nullable=True)
+    decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    decision_comment: Mapped[str | None] = mapped_column(sa.Text)
+
+
 class RulePassage(Base):
     __tablename__ = "rule_passage"
     __table_args__ = (

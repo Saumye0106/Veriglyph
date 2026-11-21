@@ -254,3 +254,7 @@ changes are `regulation_update`. `market_addition` has no event type because add
 - **Login throttling.** Failures for an email that does not exist record the email tried and the source address. After `max_failed_logins` from one source within the lockout window, one `auth.login_throttled` event is written and further attempts get 429 without a new audit row. Failures for real accounts and the lockout are unchanged.
 - **Export cost.** Exports verify the audit chain through `services/chain_cache.py`: the last verified point is kept in memory, only newer events are checked, and a full walk happens every 5 minutes. `/audit/verify` always walks the whole chain. An edit to an old row can go unseen by an export for up to 5 minutes.
 - **Signing key.** `VERIGLYPH_SIGNING_KEY` (32+ characters) is required at startup, like the JWT key.
+
+## Second approver for weaker rules
+
+Posting a rule version that lowers the severity (critical > major > minor > info) no longer creates it. It files a row in `rule_change_proposal` (migration 0006) and returns the proposal id. A different admin or regulatory user, with a recent password re-entry, approves or rejects it at `POST /rules/proposals/{id}/decision`; approval creates the version, rejection needs a comment. A database check stops the decider from being the proposer. Keeping or raising a severity still applies at once. The audit trail has `rule.change_proposed`, `rule.change_approved` and `rule.change_rejected`.
