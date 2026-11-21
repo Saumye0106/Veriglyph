@@ -145,6 +145,7 @@ export function ReviewPage() {
                   {detail.check?.findings.length ? detail.check.findings.map((f) => <FindingCard key={f.id} f={f} />)
                     : <p className="sub">{detail.check ? "All rule checks passed for this draft." : "No check has run on this draft yet."}</p>}
                   {detail.check && <Checklist versionId={detail.version.id} />}
+                  <Link className="hint" to={`/versions/${detail.version.id}/trace`}>See where every element comes from</Link>
                 </div>
               </section>
 

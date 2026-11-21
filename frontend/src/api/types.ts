@@ -82,3 +82,14 @@ export type TaskKind = "decide" | "release" | "fix_blocking" | "rework_rejected"
 export interface Task { kind: TaskKind; change_id: string; change_type: string; source_record_id: string; count: number; review_id?: string; fixable?: number }
 export interface WorkQueue { role: Role; tasks: Task[] }
 export interface BulkFixResult { fixed: number; still_blocking: number; needs_person: number; remaining: number }
+
+export interface TraceSource { type: "product_field" | "rule" | "approved_text"; name: string; value?: string; system?: string; record?: string; title?: string; version?: number | string; citation?: string; status?: string; language?: string; current?: boolean; note?: string | null }
+export interface TraceElement { element_key: string; element_type: string; locale: string; value: string; sources: TraceSource[]; findings: { rule: string; severity: string; message: string; status: string }[] }
+export interface Trace {
+  version: { id: string; label_id: string; version_no: number; state: string; market: string; language: string; author: string; created_at: string };
+  change: { id: string; type: string; source_system: string; source_record_id: string } | null;
+  check: { id: string; rule_base_hash: string; started_at: string } | null;
+  review: { request_id: string; item_id: string; status: string; decisions: { id: string; reviewer: string; outcome: string; meaning: string; comment: string | null; decided_at: string }[]; release: { id: string; content_hash: string; released_at: string } | null } | null;
+  elements: TraceElement[];
+  completeness: { elements: number; with_source: number; ratio: number };
+}

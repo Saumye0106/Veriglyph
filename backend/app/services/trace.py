@@ -48,7 +48,8 @@ def _sources(session: Session, element_ids: list[uuid.UUID]) -> dict[uuid.UUID, 
                    "system": pf.source_system, "record": pf.source_record_id, "current": pf.valid_to is None}
         elif link.link_type == "rule":
             src = {"type": "rule", "name": rule.code, "title": rule.title, "version": rv.version_no,
-                   "citation": " ".join(x for x in (rv.citation_doc, rv.citation_clause, rv.citation_version) if x)}
+                   "citation": ", ".join(dict.fromkeys(
+                       x for x in (rv.citation_doc, rv.citation_clause, rv.citation_version) if x))}
         else:
             src = {"type": "approved_text", "name": at.key, "value": at.text, "version": at.source_version,
                    "status": at.status, "language": at.language_code}

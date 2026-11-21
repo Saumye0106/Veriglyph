@@ -33,3 +33,20 @@ def test_export_carries_the_audit_events_and_reverifies_the_chain(client, flow, 
     assert {"label_version.created", "check.completed", "decision.made"} <= actions
     assert out["chain_verified_events"] >= len(out["trail"])
     assert all(len(e["hash"]) == 64 for e in out["trail"])
+
+
+def test_changes_carry_their_prd_category(client, flow, as_role):  # noqa: F811
+    c = client.get(f"{API}/changes/{flow['change']}", headers=as_role("auditor")).json()
+    assert c["type"] == "storage_changed" and c["category"] == "product_parameter_change"
+    from app.services.change_types import CATEGORY_OF, category_of
+    assert category_of("approved_text_revised") == "regulation_update" and category_of("nope") is None
+    assert set(CATEGORY_OF.values()) == {"product_parameter_change", "symbol_standard_update", "regulation_update"}
+
+
+def test_pdf_export_is_a_pdf_with_the_trace(client, flow, as_role):  # noqa: F811
+    v = new_version(client, as_role, flow, value="5-40 C", base=flow["lv"])
+    check(client, as_role, v)
+    r = client.get(f"{API}/label-versions/{v}/export.pdf", headers=as_role("auditor"))
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf"
+    assert r.content.startswith(b"%PDF") and len(r.content) > 2000
+    assert client.get(f"{API}/label-versions/{v}/export.pdf").status_code == 401

@@ -231,10 +231,18 @@ signature or release logic of their own.
 - `GET /label-versions/{id}/trace` (FR-21): each element with its source (product field, rule or approved text) and findings,
   plus the change order, the signed decisions and the release. `completeness` is the share of elements with a source.
 - `GET /label-versions/{id}/export` (FR-22, JSON): the trace and every audit event touching the version, with the whole chain
-  re-verified. PDF export is not built.
+  re-verified. `GET /label-versions/{id}/export.pdf` gives the same as a readable PDF (reportlab). The UI page
+  `/versions/{id}/trace` shows it and offers both downloads.
 - `GET /rules`, `GET /rules/{code}`, `POST /rules`, `POST /rules/{code}/versions` (FR-23, FR-24; admin and regulatory edit).
   A version is never edited: adding one closes the one in force. New rules are limited to check types that can run
   (`symbol_presence`, `text_semantic`); the hard checks are code and only get new versions. Changing the rules in force
   changes the rule-base hash, so earlier checks show as out of date in review.
 - `scripts/demo/mock_plm_feed.py` posts change events at an interval (FR-1).
 - `scripts/eval/run_eval.py` scores both agents against the answer keys; results and caveats are in `docs/EVALUATION.md`.
+
+## Change categories (PRD FR-2)
+
+The PRD names four categories; stored events keep the specific type they arrived with. `app/services/change_types.py` maps the
+types onto the categories and every change response carries `category`: storage, shelf life, latex flag, GTIN, manufacturer,
+EC rep and name changes are `product_parameter_change`; required-symbol changes are `symbol_standard_update`; approved-text
+changes are `regulation_update`. `market_addition` has no event type because adding a market is not modelled in the data.

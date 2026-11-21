@@ -5,7 +5,9 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, computed_field
+
+from app.services import change_types
 
 
 class LoginIn(BaseModel):
@@ -58,6 +60,12 @@ class ChangeOut(BaseModel):
     received_at: datetime
     status: str
     impacted: int | None = None
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def category(self) -> str | None:
+        """The PRD FR-2 category this event type belongs to."""
+        return change_types.category_of(self.type)
 
 
 class WorkOut(BaseModel):

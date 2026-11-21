@@ -68,8 +68,10 @@ def test_generation_is_deterministic():
                        check=True, capture_output=True)
         for rel in ["data/synthetic/demo_family.json", "data/eval/ground_truth.json"]:
             assert (t / rel).read_bytes() == (ROOT / rel).read_bytes(), rel
-        assert (t / "data/synthetic/barcodes/v12-us-en-pouch.png").read_bytes() == \
-               (ROOT / "data/synthetic/barcodes/v12-us-en-pouch.png").read_bytes()
+        # Compare pixels, not file bytes: the PNG encoder's compression differs between Pillow/zlib versions.
+        from PIL import Image
+        fresh, kept = (Image.open(d / "data/synthetic/barcodes/v12-us-en-pouch.png").convert("RGB") for d in (t, ROOT))
+        assert fresh.size == kept.size and fresh.tobytes() == kept.tobytes()
 
 def test_recall_filter_keeps_label_defects_drops_quality_recalls():
     with tempfile.TemporaryDirectory() as tmp:
