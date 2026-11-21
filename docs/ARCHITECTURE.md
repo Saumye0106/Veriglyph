@@ -262,3 +262,7 @@ changes are `regulation_update`. `market_addition` has no event type because add
 ## Second approver for weaker rules
 
 Posting a rule version that lowers the severity (critical > major > minor > info) no longer creates it. It files a row in `rule_change_proposal` (migration 0006) and returns the proposal id. A different admin or regulatory user, with a recent password re-entry, approves or rejects it at `POST /rules/proposals/{id}/decision`; approval creates the version, rejection needs a comment. A database check stops the decider from being the proposer. Keeping or raising a severity still applies at once. The audit trail has `rule.change_proposed`, `rule.change_approved` and `rule.change_rejected`.
+
+## Release signatures (Ed25519)
+
+`services/signing.py` signs the manifest hash. With `VERIGLYPH_SIGNING_PRIVATE_KEY` set, new releases get an Ed25519 signature and the manifest records a `key_id`; anyone with `VERIGLYPH_SIGNING_PUBLIC_KEY` can verify without being able to forge one. Without it, the shared-key HMAC is used as before, and packages already signed that way keep verifying while `VERIGLYPH_SIGNING_KEY` is set. Generate a pair with `python -m app.cli gen-signing-key`. The app starts if either kind of key is configured. The key must be kept secret and backed up: losing the private key means old packages can still be verified but no new ones signed with the same identity. The demo script generates a fresh pair on each run.

@@ -1,6 +1,7 @@
 """Small admin commands.
 
     python -m app.cli set-password reviewer@example.invalid     (prompts, or reads VERIGLYPH_NEW_PASSWORD)
+    python -m app.cli gen-signing-key                           (prints an Ed25519 key pair for release signing)
     python -m app.cli sync-rules                                (adds the hard-check rules that are missing)
     python -m app.cli seed-passages [file.yaml]                 (loads placeholder rule passages for retrieval)
 """
@@ -67,6 +68,10 @@ def seed_passages(path: str) -> None:
 def main(argv: list[str]) -> None:
     if len(argv) == 3 and argv[1] == "set-password":
         set_password(argv[2], os.environ.get("VERIGLYPH_NEW_PASSWORD") or getpass.getpass("new password: "))
+    elif argv[1:] == ["gen-signing-key"]:
+        from app.services import signing
+        private, public = signing.generate_keypair()
+        print(f"VERIGLYPH_SIGNING_PRIVATE_KEY={private}\nVERIGLYPH_SIGNING_PUBLIC_KEY={public}")
     elif argv[1:] == ["sync-rules"]:
         sync_rules()
     elif argv[1:2] == ["seed-passages"] and len(argv) <= 3:
