@@ -4,6 +4,7 @@ import { Shell } from "./components/Shell";
 import { Login } from "./pages/Login";
 import { Inbox } from "./pages/Inbox";
 import { WorkPage } from "./pages/Work";
+import { TracePage } from "./pages/Trace";
 import { ChangeDetail } from "./pages/ChangeDetail";
 import { ReviewPage } from "./pages/Review";
 import { ReleasePage } from "./pages/Release";
@@ -28,6 +29,7 @@ export function App() {
         <Route path="changes/:id" element={<ChangeDetail />} />
         <Route path="reviews/:id" element={<ReviewPage />} />
         <Route path="releases/:id" element={<ReleasePage />} />
+        <Route path="versions/:id/trace" element={<TracePage />} />
         <Route path="audit" element={<AuditPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

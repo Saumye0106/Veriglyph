@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 
 import sqlalchemy as sa
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from app.agents import compliance
@@ -12,7 +12,7 @@ from app.api.schemas import CheckRunOut, CheckSummary, FindingList, FindingOut, 
 from app.core.errors import Conflict, NotFound, ValidationFailed
 from app.db.models import CheckRun, Finding, LabelElement, LabelVersion, Rule, RuleVersion
 from app.rules.catalog import BLOCKING_SEVERITIES
-from app.services import agentwork, fixes, review, trace, versions
+from app.services import agentwork, fixes, review, trace, trace_pdf, versions
 
 router = APIRouter(prefix="/label-versions", tags=["checks"])
 
@@ -114,3 +114,12 @@ def get_trace(version_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)
 def get_export(version_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)), session: Session = DB) -> dict:
     """The trace and the audit events for this version as JSON, with the whole chain re-verified."""
     return trace.export(session, version_id)
+
+
+@router.get("/{version_id}/export.pdf")
+def get_export_pdf(version_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
+                   session: Session = DB) -> Response:
+    """The same trace and trail as a readable PDF."""
+    pdf = trace_pdf.render(trace.export(session, version_id))
+    return Response(pdf, media_type="application/pdf",
+                    headers={"content-disposition": f'attachment; filename="label-version-{version_id}.pdf"'})

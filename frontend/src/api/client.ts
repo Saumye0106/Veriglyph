@@ -37,3 +37,12 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   if (res.status === 401 && path !== "/auth/login" && path !== "/auth/reauth") { setToken(null); listeners.forEach((f) => f()); }
   throw new ApiError(res.status, code, message, requestId);
 }
+
+/** Fetch a file with the session token (a plain link cannot send the Authorization header) and save it. */
+export async function saveFile(path: string, filename: string): Promise<void> {
+  const res = await fetch(new URL(BASE + path, window.location.origin), { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (!res.ok) throw new ApiError(res.status, "http_error", res.statusText, res.headers.get("X-Request-ID") ?? "");
+  const url = URL.createObjectURL(await res.blob());
+  Object.assign(document.createElement("a"), { href: url, download: filename }).click();
+  URL.revokeObjectURL(url);
+}
