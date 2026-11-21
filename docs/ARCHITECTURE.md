@@ -255,6 +255,10 @@ changes are `regulation_update`. `market_addition` has no event type because add
 - **Export cost.** Exports verify the audit chain through `services/chain_cache.py`: the last verified point is kept in memory, only newer events are checked, and a full walk happens every 5 minutes. `/audit/verify` always walks the whole chain. An edit to an old row can go unseen by an export for up to 5 minutes.
 - **Signing key.** `VERIGLYPH_SIGNING_KEY` (32+ characters) is required at startup, like the JWT key.
 
+## Admin unlock
+
+`POST /auth/users/{id}/unlock` (admin only) clears a lockout and the failed-login count, and writes an `auth.unlocked` audit event naming the admin. This answers the lockout denial-of-service point: a reviewer locked out by someone else's guesses does not have to wait 15 minutes.
+
 ## Second approver for weaker rules
 
 Posting a rule version that lowers the severity (critical > major > minor > info) no longer creates it. It files a row in `rule_change_proposal` (migration 0006) and returns the proposal id. A different admin or regulatory user, with a recent password re-entry, approves or rejects it at `POST /rules/proposals/{id}/decision`; approval creates the version, rejection needs a comment. A database check stops the decider from being the proposer. Keeping or raising a severity still applies at once. The audit trail has `rule.change_proposed`, `rule.change_approved` and `rule.change_rejected`.
