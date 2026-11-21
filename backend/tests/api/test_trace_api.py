@@ -50,3 +50,28 @@ def test_pdf_export_is_a_pdf_with_the_trace(client, flow, as_role):  # noqa: F81
     assert r.status_code == 200 and r.headers["content-type"] == "application/pdf"
     assert r.content.startswith(b"%PDF") and len(r.content) > 2000
     assert client.get(f"{API}/label-versions/{v}/export.pdf").status_code == 401
+
+
+def test_export_does_not_walk_the_whole_chain_each_time(client, flow, as_role, engine, monkeypatch):  # noqa: F811
+    """Regression: every export re-verified every audit event. Now it checks only what is new since the last walk."""
+    import pytest
+    import sqlalchemy as sa
+    from sqlalchemy.orm import Session
+
+    from app.core.errors import AuditChainBroken
+    from app.services import audit, chain_cache
+    chain_cache.reset()
+    v = new_version(client, as_role, flow, value="5-40 C", base=flow["lv"])
+    url = f"{API}/label-versions/{v}/export"
+    first = client.get(url, headers=as_role("auditor")).json()["chain_verified_events"]
+    walks = []
+    real = audit.verify
+    monkeypatch.setattr(audit, "verify", lambda *a, **k: walks.append(1) or real(*a, **k))
+    second = client.get(url, headers=as_role("auditor")).json()["chain_verified_events"]
+    assert not walks and second >= first
+    check(client, as_role, v)                                          # new events are still verified and counted
+    assert client.get(url, headers=as_role("auditor")).json()["chain_verified_events"] > second
+    with Session(engine) as s, pytest.raises(AuditChainBroken):        # an edit to an old row is found on a full walk
+        s.execute(sa.text("alter table audit_event disable trigger all"))
+        s.execute(sa.text("update audit_event set reason='x' where id=(select min(id) from audit_event)"))
+        chain_cache.verified_count(s, full_every=0)

@@ -78,3 +78,14 @@ def test_disabled_user_cannot_use_an_old_token(client, engine, as_role):
         s.commit()
     assert client.get("/api/v1/auth/me", headers=headers).status_code == 401
     assert login(client, "auditor@example.invalid").status_code == 401
+
+
+def test_failures_for_unknown_emails_are_recorded_then_throttled(client, engine):
+    """Regression: every bad login with a made-up email became a permanent audit row, with no email or source."""
+    codes = [login(client, email=f"nobody{n}@example.invalid", password="x" * 12).status_code for n in range(20)]
+    assert codes[:5] == [401] * 5 and set(codes[5:]) == {429}
+    with Session(engine) as s:
+        rows = s.execute(sa.text("select action, after from audit_event order by id")).all()
+    assert len(rows) <= 6 and rows[-1].action == "auth.login_throttled"
+    assert rows[0].after["email"] == "nobody0@example.invalid" and rows[0].after["source"]
+    assert login(client).status_code == 200                       # real users are unaffected by the throttle

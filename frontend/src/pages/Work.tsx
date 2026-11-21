@@ -7,6 +7,11 @@ import { EmptyState, ErrorNote, OriginChip, Skeleton } from "../components/ui";
 import { ROLE_LABELS, changeTitle, plural } from "../lib/format";
 import type { Task } from "../api/types";
 
+const MORE: Record<Task["kind"], string> = {
+  decide: "reviews waiting for a decision", release: "reviews ready to release", fix_blocking: "changes with blocked drafts",
+  rework_rejected: "changes with rejected drafts", prepare_drafts: "changes without drafts", run_impact: "changes to analyze",
+};
+
 function describe(t: Task): { title: string; why: string; to: string; cta: string } {
   const change = changeTitle(t.change_type);
   switch (t.kind) {
@@ -23,6 +28,9 @@ export function WorkPage() {
   const { me } = useAuth();
   const q = useWork();
   const tasks = q.data?.tasks ?? [];
+  const hidden = (Object.entries(q.data?.totals ?? {}) as [Task["kind"], number][])
+    .map(([kind, total]) => ({ kind, more: total - tasks.filter((t) => t.kind === kind).length }))
+    .filter((h) => h.more > 0);
   const [next, ...rest] = tasks;
   const [all, setAll] = useState(false);
   const shown = all ? rest : rest.slice(0, 6);
@@ -41,6 +49,9 @@ export function WorkPage() {
           {rest.length > 0 && <div className="stack" style={{ gap: 10 }}>{shown.map((t, i) => <TaskCard key={`${t.kind}${t.change_id}${i}`} t={t} />)}</div>}
           {rest.length > shown.length && <button className="btn" style={{ justifySelf: "start" }} onClick={() => setAll(true)}>Show {(rest.length - shown.length).toLocaleString()} more</button>}
         </>
+      )}
+      {hidden.length > 0 && (
+        <p className="hint">{hidden.map((h) => `${h.more.toLocaleString()} more ${MORE[h.kind]}`).join("; ")}. The oldest are listed first.</p>
       )}
       <section className="panel" aria-labelledby="who-h">
         <header><h2 id="who-h">Who does what</h2></header>

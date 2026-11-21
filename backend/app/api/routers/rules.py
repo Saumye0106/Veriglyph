@@ -16,8 +16,8 @@ EDIT = ("admin", "regulatory")
 class VersionIn(BaseModel):
     severity: str
     effective_from: datetime
-    params: dict = Field(default_factory=dict)
-    applies_to: dict = Field(default_factory=dict)
+    params: dict | None = None        # left out on a new version: carried over from the version it replaces
+    applies_to: dict | None = None
     citation_doc: str | None = Field(None, max_length=300)
     citation_clause: str | None = Field(None, max_length=300)
     citation_version: str | None = Field(None, max_length=120)
@@ -26,6 +26,8 @@ class VersionIn(BaseModel):
 
 
 class RuleIn(VersionIn):
+    params: dict = Field(default_factory=dict)
+    applies_to: dict = Field(default_factory=dict)
     code: str = Field(min_length=3, max_length=80, pattern=r"^[A-Za-z0-9_.-]+$")
     title: str = Field(min_length=3, max_length=200)
     check_type: str
@@ -44,7 +46,7 @@ def get_rule(code: str, _: Principal = Depends(require_roles(*READ)), session: S
 
 @router.post("", status_code=201)
 def create_rule(body: RuleIn, principal: Principal = Depends(require_roles(*EDIT)), session: Session = DB) -> dict:
-    return rules_admin.add_rule(session, principal.user.id, **body.model_dump(exclude={"reason"}))
+    return rules_admin.add_rule(session, principal.user.id, **body.model_dump())
 
 
 @router.post("/{code}/versions", status_code=201)

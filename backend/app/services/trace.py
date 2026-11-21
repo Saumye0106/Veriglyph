@@ -30,7 +30,7 @@ from app.db.models import (
     Rule,
     RuleVersion,
 )
-from app.services import audit, review
+from app.services import chain_cache, review
 
 
 def _sources(session: Session, element_ids: list[uuid.UUID]) -> dict[uuid.UUID, list[dict[str, Any]]]:
@@ -127,4 +127,4 @@ def export(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
               "actor_id": e.actor_id, "action": e.action, "object_type": e.object_type, "object_id": e.object_id,
               "before": e.before, "after": e.after, "reason": e.reason, "prev_hash": e.prev_hash, "hash": e.hash}
              for e in events]
-    return {"trace": t, "trail": trail, "chain_verified_events": audit.verify(session)}
+    return {"trace": t, "trail": trail, "chain_verified_events": chain_cache.verified_count(session)}

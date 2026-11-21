@@ -57,6 +57,15 @@ def history(session: Session, code: str) -> dict[str, Any]:
             "versions": [_version_out(v, now) for v in versions]}
 
 
+def _check_symbol_scope(applies_to: dict, params: dict) -> None:
+    """A symbol rule that names no market, or no required symbols, would enforce nothing and say so to nobody."""
+    markets, required = applies_to.get("markets"), params.get("required")
+    if not isinstance(markets, list) or not markets or not all(isinstance(m, str) and m for m in markets):
+        raise ValidationFailed("a symbol rule needs applies_to.markets: a non-empty list of market codes")
+    if not isinstance(required, list) or not required or not all(isinstance(r, str) and r for r in required):
+        raise ValidationFailed("a symbol rule needs params.required: a non-empty list of symbol ids")
+
+
 def _check(severity: str, effective_from: datetime) -> None:
     if severity not in SEVERITIES:
         raise ValidationFailed(f"severity must be one of {', '.join(SEVERITIES)}")
@@ -65,7 +74,7 @@ def _check(severity: str, effective_from: datetime) -> None:
 
 
 def add_version(session: Session, code: str, actor_id: uuid.UUID, *, severity: str, effective_from: datetime,
-                params: dict, applies_to: dict, citation_doc: str | None, citation_clause: str | None,
+                params: dict | None, applies_to: dict | None, citation_doc: str | None, citation_clause: str | None,
                 citation_version: str | None, source_url: str | None, reason: str) -> dict[str, Any]:
     _check(severity, effective_from)
     rule = _rule(session, code)
@@ -73,6 +82,11 @@ def add_version(session: Session, code: str, actor_id: uuid.UUID, *, severity: s
                              .order_by(RuleVersion.version_no.desc())).first()
     if effective_from <= latest.effective_from:
         raise Conflict("effective_from must be after the latest version's start")
+    # What the request leaves out carries over from the version it replaces, so a severity bump cannot drop the scope.
+    params = latest.params if params is None else params
+    applies_to = latest.applies_to if applies_to is None else applies_to
+    if rule.check_type == rulebase.SYMBOL_CHECK_TYPE:
+        _check_symbol_scope(applies_to, params)
     if latest.effective_to is None:
         session.execute(sa.update(RuleVersion).where(RuleVersion.id == latest.id).values(effective_to=effective_from))
     elif latest.effective_to > effective_from:
@@ -92,13 +106,16 @@ def add_version(session: Session, code: str, actor_id: uuid.UUID, *, severity: s
 
 def add_rule(session: Session, actor_id: uuid.UUID, *, code: str, title: str, check_type: str, severity: str,
              effective_from: datetime, params: dict, applies_to: dict, citation_doc: str | None,
-             citation_clause: str | None, citation_version: str | None, source_url: str | None) -> dict[str, Any]:
+             citation_clause: str | None, citation_version: str | None, source_url: str | None,
+             reason: str) -> dict[str, Any]:
     _check(severity, effective_from)
     if check_type not in NEW_RULE_CHECK_TYPES:
         raise ValidationFailed(f"new rules can use check types: {', '.join(NEW_RULE_CHECK_TYPES)}. "
                                "The hard checks are code and can only get new versions.")
     if session.scalar(sa.select(Rule.id).where(Rule.code == code)):
         raise Conflict("a rule with this code already exists")
+    if check_type == rulebase.SYMBOL_CHECK_TYPE:
+        _check_symbol_scope(applies_to, params)
     rule = Rule(code=code, title=title, kind="soft" if check_type == "text_semantic" else "hard", check_type=check_type)
     session.add(rule)
     session.flush()
@@ -108,5 +125,5 @@ def add_rule(session: Session, actor_id: uuid.UUID, *, code: str, title: str, ch
     session.add(version)
     session.flush()
     audit.append(session, actor_type="user", actor_id=actor_id, action="rule.created", object_type="rule_version",
-                 object_id=version.id, after={"code": code, "version_no": 1, "severity": severity})
+                 object_id=version.id, after={"code": code, "version_no": 1, "severity": severity}, reason=reason)
     return history(session, code)
