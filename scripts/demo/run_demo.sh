@@ -11,6 +11,9 @@ cd "$(dirname "$0")/../.."
 : "${VERIGLYPH_DATABASE_URL:?set VERIGLYPH_DATABASE_URL}"
 export VERIGLYPH_JWT_KEY="${VERIGLYPH_JWT_KEY:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')}"
 export VERIGLYPH_SIGNING_KEY="${VERIGLYPH_SIGNING_KEY:-$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')}"
+if [ -z "${VERIGLYPH_SIGNING_PRIVATE_KEY:-}" ]; then
+  eval "export $(cd backend && python3 -m app.cli gen-signing-key | grep PRIVATE)"      # a fresh Ed25519 key for this run
+fi
 DEMO_PASSWORD="${VERIGLYPH_DEMO_PASSWORD:-veriglyph-demo-2026}"
 
 cd backend

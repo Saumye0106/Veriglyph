@@ -126,3 +126,24 @@ def test_release_packages_cannot_be_edited_or_deleted(client, approved, as_role,
                 s.execute(sa.text(stmt))
             s.rollback()
     assert json.dumps(rid)
+
+
+def test_release_signed_with_ed25519_verifies_and_a_wrong_public_key_does_not(settings, engine, approved, as_role):
+    from app.services import signing
+    private, public = signing.generate_keypair()
+    _, wrong_public = signing.generate_keypair()
+
+    def app_with(**keys):
+        return TestClient(create_app(dataclasses.replace(settings, signing_key="", **keys),
+                                     make_session_factory(engine)), raise_server_exceptions=False)
+    with app_with(signing_private_key=private) as c:
+        r = c.post(f"{API}/reviews/{approved['review']}/release", headers=as_role("regulatory", 1))
+        assert r.status_code == 201
+        rid = r.json()["id"]
+        assert c.get(f"{API}/releases/{rid}", headers=as_role("auditor")).json()["manifest"]["signature"]["alg"] == "Ed25519"
+        assert c.get(f"{API}/releases/{rid}/verify", headers=as_role("auditor")).json()["valid"] is True
+    with app_with(signing_public_key=public) as c:           # a verifier that holds no signing power
+        assert c.get(f"{API}/releases/{rid}/verify", headers=as_role("auditor")).json()["valid"] is True
+    with app_with(signing_public_key=wrong_public) as c:
+        v = c.get(f"{API}/releases/{rid}/verify", headers=as_role("auditor")).json()
+        assert v["hash_ok"] is True and v["signature_ok"] is False and v["valid"] is False
