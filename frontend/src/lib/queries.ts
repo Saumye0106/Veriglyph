@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient, useInfiniteQuery } from "@tanstack/react-query";
 import { api } from "../api/client";
-import type { Activity, Checklist, Trace, WorkQueue, Fix, AuditEvent, Change, DraftSummary, ImpactPage, ItemDetail, LabelField, Page, Progress, ReleasePackage, ReleaseSummary, ReleaseVerify, Review, ReviewBrief, Verify } from "../api/types";
+import type { RuleHistory, RuleProposal, RuleSummary, Activity, Checklist, Trace, WorkQueue, Fix, AuditEvent, Change, DraftSummary, ImpactPage, ItemDetail, LabelField, Page, Progress, ReleasePackage, ReleaseSummary, ReleaseVerify, Review, ReviewBrief, Verify } from "../api/types";
 
 export const useChanges = (status?: string) =>
   useInfiniteQuery({
@@ -86,3 +86,8 @@ export const useChecklist = (versionId: string | undefined) =>
   useQuery({ queryKey: ["checklist", versionId], enabled: !!versionId, queryFn: () => api<Checklist>(`/label-versions/${versionId}/checklist`) });
 export const useTrace = (versionId: string) =>
   useQuery({ queryKey: ["trace", versionId], enabled: !!versionId, queryFn: () => api<Trace>(`/label-versions/${versionId}/trace`) });
+
+export const useRules = () => useQuery({ queryKey: ["rules"], queryFn: () => api<RuleSummary[]>("/rules") });
+export const useRuleHistory = (code: string | null) =>
+  useQuery({ queryKey: ["rule", code], enabled: !!code, queryFn: () => api<RuleHistory>(`/rules/${encodeURIComponent(code ?? "")}`) });
+export const useProposals = () => useQuery({ queryKey: ["rule-proposals"], queryFn: () => api<RuleProposal[]>("/rules/proposals") });
