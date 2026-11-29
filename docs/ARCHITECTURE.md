@@ -269,3 +269,7 @@ Posting a rule version that lowers the severity (critical > major > minor > info
 ## Release signatures (Ed25519)
 
 `services/signing.py` signs the manifest hash. With `VERIGLYPH_SIGNING_PRIVATE_KEY` set, new releases get an Ed25519 signature and the manifest records a `key_id`; anyone with `VERIGLYPH_SIGNING_PUBLIC_KEY` can verify without being able to forge one. Without it, the shared-key HMAC is used as before, and packages already signed that way keep verifying while `VERIGLYPH_SIGNING_KEY` is set. Generate a pair with `python -m app.cli gen-signing-key`. The app starts if either kind of key is configured. The key must be kept secret and backed up: losing the private key means old packages can still be verified but no new ones signed with the same identity. The demo script generates a fresh pair on each run.
+
+## Rules page
+
+`/rules` lists every rule with the severity in force and its versions, and lets an administrator or regulatory user add a version. A version that lowers the severity is sent as a proposal; the page shows pending proposals, and a different administrator or regulatory user approves or rejects them with the usual password re-entry. A proposer sees their own proposal but no buttons. The severity field starts at what is in force, so saving without touching it never weakens a rule by accident.

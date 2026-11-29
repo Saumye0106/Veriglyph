@@ -8,6 +8,7 @@ import { TracePage } from "./pages/Trace";
 import { ChangeDetail } from "./pages/ChangeDetail";
 import { ReviewPage } from "./pages/Review";
 import { ReleasePage } from "./pages/Release";
+import { RulesPage } from "./pages/Rules";
 import { AuditPage } from "./pages/Audit";
 import { Skeleton } from "./components/ui";
 
@@ -30,6 +31,7 @@ export function App() {
         <Route path="reviews/:id" element={<ReviewPage />} />
         <Route path="releases/:id" element={<ReleasePage />} />
         <Route path="versions/:id/trace" element={<TracePage />} />
+        <Route path="rules" element={<RulesPage />} />
         <Route path="audit" element={<AuditPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
