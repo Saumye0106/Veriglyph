@@ -13,6 +13,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from app.core.errors import Conflict, NotFound, PermissionDenied, ValidationFailed
+from app.db.lookup import get_required
 from app.db.models import Rule, RuleChangeProposal, RuleVersion
 from app.services import audit, rulebase
 
@@ -74,8 +75,11 @@ def _check(severity: str, effective_from: datetime) -> None:
 
 
 def _latest(session: Session, rule: Rule) -> RuleVersion:
-    return session.scalars(sa.select(RuleVersion).where(RuleVersion.rule_id == rule.id)
-                           .order_by(RuleVersion.version_no.desc())).first()
+    latest = session.scalars(sa.select(RuleVersion).where(RuleVersion.rule_id == rule.id)
+                             .order_by(RuleVersion.version_no.desc())).first()
+    if latest is None:
+        raise NotFound("this rule has no versions")
+    return latest
 
 
 def _weakens(latest: RuleVersion, severity: str) -> bool:
@@ -185,7 +189,7 @@ def decide_proposal(session: Session, proposal_id: uuid.UUID, actor_id: uuid.UUI
         raise PermissionDenied("a proposal needs a second person: you cannot decide your own")
     if outcome == "rejected" and not comment:
         raise ValidationFailed("a rejection needs a comment")
-    rule = session.get(Rule, p.rule_id)
+    rule = get_required(session, Rule, p.rule_id)
     result: dict[str, Any] = {}
     if outcome == "approved":
         d = p.payload

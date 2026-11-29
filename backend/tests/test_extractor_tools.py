@@ -1,4 +1,9 @@
-import json, pathlib, shutil, subprocess, sys
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MOCK = ROOT / "tests/fixtures/gudid_mechanics_mock.xml"      # invented structure, tests mechanics only
 S = ROOT / "scripts/data"
@@ -60,7 +65,8 @@ def test_realshape_gudid_header_skipped_and_codes_aggregated(tmp_path):
 
 def test_gudid_output_drives_codes_and_latex_share(tmp_path):
     g = tmp_path / "g.json"; run("load_gudid.py", REAL, g)
-    import shutil, subprocess
+    import shutil
+    import subprocess
     (tmp_path / "data/rules").mkdir(parents=True)
     shutil.copy(ROOT / "data/rules/symbols.yaml", tmp_path / "data/rules/symbols.yaml")
     subprocess.run([sys.executable, "-I", str(S / "generate_large.py"), str(tmp_path), "--families", "9", "--gudid", str(g)],

@@ -1,5 +1,7 @@
 import datetime as dt
+
 from app.rules import hard_checks as h
+
 
 def test_gtin_known_answers():
     # externally published example numbers, not produced by our own generator

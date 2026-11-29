@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.agents import compliance
 from app.core.errors import Conflict, NotFound
+from app.db.lookup import get_required
 from app.db.models import (
     AppUser,
     AuditEvent,
@@ -73,7 +74,7 @@ def checklist(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
     lv = session.get(LabelVersion, version_id)
     if lv is None:
         raise NotFound("label version not found")
-    label = session.get(Label, lv.label_id)
+    label = get_required(session, Label, lv.label_id)
     run = review.latest_check(session, lv.id)
     if run is None:
         return {"version_id": version_id, "check_run_id": None, "items": []}
@@ -109,7 +110,7 @@ def checklist(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
             "finding_ids": [f.id for f in fs],
             "detail": fs[0].message if fs else (skipped.found if skipped else None)})
     order = {"found": 0, "not_run": 1, "passed": 2}
-    items.sort(key=lambda i: (order[i["status"]], i["title"]))
+    items.sort(key=lambda i: (order[str(i["status"])], str(i["title"])))
     return {"version_id": version_id, "check_run_id": run.id, "items": items,
             "passed": sum(i["status"] == "passed" for i in items),
             "found": sum(i["status"] == "found" for i in items),
@@ -154,7 +155,7 @@ def fix_blocked(session: Session, change_id: uuid.UUID, author_id: uuid.UUID, li
         if attempted >= limit:
             break
         processed += 1
-        base = session.get(LabelVersion, vid)
+        base = get_required(session, LabelVersion, vid)
         edits = fixes.edits_for(session, vid, [f.finding_id for f in fixes.propose(session, vid)
                                                if f.action != "manual"])
         if not edits:
@@ -221,14 +222,14 @@ def queue(session: Session, user: AppUser) -> dict[str, Any]:
             .where(ReviewRequest.status.in_(review.OPEN_STATUSES), ReviewItem.status == "pending",
                    LabelVersion.created_by != user.id)
             .group_by(ReviewRequest.id, ReviewRequest.change_event_id).order_by(ReviewRequest.id)).all()
-        tasks += [_entry(session.get(ChangeEvent, change_id), "decide", n, review_id=req_id)
+        tasks += [_entry(get_required(session, ChangeEvent, change_id), "decide", n, review_id=req_id)
                   for req_id, change_id, n in rows]
     if role in ("regulatory", "admin"):
         rows = session.execute(sa.text(
             "SELECT r.id, r.change_event_id, count(i.id) AS n FROM review_request r "
             "JOIN review_item i ON i.review_request_id = r.id AND i.status = 'approved' "
             "WHERE r.status = 'approved' GROUP BY r.id, r.change_event_id ORDER BY r.id")).all()
-        tasks += [_entry(session.get(ChangeEvent, change_id), "release", n, review_id=req_id)
+        tasks += [_entry(get_required(session, ChangeEvent, change_id), "release", n, review_id=req_id)
                   for req_id, change_id, n in rows]
     order = {"decide": 0, "release": 1, "fix_blocking": 2, "rework_rejected": 3, "prepare_drafts": 4, "run_impact": 5}
     tasks.sort(key=lambda t: order[t["kind"]])        # stable: within a kind the oldest stays first

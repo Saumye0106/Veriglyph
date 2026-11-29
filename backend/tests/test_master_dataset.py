@@ -1,4 +1,9 @@
-import json, pathlib, shutil, subprocess, sys
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

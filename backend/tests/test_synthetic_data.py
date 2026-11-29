@@ -3,11 +3,18 @@
 Tests may read ground_truth.json (it is the evaluation set); app code must not.
 Barcodes are decoded from the PNG files, not taken from the JSON.
 """
-import json, pathlib, subprocess, sys, shutil, tempfile
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+
 import numpy as np
 import yaml
 import zxingcpp
 from PIL import Image
+
 from app.rules.hard_checks import run_hard_checks
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

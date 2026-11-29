@@ -25,7 +25,10 @@ jobs:
       - run: pip install -r backend/requirements-dev.txt
       - name: lint
         working-directory: backend
-        run: ruff check app/core app/db app/services app/agents app/api app/main.py app/cli.py app/rules/catalog.py tests/db tests/api tests/test_audit_unit.py tests/test_hard_checks_missing_inputs.py
+        run: ruff check app tests
+      - name: type check
+        working-directory: backend
+        run: mypy app
       - name: generate the large synthetic set (the database tests score Agent 1 on it)
         run: python -I scripts/data/generate_large.py . --families 100 --seed 777 --events 1000 --recalls data/eval/recall_patterns.json
       - name: migrations, guards, audit chain, hard checks, evaluation
