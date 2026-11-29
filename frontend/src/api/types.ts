@@ -93,3 +93,18 @@ export interface Trace {
   elements: TraceElement[];
   completeness: { elements: number; with_source: number; ratio: number };
 }
+
+export interface RuleVersionInfo {
+  id: string; version_no: number; severity: string; effective_from: string; effective_to: string | null; in_force: boolean;
+  citation_doc: string | null; citation_clause: string | null;
+}
+export interface RuleSummary {
+  code: string; title: string; kind: string; check_type: string; versions: number; current: RuleVersionInfo | null;
+}
+export interface RuleHistory { code: string; title: string; versions: RuleVersionInfo[] }
+export interface RuleProposal {
+  id: string; code: string; status: "pending" | "approved" | "rejected"; reason: string; proposed_by: string;
+  proposed_at: string; severity: string; decided_by: string | null; decided_at: string | null; decision_comment: string | null;
+}
+/** A version, or a pending proposal when the new severity is lower than the one in force. */
+export type VersionResult = Partial<RuleVersionInfo> & { proposal_id?: string; status?: string };

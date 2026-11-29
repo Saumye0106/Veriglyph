@@ -266,3 +266,7 @@ Posting a rule version that lowers the severity (critical > major > minor > info
 ## Soft checks and the judge
 
 `services/soft_checks.py` runs wording checks after the hard ones. For each text element it retrieves the closest rule passages (`passages.search`), drops any that are not close enough (`passages.supported`), and asks a judge, a callable `(text, passage) -> Verdict`, whether the text breaks that passage. A violation becomes a `soft` finding that cites the passage. Soft findings are advisory: severity is capped at `minor` so they never block a review, because there is no waiver path yet for a judge's false alarm. `compliance.run(..., judge=None)` runs no soft checks, which is the default; no judge ships yet, since that needs an LLM key. Soft rule versions in force are part of the rule-base hash, so adding one makes earlier checks show as out of date.
+
+## Rules page
+
+`/rules` lists every rule with the severity in force and its versions, and lets an administrator or regulatory user add a version. A version that lowers the severity is sent as a proposal; the page shows pending proposals, and a different administrator or regulatory user approves or rejects them with the usual password re-entry. A proposer sees their own proposal but no buttons. The severity field starts at what is in force, so saving without touching it never weakens a rule by accident.

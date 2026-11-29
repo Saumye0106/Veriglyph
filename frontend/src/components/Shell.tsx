@@ -43,6 +43,7 @@ export function Shell() {
         <nav className="nav" aria-label="Main">
           <NavLink to="/" end>Your work</NavLink>
           <NavLink to="/changes">Changes</NavLink>
+          <NavLink to="/rules">Rules</NavLink>
           <NavLink to="/audit">Audit trail</NavLink>
         </nav>
         <div className="grow" />
