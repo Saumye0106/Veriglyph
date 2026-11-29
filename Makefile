@@ -34,5 +34,5 @@ test-frontend:
 test: test-backend test-frontend
 
 lint:
-	cd backend && ruff check app/core app/db app/services app/agents app/api app/main.py app/cli.py tests/db tests/api
+	cd backend && ruff check app tests && mypy app
 	cd frontend && npm run typecheck

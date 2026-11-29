@@ -102,12 +102,16 @@ Working:
 - the rule base through the API: new versions inherit what they leave out, and lowering a severity needs a second
   person's approval
 - login lockout with an admin unlock, and throttling of guesses at unknown emails
+- a Rules page for the rule base, with versions and second-person approval of weaker rules
+- soft (wording) checks behind a pluggable judge, off until a judge is configured
 - an evaluation harness that scores impact analysis and the hard checks (`docs/EVALUATION.md`)
 
-Not built yet: the soft checks (an LLM pass for wording problems the hard rules cannot catch), reading labels from
-PDF files, refresh tokens, finding waivers, relinking after text edits, and runs on real GUDID files. The release
-signature is an HMAC with a shared key; it reveals tampering but is not a qualified electronic signature. The
-evaluation scores use seeded synthetic defects, so they show the checks work, not how they would do on real labels.
+Not built yet: a real judge for the soft checks (an LLM pass for wording problems the hard rules cannot catch), reading
+labels from PDF files, the market-addition change type, refresh tokens, finding waivers, relinking after text edits,
+and runs on real GUDID files. Release packages are signed with Ed25519 when a private key is set (otherwise a
+shared-key HMAC); either reveals tampering, neither is a qualified electronic signature. The evaluation scores use
+seeded synthetic defects plus a hand-written messy-case test, so they show the checks work, not how they would do on
+real labels.
 See [docs/SECURITY.md](docs/SECURITY.md) and [docs/CODE_REVIEW.md](docs/CODE_REVIEW.md) for the known gaps.
 
 ## Team
