@@ -28,3 +28,30 @@ nothing to the database. Raw output: `data/eval/results.json`. Seed 777, 5,000 c
 - **No manual baseline was measured**, so "10x faster" is unproven. The system side is 25 ms per event; the spreadsheet
   baseline needs a person to time the same events.
 - **Soft checks are not built**, so nothing here covers meaning-level defects such as a claim that wording changes.
+
+## Messy-case test (added November 2026)
+
+The 100% above is measured on defects this project's generator made to match its checks, so it cannot show a check that
+is too strict or too narrow. `backend/tests/test_hard_checks_messy.py` is a separate check: 34 cases written from how
+labels are really typed and extracted (storage as "2 °C – 8 °C" or "2 to 8", wording with non-breaking spaces or PDF
+line breaks, a latex disclosure that is correct, full-width digits, leap days and "day 00" dates). Each case states what
+a careful reviewer would conclude, whether the label is fine or which rule should fire.
+
+On the first run **12 of 33 cases failed**, so the earlier 0% false-alarm figure was too good. Findings, now fixed:
+
+- A label that correctly says "Contains natural rubber latex" was flagged as contradicting the master. Only wording that
+  claims the device is latex-free is flagged now.
+- Wording that differed only by trailing, doubled, non-breaking or line-break whitespace was flagged as stale text.
+  Whitespace is ignored; a different word or capital letter still counts as a different approved text.
+- Storage written with degree signs, en dashes, "to" or plus signs could not be read, so the check did not run.
+- A GTIN typed with full-width digits passed the check-digit test.
+
+The cases are hand-written, so they show the checks handle those forms, not that no others exist. Fahrenheit storage is
+still reported as "check not run" rather than converted.
+
+## Not modelled: market addition
+
+PRD FR-2 lists adding a market as a change category. It is not built, on purpose: the impact list is a list of existing
+labels, and a new market needs labels that do not exist yet, so it needs a schema change (an impact item without a label,
+a "create label" step in the drafts, and a release gate that knows about them). Doing it by pointing at a template
+label would make the engineer edit, and the release gate demand a review of, a label the change does not affect.

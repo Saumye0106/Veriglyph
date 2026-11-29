@@ -24,7 +24,7 @@ class Finding:
 # ---------------------------------------------------------------- GS1 helpers
 def gtin_check_ok(gtin: str) -> bool:
     """GS1 mod-10 check for GTIN-8/12/13/14 (digits only)."""
-    if not gtin.isdigit() or len(gtin) not in (8, 12, 13, 14):
+    if not (gtin.isascii() and gtin.isdigit()) or len(gtin) not in (8, 12, 13, 14):
         return False
     body, check = gtin[:-1], int(gtin[-1])
     total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(body)))
@@ -106,12 +106,28 @@ def check_required_symbols(symbols: list[str], required: list[str]):
     if missing:
         return Finding("missing_symbol", "symbols", ", ".join(required), f"missing: {', '.join(missing)}")
 
+def _squash(text: str) -> str:
+    """Whitespace only: a PDF or a paste adds trailing, doubled, non-breaking or line-break spaces. Case and
+    punctuation are left alone, because a different word or capital is a different approved text."""
+    return " ".join(text.split())
+
+
 def check_approved_text(text: str, approved: str, element: str = "text_single_use"):
-    if text != approved:
+    if _squash(text) != _squash(approved):
         return Finding("stale_approved_text", element, approved, text)
 
+_LATEX_FREE = re.compile(
+    r"\b(latex[\s-]*free|free\s+(?:of|from)\b.*latex|(?:not|never)\s+(?:made|manufactured)\s+with\b.*latex|"
+    r"(?:does\s+not|doesn't|do\s+not|without|no)\s+(?:contain\s+)?(?:\w+\s+){0,3}latex)", re.IGNORECASE)
+
+
+def claims_latex_free(claim: str) -> bool:
+    """True for wording that says the device has no latex. 'Contains natural rubber latex' is a correct disclosure."""
+    return bool(_LATEX_FREE.search(claim))
+
+
 def check_nrl_claim(claim: str | None, master_contains_nrl: bool):
-    if claim and master_contains_nrl:
+    if claim and master_contains_nrl and claims_latex_free(claim):
         return Finding("claim_contradicts_master", "text_nrl_claim", "no latex-free claim (master: contains NRL)",
                        claim)
 
