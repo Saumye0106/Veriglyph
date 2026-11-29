@@ -6,3 +6,7 @@ select = ["E", "F", "I", "UP", "B"]
 ignore = ["B008"]  # Depends(...) in defaults is the FastAPI idiom
 [lint.per-file-ignores]
 "tests/**" = ["E501", "E702", "E731", "B905"]
+# compact one-line style and short names in the data-shape tests; the lambda in test_large_dataset runs in its own iteration
+"tests/test_large_dataset.py" = ["E701", "E741", "B023"]
+"tests/test_master_dataset.py" = ["E741"]
+"tests/test_extractor_tools.py" = ["E741"]

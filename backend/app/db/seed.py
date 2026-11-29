@@ -40,7 +40,8 @@ def load(conninfo: str, folder: Path) -> dict[str, int]:
                     while chunk := fh.read(1 << 20):
                         copy.write(chunk)
                 cur.execute(f"SELECT count(*) FROM {table}")
-                counts[table] = cur.fetchone()[0]
+                row = cur.fetchone()
+                counts[table] = row[0] if row else 0
         conn.commit()
     return counts
 

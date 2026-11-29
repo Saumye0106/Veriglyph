@@ -12,6 +12,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from app.core.errors import NotFound
+from app.db.lookup import get_required
 from app.db.models import (
     ApprovedText,
     AppUser,
@@ -62,8 +63,8 @@ def trace(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
     lv = session.get(LabelVersion, version_id)
     if lv is None:
         raise NotFound("label version not found")
-    label = session.get(Label, lv.label_id)
-    author = session.get(AppUser, lv.created_by)
+    label = get_required(session, Label, lv.label_id)
+    author = get_required(session, AppUser, lv.created_by)
     elements = list(session.scalars(sa.select(LabelElement).where(LabelElement.label_version_id == lv.id)
                                     .order_by(LabelElement.position)))
     run = review.latest_check(session, lv.id)
@@ -72,7 +73,8 @@ def trace(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
         for f, rule in session.execute(
                 sa.select(Finding, Rule).join(RuleVersion, RuleVersion.id == Finding.rule_version_id)
                 .join(Rule, Rule.id == RuleVersion.rule_id).where(Finding.check_run_id == run.id)):
-            findings.setdefault(f.label_element_id, []).append(
+            if f.label_element_id is not None:
+                findings.setdefault(f.label_element_id, []).append(
                 {"rule": rule.code, "severity": f.severity, "message": f.message, "status": f.status})
     sources = _sources(session, [e.id for e in elements])
     change_id = (lv.content or {}).get("created_for_change")
@@ -81,7 +83,7 @@ def trace(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
     review_out = None
     if items:
         item = items[-1]
-        req = session.get(ReviewRequest, item.review_request_id)
+        req = get_required(session, ReviewRequest, item.review_request_id)
         change_id = change_id or str(req.change_event_id)
         decisions = session.execute(
             sa.select(Decision, AppUser).join(AppUser, AppUser.id == Decision.reviewer_id)
