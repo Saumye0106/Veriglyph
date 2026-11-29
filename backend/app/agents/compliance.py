@@ -30,12 +30,23 @@ from app.rules.hard_checks import Finding as RawFinding
 from app.rules.hard_checks import run_hard_checks
 from app.services import audit, rulebase, soft_checks
 
-_RANGE = re.compile(r"^\s*(-?\d+)\s*-\s*(-?\d+)\s*C?\s*$")
+_NUM = r"[+-]?\d+(?:\.\d+)?"
+_RANGE = re.compile(rf"^({_NUM})\s*C?\s*(?:-|to)\s*({_NUM})\s*C?$", re.IGNORECASE)
 
 
-def _parse_range(text: str) -> list[int] | None:
-    m = _RANGE.match(text)
-    return [int(m.group(1)), int(m.group(2))] if m else None
+def _num(text: str) -> int | float:
+    x = float(text)
+    return int(x) if x.is_integer() else x
+
+
+def _parse_range(text: str) -> list[int | float] | None:
+    """A Celsius range as [low, high], or None when it cannot be read (including Fahrenheit: not converted).
+
+    Reads '2-8 C', '2 °C – 8 °C', '2 to 8 °C', '+2 to +8' and '-25 to -15'."""
+    t = re.sub(r"[\u2010-\u2015\u2212]", "-", text)           # hyphen, en dash, em dash, minus sign
+    t = re.sub(r"[\u00b0\u00ba\u02da]", "", t).strip()        # degree signs
+    m = _RANGE.match(t)
+    return [_num(m.group(1)), _num(m.group(2))] if m else None
 
 
 def label_dict(label: Label, elements: list[LabelElement]) -> tuple[dict, dict[str, uuid.UUID]]:
