@@ -2,13 +2,12 @@
 
 A release is allowed only when every impacted label has an approved, current, clean version in the review request.
 The manifest lists exactly what was approved (versions, content hashes, decisions, rule-base hashes). Its SHA-256 is
-stored as content_hash and signed with HMAC-SHA256. That is a demo signature: it shows tampering, it is not a
-qualified electronic signature (docs/SECURITY.md).
+stored as content_hash and signed by services/signing.py (Ed25519, or HMAC-SHA256 with a shared key). Either shows
+tampering; neither is a qualified electronic signature (docs/SECURITY.md).
 """
 from __future__ import annotations
 
 import hashlib
-import hmac
 import uuid
 from datetime import UTC, datetime
 from typing import Any
@@ -29,13 +28,7 @@ from app.db.models import (
     ReviewItem,
     ReviewRequest,
 )
-from app.services import audit, review, rulebase
-
-MIN_KEY = 32
-
-
-def _sign(key: str, content_hash: str) -> str:
-    return hmac.new(key.encode(), content_hash.encode(), hashlib.sha256).hexdigest()
+from app.services import audit, review, rulebase, signing
 
 
 def _hash(manifest: dict[str, Any]) -> str:
@@ -78,8 +71,9 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
     existing = session.scalars(sa.select(ReleasePackage).where(ReleasePackage.review_request_id == req.id)).first()
     if existing:
         return existing, False
-    if len(settings.signing_key) < MIN_KEY:
-        raise NotConfigured("VERIGLYPH_SIGNING_KEY is not set (at least 32 characters); releasing is disabled")
+    if not signing.can_sign(settings):
+        raise NotConfigured("no signing key is set (VERIGLYPH_SIGNING_PRIVATE_KEY or VERIGLYPH_SIGNING_KEY); "
+                            "releasing is disabled")
     items = list(session.scalars(sa.select(ReviewItem).where(
         ReviewItem.review_request_id == req.id, ReviewItem.status != "superseded").order_by(ReviewItem.id)))
     problems = _problems(session, req, items)
@@ -105,7 +99,7 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
         "released_at": audit.iso_utc(released_at), "released_by": str(releaser.id),
         "reauth_at": audit.iso_utc(reauth_at) if reauth_at else None, "items": rows}
     content_hash = _hash(manifest)
-    manifest["signature"] = {"alg": "HMAC-SHA256", "value": _sign(settings.signing_key, content_hash)}
+    manifest["signature"] = signing.sign(settings, content_hash)
 
     package_id = uuid.uuid4()         # known up front: release packages are append-only, so no update after insert
     pkg = ReleasePackage(id=package_id, review_request_id=req.id, manifest=manifest,
@@ -128,11 +122,10 @@ def verify(session: Session, settings: Settings, release_id: uuid.UUID) -> dict[
     if pkg is None:
         raise NotFound("release not found")
     manifest = dict(pkg.manifest)
-    signature = manifest.pop("signature", {}).get("value", "")
+    block = manifest.pop("signature", {})
     recomputed = _hash(manifest)
     hash_ok = recomputed == pkg.content_hash
-    signature_ok = bool(settings.signing_key) and hmac.compare_digest(
-        signature, _sign(settings.signing_key, pkg.content_hash))
+    signature_ok = signing.check(settings, pkg.content_hash, block)
     ids = [uuid.UUID(r["decision_id"]) for r in manifest.get("items", [])]
     found = session.scalar(sa.select(sa.func.count()).select_from(Decision).where(
         Decision.id.in_(ids), Decision.outcome == "approved")) or 0

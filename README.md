@@ -7,8 +7,8 @@ languages and packaging levels. Veriglyph finds every label the change touches, 
 cited rules, puts a named reviewer between the checks and release, and writes every step into a hash-chained audit
 log. Nothing is released without a signed human approval.
 
-Built for Tata Elxsi TELIPORT Season 4, Case Study 4: end-to-end medical device labeling automation management. All
-data in this repository is synthetic.
+It started as an entry for Tata Elxsi TELIPORT Season 4, Case Study 4 (end-to-end medical device labeling
+automation management) and is now developed as a project of its own. All data in this repository is synthetic.
 
 ## How it works
 
@@ -49,7 +49,14 @@ anyone changing the code, human or AI, are in [AGENTS.md](AGENTS.md).
 
 ## Run the demo
 
-You need Docker, Python 3.12 and Node 22.
+You need Docker, Python 3.12 and Node 22. With `make`, it is two commands:
+
+```bash
+make setup     # Postgres, dependencies, synthetic data
+make demo      # migrate, seed, start the API and the UI
+```
+
+The same steps by hand:
 
 ```bash
 docker compose -f infra/docker-compose.yml up -d
@@ -75,7 +82,7 @@ the regulatory user to release and verify.
 ```bash
 cd backend
 export VERIGLYPH_TEST_ADMIN_URL=postgresql+psycopg://veriglyph:veriglyph@127.0.0.1:5432/postgres
-python -m pytest -q          # needs the large synthetic set from the step above
+python -m pytest -q          # needs the large synthetic set from the step above (or run `make test`)
 
 cd ../frontend
 npm run typecheck && npm test && npm run build
@@ -86,13 +93,26 @@ and check that the append-only and separation-of-duties guards hold.
 
 ## Status
 
-Working: change intake, impact analysis, bulk drafts, the ten hard checks, the fix path, the review and signing
-flow, release with verification, the audit chain, and the reviewer UI.
+Working:
 
-Not built yet: the soft checks (an LLM pass for wording problems the hard rules cannot catch), refresh tokens, finding
-waivers, relinking after text edits, and runs on real GUDID files. The release signature is an HMAC that reveals
-tampering; it is a demo signature, not a qualified electronic signature. See [docs/SECURITY.md](docs/SECURITY.md) and
-[docs/CODE_REVIEW.md](docs/CODE_REVIEW.md) for the known gaps.
+- change intake and impact analysis, with a "Your work" queue per role and a view of what each agent did
+- bulk drafts, the ten hard checks, the fix path and bulk fix
+- review and signing, release with verification, and the hash-chained audit log
+- a per-label trace and a JSON/PDF export that carries the audit events
+- the rule base through the API: new versions inherit what they leave out, and lowering a severity needs a second
+  person's approval
+- login lockout with an admin unlock, and throttling of guesses at unknown emails
+- a Rules page for the rule base, with versions and second-person approval of weaker rules
+- soft (wording) checks behind a pluggable judge, off until a judge is configured
+- an evaluation harness that scores impact analysis and the hard checks (`docs/EVALUATION.md`)
+
+Not built yet: a real judge for the soft checks (an LLM pass for wording problems the hard rules cannot catch), reading
+labels from PDF files, the market-addition change type, refresh tokens, finding waivers, relinking after text edits,
+and runs on real GUDID files. Release packages are signed with Ed25519 when a private key is set (otherwise a
+shared-key HMAC); either reveals tampering, neither is a qualified electronic signature. The evaluation scores use
+seeded synthetic defects plus a hand-written messy-case test, so they show the checks work, not how they would do on
+real labels.
+See [docs/SECURITY.md](docs/SECURITY.md) and [docs/CODE_REVIEW.md](docs/CODE_REVIEW.md) for the known gaps.
 
 ## Team
 

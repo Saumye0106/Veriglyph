@@ -21,3 +21,12 @@ def test_missing_or_short_signing_key_fails_at_startup(monkeypatch, signing):
     env(monkeypatch, signing=signing)
     with pytest.raises(RuntimeError, match="SIGNING_KEY"):
         Settings.from_env()
+
+
+def test_a_private_key_alone_is_enough_to_start(monkeypatch):
+    from app.services import signing
+    private, _ = signing.generate_keypair()
+    env(monkeypatch, signing="")
+    monkeypatch.setenv("VERIGLYPH_SIGNING_PRIVATE_KEY", private)
+    s = Settings.from_env()
+    assert s.signing_private_key == private and s.signing_key == ""
