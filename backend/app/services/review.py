@@ -9,6 +9,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from app.core.errors import Conflict, NotFound, PermissionDenied, ValidationFailed
+from app.db.lookup import get_required
 from app.db.models import (
     AppUser,
     ChangeEvent,
@@ -167,12 +168,12 @@ def decide(session: Session, request_id: uuid.UUID, item_id: uuid.UUID, reviewer
     item = _item(session, request_id, item_id, lock=True)   # two signers at once: the second waits, then sees "decided"
     if req.status not in OPEN_STATUSES or item.status != "pending":
         raise Conflict(f"item is {item.status} in a {req.status} request; it cannot be decided")
-    lv = session.get(LabelVersion, item.label_version_id)
+    lv = get_required(session, LabelVersion, item.label_version_id)
     if lv.created_by == reviewer.id:
         raise PermissionDenied("the author of a label version cannot decide on it")
     if outcome == "approved":
         run = latest_check(session, lv.id)
-        label = session.get(Label, lv.label_id)
+        label = get_required(session, Label, lv.label_id)
         if run is None or not check_is_current(session, run, label.market_code):
             raise Conflict("the rule base changed since the last check; run the check again before approving")
         if blocking_findings(session, run):
@@ -215,15 +216,15 @@ def diff(session: Session, lv: LabelVersion) -> dict[str, Any]:
            if k not in after]
         + [{"element_key": k, "change": "changed", "before": before[k], "after": v} for k, v in after.items()
            if k in before and before[k] != v])
-    changes.sort(key=lambda c: c["element_key"])
+    changes.sort(key=lambda c: c["element_key"] or "")
     return {"baseline_version_id": base.id if base else None, "changes": changes}
 
 
 def item_detail(session: Session, request_id: uuid.UUID, item_id: uuid.UUID) -> dict[str, Any]:
     req = _request(session, request_id)
     item = _item(session, request_id, item_id)
-    lv = session.get(LabelVersion, item.label_version_id)
-    label = session.get(Label, lv.label_id)
+    lv = get_required(session, LabelVersion, item.label_version_id)
+    label = get_required(session, Label, lv.label_id)
     run = latest_check(session, lv.id)
     findings: list[dict[str, Any]] = []
     if run:

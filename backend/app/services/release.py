@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.errors import Conflict, NotConfigured, NotFound
+from app.db.lookup import get_required
 from app.db.models import (
     AppUser,
     Decision,
@@ -38,15 +39,15 @@ def _problems(session: Session, req: ReviewRequest, items: list[ReviewItem]) -> 
     out: list[str] = []
     if req.status != "approved":
         out.append(f"the review request is {req.status}, not approved")
-    covered = {session.get(LabelVersion, i.label_version_id).label_id for i in items}
+    covered = {get_required(session, LabelVersion, i.label_version_id).label_id for i in items}
     impacted = set(session.scalars(sa.select(ImpactItem.label_id).where(
         ImpactItem.change_event_id == req.change_event_id, ImpactItem.accepted.is_not(False))))
     if impacted - covered:
         out.append(f"{len(impacted - covered)} impacted label(s) have no review item")
     current: dict[str, str] = {}      # rule-base hash per market: the same for every label of that market
     for item in items:
-        lv = session.get(LabelVersion, item.label_version_id)
-        label = session.get(Label, lv.label_id)
+        lv = get_required(session, LabelVersion, item.label_version_id)
+        label = get_required(session, Label, lv.label_id)
         latest = review.latest_decision(session, item.id)
         if item.status != "approved" or latest is None or latest.outcome != "approved" or lv.state != "approved":
             out.append(f"label version {lv.id} is not approved")
@@ -83,9 +84,11 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
     released_at = datetime.now(UTC)
     rows = []
     for item in items:
-        lv = session.get(LabelVersion, item.label_version_id)
+        lv = get_required(session, LabelVersion, item.label_version_id)
         decision = review.latest_decision(session, item.id)
         run = review.latest_check(session, lv.id)
+        if decision is None or run is None:        # _problems already refused these; this only narrows the type
+            raise Conflict(f"label version {lv.id} lost its decision or check during release")
         rows.append({"label_id": str(lv.label_id), "label_version_id": str(lv.id), "version_no": lv.version_no,
                      "content_hash": lv.file_hash, "decision_id": str(decision.id),
                      "reviewer_id": str(decision.reviewer_id), "signed_at": audit.iso_utc(decision.reauth_at),
@@ -105,7 +108,7 @@ def release(session: Session, settings: Settings, request_id: uuid.UUID, release
     session.add(pkg)
     session.flush()          # the database gate runs here and refuses if anything above was missed
     for item in items:
-        session.get(LabelVersion, item.label_version_id).state = "released"
+        get_required(session, LabelVersion, item.label_version_id).state = "released"
     req.status = "released"
     audit.append(session, actor_type="user", actor_id=releaser.id, action="release.created",
                  object_type="release_package", object_id=pkg.id,
@@ -127,7 +130,7 @@ def verify(session: Session, settings: Settings, release_id: uuid.UUID) -> dict[
     found = session.scalar(sa.select(sa.func.count()).select_from(Decision).where(
         Decision.id.in_(ids), Decision.outcome == "approved")) or 0
     versions_ok = all(
-        session.get(LabelVersion, uuid.UUID(r["label_version_id"])).file_hash == r["content_hash"]
+        get_required(session, LabelVersion, uuid.UUID(r["label_version_id"])).file_hash == r["content_hash"]
         for r in manifest.get("items", []))
     return {"valid": hash_ok and signature_ok and found == len(ids) and versions_ok, "hash_ok": hash_ok,
             "signature_ok": signature_ok, "decisions_ok": found == len(ids), "versions_ok": versions_ok}

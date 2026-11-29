@@ -13,6 +13,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from app.core.errors import NotFound
+from app.db.lookup import get_required
 from app.db.models import (
     ApprovedText,
     CheckRun,
@@ -105,8 +106,8 @@ def run(session: Session, label_version_id: uuid.UUID, actor_id: uuid.UUID | Non
     lv = session.get(LabelVersion, label_version_id)
     if lv is None:
         raise NotFound("label version not found")
-    label = session.get(Label, lv.label_id)
-    variant = session.get(Variant, label.variant_id)
+    label = get_required(session, Label, lv.label_id)
+    variant = get_required(session, Variant, label.variant_id)
     elements = list(session.scalars(sa.select(LabelElement).where(LabelElement.label_version_id == lv.id)
                                     .order_by(LabelElement.position)))
     now = datetime.now(UTC)

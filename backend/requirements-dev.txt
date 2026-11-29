@@ -17,3 +17,4 @@ pyjwt>=2.8
 cryptography>=43
 argon2-cffi>=23.1
 reportlab>=4.0
+mypy>=1.10

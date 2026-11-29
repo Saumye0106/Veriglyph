@@ -1,7 +1,14 @@
 """Evaluates the large dataset using ONLY the database-shaped CSV tables (what the app would load).
 Tests may read the answer keys; app code must not."""
-import csv, json, pathlib, re, subprocess, sys
+import csv
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
 import pytest
+
 from app.rules.hard_checks import run_hard_checks
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

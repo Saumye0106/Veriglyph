@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.agents import compliance
 from app.core.errors import NotFound
+from app.db.lookup import get_required
 from app.db.models import Finding, Label, LabelElement, LabelVersion, Rule, RuleVersion, Variant
 from app.rules.hard_checks import _AI, gtin_check_ok, parse_gs1
 from app.services import review
@@ -33,6 +34,8 @@ class Fix:
     current: str | None = None   # what the element says now, so the screen can show before and after
 
     def edit(self) -> Edit | None:
+        if self.element_key is None:
+            return None
         if self.action == "set":
             return Edit(self.element_key, self.value or "")
         if self.action == "add":
@@ -57,8 +60,8 @@ def propose(session: Session, version_id: uuid.UUID) -> list[Fix]:
     run = review.latest_check(session, lv.id)
     if run is None:
         return []
-    label = session.get(Label, lv.label_id)
-    variant = session.get(Variant, label.variant_id)
+    label = get_required(session, Label, lv.label_id)
+    variant = get_required(session, Variant, label.variant_id)
     elements = {e.element_key: e for e in session.scalars(sa.select(LabelElement).where(
         LabelElement.label_version_id == lv.id).order_by(LabelElement.position))}
     master = compliance.variant_dict(session, variant)

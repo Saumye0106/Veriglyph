@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import DB, DECIDE, OPEN, READ, Principal, require_roles, require_signature
 from app.api.schemas import DecisionIn, DecisionOut, ReplaceIn, ReviewBrief, ReviewIn, ReviewItemRow, ReviewOut
 from app.core.errors import NotFound
+from app.db.lookup import get_required
 from app.db.models import Label, LabelVersion, ReleasePackage, ReviewItem, ReviewRequest
 from app.services import review
 
@@ -64,7 +65,7 @@ def decide(request_id: uuid.UUID, item_id: uuid.UUID, body: DecisionIn,
     d = review.decide(session, request_id, item_id, principal.user, principal.claims.reauth_at, body.outcome,
                       body.comment, body.signature_meaning)
     return DecisionOut(id=d.id, outcome=d.outcome, review_item_id=d.review_item_id,
-                       request_status=session.get(ReviewRequest, request_id).status)
+                       request_status=get_required(session, ReviewRequest, request_id).status)
 
 
 def _counts(session: Session, request_id: uuid.UUID) -> dict[str, int]:

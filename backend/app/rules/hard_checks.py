@@ -139,7 +139,7 @@ def _not_run(check: str, why: str) -> Finding:
     """A check that cannot run is reported, never skipped silently: compliance is unknown, not fine."""
     return Finding("check_not_run", check, "check could run", why)
 
-def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols: list[str],
+def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols: list[str] | None,
                     decoded_barcode: str | None = None) -> list[Finding]:
     """Run every hard check on one label. `decoded_barcode` is the text read from the image.
 
@@ -158,7 +158,7 @@ def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols
 
     level = label.get("packaging_level")
     master_gtin = variant.get("gtin_by_level", {}).get(level, variant.get("gtin"))
-    gtin = parse_gs1(code).get("01", "") if code is not None else None
+    gtin = parse_gs1(code).get("01", "") if code is not None else ""      # unused when there is no barcode
     if need("gtin_check_digit", barcode=code):
         out.append(check_gtin_check_digit(gtin))
     if need("gtin_wrong_variant", barcode=code, master_gtin=master_gtin):
@@ -171,7 +171,7 @@ def run_hard_checks(label: dict, variant: dict, approved: dict, required_symbols
     if need("expiry_exceeds_shelf_life", barcode=code, shelf_life_months=variant.get("shelf_life_months")):
         out.append(check_shelf_life(code, variant["shelf_life_months"]))
     if need("missing_symbol", symbols=e.get("symbols"), required_symbols=required_symbols):
-        out.append(check_required_symbols(e["symbols"], required_symbols))
+        out.append(check_required_symbols(e["symbols"], required_symbols or []))
     wording = approved.get("single_use", {}).get(label.get("language"))
     if need("stale_approved_text", text_single_use=e.get("text_single_use"), approved_wording=wording):
         out.append(check_approved_text(e["text_single_use"], wording))
