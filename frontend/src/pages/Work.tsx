@@ -36,7 +36,7 @@ export function WorkPage() {
   const shown = all ? rest : rest.slice(0, 6);
   return (
     <div className="stack" style={{ gap: 20 }}>
-      <div className="pagehead" style={{ marginBottom: 0 }}>
+      <div className="pagehead hero" style={{ marginBottom: 0 }}>
         <div><h1>Your work</h1><p className="sub">{me ? `${ROLE_LABELS[me.role] ?? me.role}. ` : ""}What is waiting for you, most urgent first.</p></div>
       </div>
       {q.isLoading ? <Skeleton h={120} /> : q.isError ? <ErrorNote error={q.error} /> : tasks.length === 0 ? (
@@ -74,7 +74,7 @@ function TaskCard({ t, lead }: { t: Task; lead?: boolean }) {
         <div className="tasktitle">{d.title}</div>
         <div className="hint">{d.why}</div>
       </div>
-      <span className="btn primary small">{lead ? <CheckCheck size={14} aria-hidden /> : null}{d.cta}<ArrowRight size={14} aria-hidden /></span>
+      <span className={`btn small${lead ? " primary" : ""}`}>{lead ? <CheckCheck size={14} aria-hidden /> : null}{d.cta}<ArrowRight size={14} aria-hidden /></span>
     </Link>
   );
 }

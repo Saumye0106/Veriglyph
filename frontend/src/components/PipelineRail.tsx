@@ -29,7 +29,7 @@ export function PipelineRail({ change, progress }: { change: Change; progress?: 
   return (
     <ol className="rail" aria-label="Progress of this change">
       {steps.map((s, i) => (
-        <li key={s.name} className={s.state} aria-current={s.state === "active" ? "step" : undefined}>
+        <li key={s.name} style={{ ["--n" as string]: i }} className={s.state} aria-current={s.state === "active" ? "step" : undefined}>
           <span className="mark" aria-hidden>{s.state === "done" ? <Check size={14} /> : s.state === "blocked" ? <AlertTriangle size={14} /> : i + 1}</span>
           <div>
             <div className="name">{s.name}<span className="sr-only">, {s.state === "done" ? "done" : s.state === "blocked" ? "blocked" : s.state === "active" ? "in progress" : "not started"}</span></div>

@@ -18,55 +18,72 @@ Define once as CSS variables. Components use tokens only.
 
 ### Color
 
+The brand palette is four colors: Bold Blue `#1E466B`, Light Blue `#67BAF4`, Soft White `#FAFAFA` and Jet Black `#0D0D0D`. Light mode uses Bold Blue as the action color; dark mode swaps to Light Blue. Light Blue is never used for text on Soft White (2:1). The other tokens are cool-tinted neutrals derived from the four.
+
 | Token | Light | Dark | Use |
 |-------|-------|------|-----|
-| `--bg` | #FFFFFF | #0F1720 | Page |
-| `--bg-subtle` | #F5F7FA | #16212D | Panels |
-| `--surface` | #FFFFFF | #1B2837 | Cards |
-| `--border` | #D8DEE6 | #2C3B4D | Lines |
-| `--text` | #14202E | #E8EDF3 | Body |
-| `--text-muted` | #5A6878 | #9AA8B8 | Secondary |
-| `--primary` | #1F6FB5 | #5AA6E6 | Actions, links |
-| `--primary-contrast` | #FFFFFF | #0F1720 | Text on primary |
-| `--focus` | #F2A100 | #FFC24D | Focus ring |
+| `--bg` | #FAFAFA | #0D0D0D | Page |
+| `--bg-subtle` | #EEF1F5 | #141A21 | Panel headers, wells |
+| `--surface` | #FFFFFF | #101419 | Cards |
+| `--border` | #D6DCE3 | #25303B | Hairlines |
+| `--border-strong` | #8593A3 | #4F6378 | Controls, inputs |
+| `--text` | #0D0D0D | #FAFAFA | Body |
+| `--text-muted` | #4A5561 | #9FB0C0 | Secondary |
+| `--primary` | #1E466B | #67BAF4 | Actions, links, human decisions |
+| `--primary-contrast` | #FFFFFF | #0D0D0D | Text on primary |
+| `--focus` | #D94A00 | #FFA64D | Focus ring |
 
 ### Status colors
 
 | Token | Light | Dark | Meaning | Icon |
 |-------|-------|------|---------|------|
-| `--ok` | #1E7B4A | #4CC38A | Pass, approved | check-circle |
-| `--warn` | #A86500 | #F0B24A | Needs attention, minor | alert-triangle |
-| `--danger` | #B3261E | #FF8A80 | Blocking finding, rejected | x-octagon |
-| `--info` | #1F6FB5 | #5AA6E6 | Neutral information | info |
-| `--agent` | #6B4FBB | #B39DFF | Produced by an agent | sparkles |
-| `--human` | #0E6B6B | #4FD1D1 | Human decision | user-check |
+| `--ok` | #0A6E4F | #3FD6A0 | Pass, approved | check-circle |
+| `--warn` | #8E5300 | #F2B44D | Needs attention, minor | alert-triangle |
+| `--danger` | #C2123F | #FF7A93 | Blocking finding, rejected | x-octagon |
+| `--info` | #1E466B | #67BAF4 | Neutral information | info |
+| `--agent` | #0B6F85 | #4DD0E8 | Produced by an agent | sparkles |
+| `--human` | #1E466B | #8CC9F6 | Human decision | user-check |
 
-Diff colors: added `#E6F4EA` / removed `#FCE8E6` on light, with matching dark equivalents. Always add `+` and `−` markers.
+Diff colors are tinted green and rose (`--diff-add`, `--diff-del`). Always add `+` and `−` markers.
 
-All text and icon pairs meet WCAG 2.1 AA contrast (4.5:1 for text, 3:1 for large text and UI).
+All text and icon pairs meet WCAG 2.1 AA contrast. Measured on all three surfaces in both themes: body text 16:1 or more, muted text 6.7:1 or more, status colors 5.1:1 or more.
 
 ### Type
 
 | Token | Value |
 |-------|-------|
-| `--font-sans` | "Inter", system-ui, sans-serif |
-| `--font-mono` | "JetBrains Mono", ui-monospace, monospace (UDI, ids, diffs) |
+| `--font-display` | Unbounded Variable, weights 300 to 500 (headings, big numbers) |
+| `--font-sans` | Instrument Sans Variable (body, controls) |
+| `--font-mono` | JetBrains Mono (hashes, UDI, rule ids, diffs) |
 | Scale | 12, 14 (body), 16, 20, 24, 32 px |
 | Weights | 400, 500, 600 |
 | Line height | 1.5 body, 1.25 headings |
 
-Rule ids and UDI strings are always monospace.
+Fonts are bundled with `@fontsource`, so nothing loads from a third party. Rule ids and UDI strings are always monospace.
+
+### The proof vocabulary
+
+The interface borrows from print proofing, because a label is something that gets proofed and signed off.
+
+- **HashGlyph.** Every hash is drawn as a 5×5 mirrored mark next to its text (`components/HashGlyph.tsx`). The same hash always gives the same mark and a one-character change gives a different one, so a changed record is visible before anyone reads the hex. It is decorative (`aria-hidden`) because the hash text always sits beside it.
+- **Dashed means agent, solid means human.** Agent output has a dashed outline in `--agent`; a human decision has a solid one.
+- **Crop marks** on the "where this change lands" panel.
+- **Light and grain.** Blurred Light Blue and Bold Blue gradients sit on the login story panel and the top of the work page, with film grain over the whole app (`--grain`). Figures in the impact panel are bracketed, like `[ 30 ]`.
+- **Ink rail.** The pipeline rail fills with ink as stages complete.
 
 ### Space, radius, elevation
 
 - Spacing scale (px): 4, 8, 12, 16, 24, 32, 48. Base unit 4.
-- Radius: 4 (inputs, chips), 8 (cards), 999 (pills).
+- Radius: `--r` = 3 px everywhere. Squared corners read as a printed proof; pills are not used.
 - Elevation: border first, shadow only for popovers and dialogs.
 - Layout grid: 12 columns, max content width 1280, 16 px side gutter on mobile.
 
 ### Motion
-- 120 to 200 ms, ease-out. No motion on status changes beyond a fade.
-- Respect `prefers-reduced-motion`.
+- 120 to 200 ms, ease-out for interface feedback. No motion on status changes beyond a fade.
+- Three deliberate moments only: the login chain drawing itself, a glyph "stamping" in when a hash is new (chain head, sealed review), and hashes resolving left to right (`lib/scramble.ts`).
+- Smooth scrolling uses Lenis (`lib/smooth.ts`). It leaves dialogs, popovers, lists and tables to native scrolling.
+- Respect `prefers-reduced-motion`: Lenis, the scramble and all keyframes are off, and the final state shows immediately.
+- GSAP was considered and not added; CSS and the Web Animations API cover every effect above.
 
 ## 3. Core Components
 

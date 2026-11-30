@@ -99,7 +99,7 @@ export function ChangeDetail() {
       <PipelineRail change={c} progress={p} />
       {analyzed && <AgentStrip changeId={id} canFix={can(me?.role, "labeling_engineer")} refresh={refresh} />}
 
-      <section className="panel" aria-labelledby="field-h">
+      <section className="panel proof" aria-labelledby="field-h">
         <header><h2 id="field-h">Where this change lands</h2><span className="hint">All {field.data ? field.data.ids.length.toLocaleString() : "…"} labels, grouped by market</span></header>
         <div className="body">
           {analyzed && p && (

@@ -8,6 +8,7 @@ import { useAuth } from "../lib/auth";
 import { useToast } from "../lib/toast";
 import { post, useAct, useChange, useItem, useReview } from "../lib/queries";
 import { can, changeTitle, localTime, packagingLabel, plural } from "../lib/format";
+import { HashGlyph } from "../components/HashGlyph";
 import { Button, EmptyState, ErrorNote, Hash, Skeleton, StatusBadge } from "../components/ui";
 import { DiffView } from "../components/DiffView";
 import { FindingCard } from "../components/FindingCard";
@@ -154,7 +155,7 @@ export function ReviewPage() {
                 <div className="stack" style={{ padding: 14 }}>
                   {sealed ? (
                     <div className="seal" role="status">
-                      <div className="seal-mark"><Stamp size={18} aria-hidden /></div>
+                      <div className="seal-mark"><HashGlyph hash={sealed.hash} size={30} stamp /></div>
                       <div>
                         <strong>{sealed.outcome === "approved" ? "Approved and sealed" : "Rejected and sealed"}</strong>
                         <p className="sub">Audit entry #{sealed.number}</p>
