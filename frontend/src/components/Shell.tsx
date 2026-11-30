@@ -5,13 +5,13 @@ import { useAuth } from "../lib/auth";
 import { useChainHead } from "../lib/queries";
 import { useTheme } from "../lib/theme";
 import { ROLE_LABELS } from "../lib/format";
+import { useResolved } from "../lib/scramble";
+import { useSmoothScroll } from "../lib/smooth";
+import { HashGlyph } from "./HashGlyph";
 
+/** The mark is the product's own idea: a V drawn the way a hash is drawn (hash "9122" fills the cells of a V). */
 export function Logo({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round">
-      <rect x="4" y="11" width="13" height="10" rx="3" /><rect x="15" y="11" width="13" height="10" rx="3" />
-    </svg>
-  );
+  return <HashGlyph hash="9122" size={size} />;
 }
 
 function ChainHead() {
@@ -23,10 +23,11 @@ function ChainHead() {
     last.current = data?.hash ?? null;
   }, [data]);
   useEffect(() => { if (data) last.current = data.hash; }, [data]);
+  const short = useResolved(data ? data.hash.slice(0, 8) : "");
   return (
     <Link to="/audit" className={`chainhead${fresh ? " fresh" : ""}`} aria-label="Audit chain, open the audit trail">
-      <Link2 size={14} aria-hidden />
-      {data ? <>chain head <span className="hash">{data.hash.slice(0, 8)}</span> <span className="num">#{data.id}</span></> : "audit chain"}
+      {data ? <HashGlyph key={data.hash} hash={data.hash} size={16} stamp /> : <Link2 size={14} aria-hidden />}
+      {data ? <>chain head <span className="hash">{short}</span> <span className="num">#{data.id}</span></> : "audit chain"}
     </Link>
   );
 }
@@ -35,6 +36,7 @@ export function Shell() {
   const { me, logout } = useAuth();
   const { mode, next } = useTheme();
   const navigate = useNavigate();
+  useSmoothScroll();
   const ThemeIcon = mode === "dark" ? Moon : mode === "light" ? Sun : SunMoon;
   return (
     <div className="shell">

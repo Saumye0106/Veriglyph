@@ -5,6 +5,8 @@ import { useAuth } from "../lib/auth";
 import { Button } from "../components/ui";
 import { Logo } from "../components/Shell";
 import { ROLE_LABELS } from "../lib/format";
+import { HashGlyph } from "../components/HashGlyph";
+import { useResolved } from "../lib/scramble";
 
 const DEMO = import.meta.env.VITE_DEMO === "1";
 const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD ?? "";
@@ -17,6 +19,24 @@ const SAMPLE = [
   { n: 4820, what: "Check completed", detail: "No findings from 10 checks", hash: "e8a3f510" },
   { n: 4821, what: "Decision made", detail: "Reviewed and approved", hash: "a3f9c1d4" },
 ];
+
+const FULL = (h: string) => h.repeat(8);       // the sample hashes are short; the mark is drawn from a longer string
+
+function Entry({ s, i, prev }: { s: (typeof SAMPLE)[number]; i: number; prev?: string }) {
+  const hash = useResolved(s.hash, { delay: 500 + i * 420, ms: 700 });
+  return (
+    <li style={{ ["--step" as string]: i }}>
+      <HashGlyph hash={FULL(s.hash)} size={34} stamp delay={300 + i * 420} />
+      <div>
+        <div className="row" style={{ justifyContent: "space-between", gap: 12 }}>
+          <strong>{s.what}</strong><code className="hashchip">{hash}</code>
+        </div>
+        <div className="hint">{s.detail}</div>
+        {prev && <div className="prev mono">holds {prev}</div>}
+      </div>
+    </li>
+  );
+}
 
 export function Login() {
   const { me, login } = useAuth();
@@ -48,16 +68,7 @@ export function Login() {
           </p>
         </div>
         <ol className="sample" aria-label="Sample audit entries">
-          {SAMPLE.map((s, i) => (
-            <li key={s.n}>
-              <span className="node" aria-hidden />
-              <div className="row" style={{ justifyContent: "space-between" }}>
-                <strong>{s.what}</strong><code className="hashchip">{s.hash}</code>
-              </div>
-              <div className="hint">{s.detail}</div>
-              {i > 0 && <div className="prev mono">holds {SAMPLE[i - 1].hash}</div>}
-            </li>
-          ))}
+          {SAMPLE.map((s, i) => <Entry key={s.n} s={s} i={i} prev={i > 0 ? SAMPLE[i - 1].hash : undefined} />)}
         </ol>
       </section>
       <section className="login-form">

@@ -1,4 +1,5 @@
 import { type ButtonHTMLAttributes, type ReactNode, useState } from "react";
+import { HashGlyph } from "./HashGlyph";
 import { AlertTriangle, CheckCircle2, Circle, Copy, Info, Loader2, Sparkles, UserCheck, XOctagon, Check } from "lucide-react";
 
 type Tone = "ok" | "warn" | "danger" | "info" | "pending";
@@ -38,6 +39,7 @@ export function Hash({ value, n = 10, copy = true }: { value: string; n?: number
   const [done, setDone] = useState(false);
   return (
     <span className="row" style={{ gap: 4, display: "inline-flex" }}>
+      <HashGlyph hash={value} size={16} />
       <code className="hashchip" title={value}>{value.slice(0, n)}</code>
       {copy && (
         <button className="btn ghost small iconbtn" style={{ minHeight: 24, minWidth: 24 }} aria-label="Copy full hash"
