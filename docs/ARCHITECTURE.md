@@ -261,7 +261,7 @@ changes are `regulation_update`. `market_addition` has no event type because add
 
 ## Second approver for weaker rules
 
-Posting a rule version that lowers the severity (critical > major > minor > info) no longer creates it. It files a row in `rule_change_proposal` (migration 0006) and returns the proposal id. A different admin or regulatory user, with a recent password re-entry, approves or rejects it at `POST /rules/proposals/{id}/decision`; approval creates the version, rejection needs a comment. A database check stops the decider from being the proposer. Keeping or raising a severity still applies at once. The audit trail has `rule.change_proposed`, `rule.change_approved` and `rule.change_rejected`.
+Posting a rule version that makes the rule catch less no longer creates it: a lower severity (critical > major > minor > info), a required symbol dropped, or a market dropped. A start date more than a year ahead is refused, and a proposal approved late starts at the approval time, not at the date it was filed with. It files a row in `rule_change_proposal` (migration 0006) and returns the proposal id. A different admin or regulatory user, with a recent password re-entry, approves or rejects it at `POST /rules/proposals/{id}/decision`; approval creates the version, rejection needs a comment. A database check stops the decider from being the proposer. Keeping or raising a severity still applies at once. The audit trail has `rule.change_proposed`, `rule.change_approved` and `rule.change_rejected`.
 
 ## Soft checks and the judge
 
@@ -272,4 +272,4 @@ Posting a rule version that lowers the severity (critical > major > minor > info
 
 ## Rules page
 
-`/rules` lists every rule with the severity in force and its versions, and lets an administrator or regulatory user add a version. A version that lowers the severity is sent as a proposal; the page shows pending proposals, and a different administrator or regulatory user approves or rejects them with the usual password re-entry. A proposer sees their own proposal but no buttons. The severity field starts at what is in force, so saving without touching it never weakens a rule by accident.
+`/rules` lists every rule with the severity in force and its versions, and lets an administrator or regulatory user add a version. A version that lowers the severity (or drops a symbol or market) is sent as a proposal; the page shows pending proposals, and a different administrator or regulatory user approves or rejects them with the usual password re-entry. A proposer sees their own proposal but no buttons. The severity field starts at what is in force, so saving without touching it never weakens a rule by accident.

@@ -147,3 +147,10 @@ def test_release_signed_with_ed25519_verifies_and_a_wrong_public_key_does_not(se
     with app_with(signing_public_key=wrong_public) as c:
         v = c.get(f"{API}/releases/{rid}/verify", headers=as_role("auditor")).json()
         assert v["hash_ok"] is True and v["signature_ok"] is False and v["valid"] is False
+
+
+def test_a_released_version_cannot_be_checked_again(client, approved, as_role):
+    """A new check run would change the evidence shown next to a signed package."""
+    assert release(client, as_role, approved["review"]).status_code == 201
+    r = client.post(f"{API}/label-versions/{approved['version']}/check", headers=as_role("qa_reviewer"))
+    assert r.status_code == 409 and "released" in r.json()["error"]["message"]

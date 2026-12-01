@@ -32,6 +32,7 @@ def test_checklist_lists_every_rule_with_its_outcome(client, flow, as_role):  # 
     assert by["gtin_check_digit"]["status"] == "passed"
     assert c["found"] == 1 and c["passed"] == len(c["items"]) - 1 and c["items"][0]["status"] == "found"
     assert "check_not_run" not in by
+    assert c["current"] is True
     bare = client.post(f"{API}/labels/{flow['label']}/versions", json={"edits": []}, headers=as_role("labeling_engineer"))
     assert client.get(f"{API}/label-versions/{bare.json()['id']}/checklist",
                       headers=as_role("auditor")).json()["items"] == []     # not checked yet: nothing to claim
@@ -94,3 +95,15 @@ def test_queue_is_not_limited_to_the_newest_changes(client, flow, as_role, engin
     assert reg["totals"]["run_impact"] == 35
     shown = [t for t in reg["tasks"] if t["kind"] == "run_impact"]
     assert 0 < len(shown) <= 20                                       # a page of them, with the true total beside it
+
+
+def test_checklist_says_when_the_rules_changed_since_the_check(client, flow, as_role, engine):  # noqa: F811
+    """After a rule change the old 'passed' ticks prove nothing about the new rules; the checklist must say so."""
+    import sqlalchemy as sa
+    from sqlalchemy.orm import Session
+    v = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer")).json()["version_ids"][0]
+    with Session(engine) as s:
+        s.execute(sa.text("update rule_version set effective_to=now() - interval '1 second' where id=:i"), {"i": flow["rv"]})
+        s.commit()
+    c = client.get(f"{API}/label-versions/{v}/checklist", headers=as_role("auditor")).json()
+    assert c["current"] is False

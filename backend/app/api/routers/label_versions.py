@@ -28,7 +28,8 @@ def _version(session: Session, version_id: uuid.UUID) -> LabelVersion:
 def run_check(version_id: uuid.UUID, principal: Principal = Depends(require_roles(*RUN)),
               session: Session = DB) -> CheckSummary:
     """Run Agent 2 (hard checks). Each call stores a new check run; the latest one is the current result."""
-    _version(session, version_id)
+    if _version(session, version_id).state == "released":
+        raise Conflict("this version is released; its check results are part of a signed package")
     run = compliance.run(session, version_id, actor_id=principal.user.id)
     findings = list(session.scalars(sa.select(Finding).where(Finding.check_run_id == run.id)))
     return CheckSummary(check_run_id=run.id, findings=len(findings), rule_base_hash=run.rule_base_hash,

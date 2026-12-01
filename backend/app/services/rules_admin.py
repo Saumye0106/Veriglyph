@@ -6,7 +6,7 @@ rules in force changes the rule-base hash, so earlier check runs show as out of 
 from __future__ import annotations
 
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import sqlalchemy as sa
@@ -79,6 +79,8 @@ def _check(severity: str, effective_from: datetime) -> None:
         raise ValidationFailed(f"severity must be one of {', '.join(SEVERITIES)}")
     if effective_from.tzinfo is None:
         raise ValidationFailed("effective_from needs a time zone")
+    if effective_from > datetime.now(UTC) + timedelta(days=365):    # a far-future version locks the rule against edits
+        raise ValidationFailed("effective_from can be at most one year ahead")
 
 
 def _latest(session: Session, rule: Rule) -> RuleVersion:
@@ -89,18 +91,29 @@ def _latest(session: Session, rule: Rule) -> RuleVersion:
     return latest
 
 
-def _weakens(latest: RuleVersion, severity: str) -> bool:
-    return SEVERITIES.index(severity) > SEVERITIES.index(latest.severity)
+def _drops(old: dict | None, new: dict | None, key: str) -> bool:
+    """True when `new` leaves out something `old` listed under `key` (a symbol or a market the rule used to cover)."""
+    return new is not None and bool(set((old or {}).get(key) or []) - set(new.get(key) or []))
+
+
+def _weakens(latest: RuleVersion, severity: str, params: dict | None, applies_to: dict | None) -> bool:
+    """Lower severity, a required symbol dropped, or a market dropped: each makes the rule catch less."""
+    return (SEVERITIES.index(severity) > SEVERITIES.index(latest.severity)
+            or _drops(latest.params, params, "required") or _drops(latest.applies_to, applies_to, "markets"))
 
 
 def add_version(session: Session, code: str, actor_id: uuid.UUID, *, severity: str, effective_from: datetime,
                 params: dict | None, applies_to: dict | None, citation_doc: str | None, citation_clause: str | None,
                 citation_version: str | None, source_url: str | None, reason: str) -> dict[str, Any]:
-    """Make a new version now, or, when it lowers the severity, file a proposal for a second person to approve."""
+    """Make a new version now, or, when the rule would catch less (lower severity, a symbol or market dropped),
+    file a proposal for a second person to approve."""
     _check(severity, effective_from)
     rule = _rule(session, code)
     latest = _latest(session, rule)
-    if _weakens(latest, severity):
+    if rule.check_type == rulebase.SYMBOL_CHECK_TYPE:     # refuse a malformed scope outright, not as a proposal
+        _check_symbol_scope(latest.applies_to if applies_to is None else applies_to,
+                            latest.params if params is None else params)
+    if _weakens(latest, severity, params, applies_to):
         payload = {"severity": severity, "effective_from": effective_from.isoformat(), "params": params,
                    "applies_to": applies_to, "citation_doc": citation_doc, "citation_clause": citation_clause,
                    "citation_version": citation_version, "source_url": source_url}
@@ -205,7 +218,8 @@ def decide_proposal(session: Session, proposal_id: uuid.UUID, actor_id: uuid.UUI
     if outcome == "approved":
         d = p.payload
         result = _create_version(session, rule, _latest(session, rule), p.proposed_by,
-                                 severity=d["severity"], effective_from=datetime.fromisoformat(d["effective_from"]),
+                                 severity=d["severity"],
+                                 effective_from=max(datetime.fromisoformat(d["effective_from"]), datetime.now(UTC)),
                                  params=d["params"], applies_to=d["applies_to"], citation_doc=d["citation_doc"],
                                  citation_clause=d["citation_clause"], citation_version=d["citation_version"],
                                  source_url=d["source_url"], reason=p.reason)

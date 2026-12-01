@@ -132,3 +132,27 @@ def test_a_new_rule_cannot_take_a_built_in_code_or_a_market_that_already_has_a_s
            "applies_to": {"markets": [market]}, "params": {"required": ["manufacturer"]}}
     r = client.post(f"{API}/rules", json=dup, headers=as_role("regulatory"))
     assert r.status_code == 409 and market in r.json()["error"]["message"]
+
+
+def test_narrowing_a_rule_waits_for_a_second_person_even_at_the_same_severity(client, flow, as_role):  # noqa: F811
+    """Dropping a required symbol or a market weakens a rule as much as lowering its severity does."""
+    from datetime import UTC, datetime
+    now = datetime.now(UTC).isoformat()
+    h = as_role("regulatory")
+    cur = client.get(f"{API}/rules/SYM.US", headers=h).json()["versions"][0]
+    assert len(cur["params"]["required"]) >= 1
+    for change in ({"params": {"required": ["__none__"]}}, {"applies_to": {"markets": ["ZZ"]}}):
+        r = client.post(f"{API}/rules/SYM.US/versions", json={"severity": cur["severity"], "effective_from": now,
+                                                              "reason": "narrowing", **change}, headers=h)
+        assert r.status_code == 201 and r.json()["status"] == "pending", change
+    same = client.post(f"{API}/rules/SYM.US/versions", json={"severity": cur["severity"], "effective_from": now,
+                                                             "reason": "same scope"}, headers=h)
+    assert "proposal_id" not in same.json()
+
+
+def test_a_rule_cannot_start_years_ahead(client, flow, as_role):  # noqa: F811
+    from datetime import UTC, datetime, timedelta
+    r = client.post(f"{API}/rules/SYM.US/versions", headers=as_role("regulatory"),
+                    json={"severity": "major", "effective_from": (datetime.now(UTC) + timedelta(days=400)).isoformat(),
+                          "reason": "too far"})
+    assert r.status_code == 422 and "effective_from" in r.json()["error"]["message"]

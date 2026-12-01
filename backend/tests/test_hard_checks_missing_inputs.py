@@ -44,3 +44,20 @@ def test_unreadable_storage_range_is_not_treated_as_a_match():
     label = {**LABEL, "elements": {**LABEL["elements"], "storage_c": None}}
     assert ids(run_hard_checks(label, VARIANT, APPROVED, ["manufacturer"])) == [
         ("check_not_run", "storage_range_mismatch")]
+
+
+def _with_barcode(code: str):
+    label = {**LABEL, "elements": {**LABEL["elements"], "barcode_data": code,
+                                   "hri_text": "(01) 02900000000001 " + code.split("(01)02900000000001")[1]}}
+    return ids(run_hard_checks(label, VARIANT, APPROVED, ["manufacturer"]))
+
+
+def test_a_barcode_without_an_expiry_or_manufacture_date_is_not_a_pass():
+    """The shelf-life check cannot run without both dates, and a check that cannot run must say so."""
+    for code in ("(01)02900000000001(11)260328(10)L1", "(01)02900000000001(17)310328(10)L1"):
+        assert ("check_not_run", "expiry_exceeds_shelf_life") in _with_barcode(code)
+
+
+def test_an_expiry_before_the_manufacture_date_is_reported():
+    got = _with_barcode("(01)02900000000001(11)310328(17)260328(10)L1")
+    assert ("expiry_invalid_date", "AI(17)") in got

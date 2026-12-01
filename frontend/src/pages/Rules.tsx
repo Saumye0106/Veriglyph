@@ -28,7 +28,7 @@ function History({ code, canEdit }: { code: string; canEdit: boolean }) {
     e.preventDefault(); setError(null);
     try {
       const out = await send.mutateAsync(undefined);
-      toast.ok(out.proposal_id ? "Sent for approval. A second person has to approve a lower severity." : "New version created.");
+      toast.ok(out.proposal_id ? "Sent for approval. A second person has to approve a weaker rule." : "New version created.");
       setReason("");
     } catch (err) { setError(err instanceof ApiError ? err.message : "Could not save. Try again."); }
   };

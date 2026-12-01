@@ -31,6 +31,7 @@ from app.db.models import (
 from app.rules.catalog import BLOCKING_SEVERITIES, RULES
 from app.services import fixes, review, rulebase, versions, workboard
 
+_RUNS_UNDER = {"expiry_invalid_date": "barcode_structure"}     # reported as not run under the check it is run with
 _NOT_RUN_ELEMENT = re.compile(r"\(element ([\w.]+)\)$")
 CHECK_TYPE_TO_ID = {rulebase.SYMBOL_CHECK_TYPE: "missing_symbol"}
 
@@ -77,7 +78,7 @@ def checklist(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
     label = get_required(session, Label, lv.label_id)
     run = review.latest_check(session, lv.id)
     if run is None:
-        return {"version_id": version_id, "check_run_id": None, "items": []}
+        return {"version_id": version_id, "check_run_id": None, "items": [], "current": True}
     now = datetime.now(UTC)
     hard = rulebase.hard_rule_versions(session, now)
     symbol = rulebase.symbol_rule_version(session, label.market_code, now)
@@ -101,7 +102,8 @@ def checklist(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
     for rid, rv in in_force.items():
         rule = RULES[rid]
         fs = found.get(rid, [])
-        skipped = next((f for key, f in not_run.items() if key == rid or key in (rule.element_key or "")), None)
+        skipped = next((f for key, f in not_run.items()
+                        if key in (rid, _RUNS_UNDER.get(rid)) or key in (rule.element_key or "")), None)
         status = "found" if fs else ("not_run" if skipped else "passed")
         items.append({
             "rule_id": rid, "title": rule.title, "severity": rv.severity, "status": status,
@@ -112,6 +114,7 @@ def checklist(session: Session, version_id: uuid.UUID) -> dict[str, Any]:
     order = {"found": 0, "not_run": 1, "passed": 2}
     items.sort(key=lambda i: (order[str(i["status"])], str(i["title"])))
     return {"version_id": version_id, "check_run_id": run.id, "items": items,
+            "current": review.check_is_current(session, run, label.market_code),
             "passed": sum(i["status"] == "passed" for i in items),
             "found": sum(i["status"] == "found" for i in items),
             "not_run": sum(i["status"] == "not_run" for i in items)}
