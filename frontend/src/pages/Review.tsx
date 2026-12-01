@@ -115,7 +115,7 @@ export function ReviewPage() {
           <p className="hint" style={{ padding: "0 12px 12px" }}>j and k move between labels.</p>
         </nav>
 
-        <main className="rv-main-col" aria-live="polite">
+        <div className="rv-main-col">
           {item.isLoading && <Skeleton h={300} />}
           {item.error && <ErrorNote error={item.error} />}
           {detail && (
@@ -132,7 +132,7 @@ export function ReviewPage() {
             </>
           )}
           {!detail && !item.isLoading && !item.error && <EmptyState title="No label selected">Pick a label on the left.</EmptyState>}
-        </main>
+        </div>
 
         <aside className="rv-side" aria-label="Checks and decision">
           {detail && (

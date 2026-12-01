@@ -261,6 +261,8 @@ changes are `regulation_update`. `market_addition` has no event type because add
 
 ## Second approver for weaker rules
 
+A barcode without an expiry date (AI 17) on a product with a shelf life reports the shelf-life check as not run, and an expiry before the manufacture date is an invalid-date finding. The manufacture date (AI 11) is optional in GS1, so without it the shelf-life limit is not computed and the check does not apply.
+
 Posting a rule version that makes the rule catch less no longer creates it: a lower severity (critical > major > minor > info), a required symbol dropped, or a market dropped. A start date more than a year ahead is refused, and a proposal approved late starts at the approval time, not at the date it was filed with. It files a row in `rule_change_proposal` (migration 0006) and returns the proposal id. A different admin or regulatory user, with a recent password re-entry, approves or rejects it at `POST /rules/proposals/{id}/decision`; approval creates the version, rejection needs a comment. A database check stops the decider from being the proposer. Keeping or raising a severity still applies at once. The audit trail has `rule.change_proposed`, `rule.change_approved` and `rule.change_rejected`.
 
 ## Soft checks and the judge

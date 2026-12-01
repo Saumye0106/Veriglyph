@@ -214,3 +214,35 @@ def test_replacing_is_only_possible_for_a_rejected_item(client, flow, as_role):
     res = client.post(f"{API}/reviews/{r['id']}/items", json={"label_version_id": v3},
                       headers=as_role("labeling_engineer"))
     assert res.status_code == 409
+
+
+def test_two_decisions_on_the_last_two_items_wait_for_the_request_and_both_count(client, engine, flow, as_role, world):
+    """Deciding locks the request row. Without that, two reviewers finishing the last two items at once each see the
+    other as still pending, neither changes the status, and the request stays open for good."""
+    import threading
+    import time
+    with Session(engine) as s:
+        other = build_clean_label(s, world["labeling_engineer"], with_symbol_rule=False)
+        s.execute(sa.text("insert into impact_item(change_event_id,label_id,origin,required_action,reason,path) "
+                          "values (:c,:l,'deterministic','x','y',cast('[]' as jsonb))"),
+                  {"c": flow["change"], "l": other["label"]})
+        s.commit()
+    v2 = new_version(client, as_role, flow)
+    for v in (v2, other["lv"]):
+        assert check(client, as_role, v)["findings"] == 0
+    r = open_review(client, as_role, flow, [v2, other["lv"]]).json()
+    assert r["counts"] == {"pending": 2}
+    results: list = []
+    with Session(engine) as holder:
+        holder.execute(sa.text("select 1 from review_request where id=:i for update"), {"i": r["id"]})
+        threads = [threading.Thread(target=lambda i=i: results.append(decide(client, as_role, r["id"], i["id"])))
+                   for i in r["items"]]
+        for t in threads:
+            t.start()
+        time.sleep(1.0)
+        assert all(t.is_alive() for t in threads), "a decision went ahead without the request lock"
+        holder.rollback()
+    for t in threads:
+        t.join(timeout=30)
+    assert sorted(x.status_code for x in results) == [201, 201]
+    assert client.get(f"{API}/reviews/{r['id']}", headers=as_role("auditor")).json()["status"] == "approved"

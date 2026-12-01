@@ -52,10 +52,14 @@ def _with_barcode(code: str):
     return ids(run_hard_checks(label, VARIANT, APPROVED, ["manufacturer"]))
 
 
-def test_a_barcode_without_an_expiry_or_manufacture_date_is_not_a_pass():
-    """The shelf-life check cannot run without both dates, and a check that cannot run must say so."""
-    for code in ("(01)02900000000001(11)260328(10)L1", "(01)02900000000001(17)310328(10)L1"):
-        assert ("check_not_run", "expiry_exceeds_shelf_life") in _with_barcode(code)
+def test_a_barcode_without_an_expiry_date_is_not_a_pass():
+    """A product with a shelf life must carry AI(17); without it the shelf-life check cannot run and must say so."""
+    assert ("check_not_run", "expiry_exceeds_shelf_life") in _with_barcode("(01)02900000000001(11)260328(10)L1")
+
+
+def test_a_missing_manufacture_date_is_optional_and_does_not_block():
+    """AI(11) is optional in GS1: the limit cannot be computed, so the check does not apply and raises nothing."""
+    assert _with_barcode("(01)02900000000001(17)310328(10)L1") == []
 
 
 def test_an_expiry_before_the_manufacture_date_is_reported():

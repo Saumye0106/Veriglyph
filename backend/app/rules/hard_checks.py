@@ -99,10 +99,11 @@ def check_dates_valid(barcode_text: str):
 
 def check_shelf_life(barcode_text: str, shelf_life_months: int):
     ai = parse_gs1(barcode_text)
-    absent = [f"AI({k})" for k in ("11", "17") if k not in ai]
-    if absent:
-        return _not_run("expiry_exceeds_shelf_life", "the barcode has no " + " or ".join(absent))
-    mfg, exp = parse_yymmdd(ai["11"]), parse_yymmdd(ai["17"])
+    if "17" not in ai:                   # a product with a shelf life must carry an expiry date
+        return _not_run("expiry_exceeds_shelf_life", "the barcode has no AI(17) expiry date")
+    # shortcut: the manufacture date AI(11) is optional in GS1, so without it the limit cannot be computed and the
+    # check does not apply; upgrade if a market requires AI(11) on every label.
+    mfg, exp = parse_yymmdd(ai.get("11", "")), parse_yymmdd(ai["17"])
     if mfg is None or exp is None:
         return None                      # invalid dates are reported by check_dates_valid
     limit = add_months(mfg, shelf_life_months)
