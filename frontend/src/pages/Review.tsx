@@ -20,7 +20,7 @@ const DECISION_MEANINGS = ["Reviewed and approved for release", "Reviewed and re
 const itemIcon = (s: string) => s === "approved" ? <CheckCircle2 size={15} color="var(--ok)" aria-label="Approved" />
   : s === "rejected" ? <XOctagon size={15} color="var(--danger)" aria-label="Rejected" /> : <Circle size={15} color="var(--text-muted)" aria-label="Waiting" />;
 
-interface Sealed { number: number; hash: string; outcome: string }
+interface Sealed { item?: string; number: number; hash: string; outcome: string }
 
 export function ReviewPage() {
   const { id = "" } = useParams();
@@ -77,7 +77,7 @@ export function ReviewPage() {
     const ev = await api<Page<AuditEvent>>("/audit", { params: { object_type: "decision", object_id: out.id, limit: 1 } }).catch(() => null);
     const e = ev?.items[0];
     setDialog(null);
-    if (e) setSealed({ number: e.id, hash: e.hash, outcome });
+    if (e) setSealed({ item: selectedId, number: e.id, hash: e.hash, outcome });
     toast.ok(outcome === "approved" ? "Approved and signed." : "Rejected and signed.");
     qc.invalidateQueries({ queryKey: ["impact", r.change_event_id] });
   };
@@ -153,7 +153,7 @@ export function ReviewPage() {
               <section className="panel decision">
                 <header><h3>Decision</h3></header>
                 <div className="stack" style={{ padding: 14 }}>
-                  {sealed ? (
+                  {sealed && sealed.item === selectedId ? (
                     <div className="seal" role="status">
                       <div className="seal-mark"><HashGlyph hash={sealed.hash} size={30} stamp /></div>
                       <div>

@@ -77,7 +77,7 @@ export interface CheckItem {
   rule_id: string; title: string; severity: string; status: "passed" | "found" | "not_run"; blocking: boolean;
   citation_doc: string | null; citation_clause: string | null; finding_ids: string[]; detail: string | null;
 }
-export interface Checklist { version_id: string; check_run_id: string | null; items: CheckItem[]; passed?: number; found?: number; not_run?: number }
+export interface Checklist { version_id: string; check_run_id: string | null; items: CheckItem[]; current?: boolean; passed?: number; found?: number; not_run?: number }
 export type TaskKind = "decide" | "release" | "fix_blocking" | "rework_rejected" | "prepare_drafts" | "run_impact";
 export interface Task { kind: TaskKind; change_id: string; change_type: string; source_record_id: string; count: number; review_id?: string; fixable?: number }
 export interface WorkQueue { role: Role; tasks: Task[]; totals?: Partial<Record<TaskKind, number>> }

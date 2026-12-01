@@ -99,7 +99,7 @@ Working:
 - bulk drafts, the ten hard checks, the fix path and bulk fix
 - review and signing, release with verification, and the hash-chained audit log
 - a per-label trace and a JSON/PDF export that carries the audit events
-- the rule base through the API: new versions inherit what they leave out, and lowering a severity needs a second
+- the rule base through the API: new versions inherit what they leave out, and lowering a severity or narrowing a rule needs a second
   person's approval
 - login lockout with an admin unlock, and throttling of guesses at unknown emails
 - a Rules page for the rule base, with versions and second-person approval of weaker rules

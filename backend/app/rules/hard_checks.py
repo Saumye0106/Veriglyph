@@ -87,14 +87,22 @@ def check_barcode_vs_hri(barcode_text: str, hri_text: str):
                        "; ".join(f"({k}){b.get(k)}" for k in diff))
 
 def check_dates_valid(barcode_text: str):
-    for ai in ("11", "17"):
-        v = parse_gs1(barcode_text).get(ai)
+    ai = parse_gs1(barcode_text)
+    for k in ("11", "17"):
+        v = ai.get(k)
         if v is not None and parse_yymmdd(v) is None:
-            return Finding("expiry_invalid_date", f"AI({ai})", "valid YYMMDD", v)
+            return Finding("expiry_invalid_date", f"AI({k})", "valid YYMMDD", v)
+    mfg, exp = parse_yymmdd(ai.get("11", "")), parse_yymmdd(ai.get("17", ""))
+    if mfg and exp and exp < mfg:
+        return Finding("expiry_invalid_date", "AI(17)", f"not before the manufacture date {mfg.isoformat()}",
+                       exp.isoformat())
 
 def check_shelf_life(barcode_text: str, shelf_life_months: int):
     ai = parse_gs1(barcode_text)
-    mfg, exp = parse_yymmdd(ai.get("11", "")), parse_yymmdd(ai.get("17", ""))
+    absent = [f"AI({k})" for k in ("11", "17") if k not in ai]
+    if absent:
+        return _not_run("expiry_exceeds_shelf_life", "the barcode has no " + " or ".join(absent))
+    mfg, exp = parse_yymmdd(ai["11"]), parse_yymmdd(ai["17"])
     if mfg is None or exp is None:
         return None                      # invalid dates are reported by check_dates_valid
     limit = add_months(mfg, shelf_life_months)

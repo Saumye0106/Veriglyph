@@ -16,7 +16,7 @@ function History({ code, canEdit }: { code: string; canEdit: boolean }) {
   const toast = useToast();
   const [picked, setPicked] = useState("");
   const [reason, setReason] = useState("");
-  const [from, setFrom] = useState(() => new Date(Date.now() + 60_000).toISOString().slice(0, 16));
+  const [from, setFrom] = useState(() => { const d = new Date(Date.now() + 60_000); return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16); })   // a datetime-local input wants local time, not UTC;
   const [error, setError] = useState<string | null>(null);
   const current = h.data?.versions.find((v) => v.in_force);
   const severity = picked || current?.severity || "critical";     // starts at what is in force, so nothing changes by accident
@@ -28,7 +28,7 @@ function History({ code, canEdit }: { code: string; canEdit: boolean }) {
     e.preventDefault(); setError(null);
     try {
       const out = await send.mutateAsync(undefined);
-      toast.ok(out.proposal_id ? "Sent for approval. A second person has to approve a lower severity." : "New version created.");
+      toast.ok(out.proposal_id ? "Sent for approval. A second person has to approve a weaker rule." : "New version created.");
       setReason("");
     } catch (err) { setError(err instanceof ApiError ? err.message : "Could not save. Try again."); }
   };

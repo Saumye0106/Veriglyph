@@ -21,7 +21,8 @@ def _p(text: Any) -> Paragraph:
 
 
 def _table(rows: list[list[Any]], widths: list[float]) -> Table:
-    t = Table([[_p(c) for c in r] for r in rows], colWidths=widths, repeatRows=1)
+    # splitInRow: a value taller than a page splits across pages instead of failing the export
+    t = Table([[_p(c) for c in r] for r in rows], colWidths=widths, repeatRows=1, splitInRow=1)
     t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8e8e8")),
                            ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#999999")),
                            ("VALIGN", (0, 0), (-1, -1), "TOP")]))

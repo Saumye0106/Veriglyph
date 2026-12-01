@@ -25,6 +25,7 @@ export function AuditPage() {
         <div className="row">
           {verify.data && (verify.data.ok ? <StatusBadge tone="ok">Chain intact, {plural(verify.data.checked, "entry", "entries")} checked</StatusBadge>
             : <StatusBadge tone="danger">Broken at entry {verify.data.broken_at}</StatusBadge>)}
+          {verify.error && <StatusBadge tone="danger">Could not verify</StatusBadge>}
           <Button variant="primary" loading={verify.isPending} onClick={() => verify.mutate()}><ShieldCheck size={16} aria-hidden />Verify the chain now</Button>
         </div>
       </div>
@@ -37,7 +38,7 @@ export function AuditPage() {
       </div>
       {q.isLoading && <Skeleton h={300} />}
       {q.error && <ErrorNote error={q.error} />}
-      {!q.isLoading && !rows.length && <EmptyState title="No entries">Nothing matches these filters.</EmptyState>}
+      {!q.isLoading && !q.error && !rows.length && <EmptyState title="No entries">Nothing matches these filters.</EmptyState>}
       {rows.length > 0 && (
         <div className="panel tablewrap">
           <table className="table">

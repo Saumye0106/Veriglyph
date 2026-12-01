@@ -1,4 +1,5 @@
 import { type ButtonHTMLAttributes, type ReactNode, useState } from "react";
+import { localTime } from "../lib/format";
 import { HashGlyph } from "./HashGlyph";
 import { AlertTriangle, CheckCircle2, Circle, Copy, Info, Loader2, Sparkles, UserCheck, XOctagon, Check } from "lucide-react";
 
@@ -65,8 +66,7 @@ export function ErrorNote({ error }: { error: unknown }) {
 }
 
 export function Time({ ts }: { ts: string }) {
-  const d = new Date(ts);
-  return <time dateTime={ts} title={ts.replace("T", " ")} className="num">{d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</time>;
+  return <time dateTime={ts} title={ts.replace("T", " ")} className="num">{localTime(ts)}</time>;
 }
 
 export const stageTone = (s: string): Tone =>

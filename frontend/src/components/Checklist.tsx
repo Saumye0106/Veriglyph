@@ -31,6 +31,7 @@ export function Checklist({ versionId }: { versionId: string }) {
       <summary>
         All {c.items.length} checks Agent 2 ran: {c.passed} passed{c.found ? `, ${c.found} found a problem` : ""}{c.not_run ? `, ${c.not_run} could not run` : ""}
       </summary>
+      {c.current === false && <p className="hint">The rules changed after this check ran, so these results may be out of date. Run the check again.</p>}
       <ul>{c.items.map((i) => <Row key={i.rule_id} i={i} />)}</ul>
     </details>
   );

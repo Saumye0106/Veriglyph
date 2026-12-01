@@ -58,7 +58,7 @@ export function ReleasePage() {
         <div className="verdict-head">
           {v?.valid && match ? <ShieldCheck size={28} aria-hidden /> : <ShieldAlert size={28} aria-hidden />}
           <div>
-            <h2>{!v ? "Checking…" : v.valid && match ? "This package is intact" : "This package does not verify"}</h2>
+            <h2>{!v ? (ver.error ? "The server could not check this package" : "Checking…") : v.valid && match ? "This package is intact" : "This package does not verify"}</h2>
             <p className="sub">Two independent checks: your browser hashes the manifest itself, and the server verifies hash, signature, decisions and versions.</p>
           </div>
         </div>
@@ -105,6 +105,7 @@ export function ReleasePage() {
               ))}
             </tbody>
           </table>
+          {m.items.length > 200 && <p className="hint">Showing 200 of {m.items.length.toLocaleString()} labels. The signed manifest lists all of them.</p>}
         </div>
       </section>
     </div>

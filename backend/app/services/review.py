@@ -55,8 +55,8 @@ def check_is_current(session: Session, run: CheckRun, market: str) -> bool:
     return run.rule_base_hash == rulebase.current_rule_base_hash(session, market)
 
 
-def _request(session: Session, request_id: uuid.UUID) -> ReviewRequest:
-    req = session.get(ReviewRequest, request_id)
+def _request(session: Session, request_id: uuid.UUID, lock: bool = False) -> ReviewRequest:
+    req = session.get(ReviewRequest, request_id, with_for_update=lock)
     if req is None:
         raise NotFound("review request not found")
     return req
@@ -164,7 +164,9 @@ def decide(session: Session, request_id: uuid.UUID, item_id: uuid.UUID, reviewer
         raise ValidationFailed("state what the signature means, for example 'reviewed and approved'")
     if reauth_at is None:
         raise PermissionDenied("sign with a fresh password re-entry")
-    req = _request(session, request_id)
+    # The request row is locked too, so two reviewers finishing the last two items cannot both see the other as
+    # pending and leave the request "open" for good. Same order as release (request first), so no deadlock.
+    req = _request(session, request_id, lock=True)
     item = _item(session, request_id, item_id, lock=True)   # two signers at once: the second waits, then sees "decided"
     if req.status not in OPEN_STATUSES or item.status != "pending":
         raise Conflict(f"item is {item.status} in a {req.status} request; it cannot be decided")

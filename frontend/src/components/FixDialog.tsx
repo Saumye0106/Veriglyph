@@ -43,7 +43,7 @@ export function FixDialog({ versionId, label, onClose, onApplied }: Props) {
       const r = await post<FixResult>(`/label-versions/${current}/fix`, { finding_ids: chosen, edits });
       if (onApplied) await onApplied(r);
       setResult(r); setCurrent(r.version_id); setSkip(new Set()); setTyped({});
-      await Promise.all(["impact", "impact-stages", "progress", "impact-ids", "fixes", "review", "reviews-for"]
+      await Promise.all(["impact", "impact-stages", "progress", "impact-ids", "fixes", "review", "item", "reviews-for", "activity", "change", "work"]
         .map((k) => qc.invalidateQueries({ queryKey: [k] })));
       await qc.invalidateQueries({ queryKey: ["chain-head"] });
     } catch (e) {
