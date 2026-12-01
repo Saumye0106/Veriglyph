@@ -67,6 +67,13 @@ def _check_symbol_scope(applies_to: dict, params: dict) -> None:
         raise ValidationFailed("a symbol rule needs params.required: a non-empty list of symbol ids")
 
 
+def _check_markets_free(session: Session, markets: list[str], at: datetime, rule_id: uuid.UUID | None) -> None:
+    """Two symbol rules for one market make every check, decision and release for that market fail with a 409."""
+    for market in markets:
+        if any(v.rule_id != rule_id for v in rulebase.symbol_rule_versions(session, market, at)):
+            raise Conflict(f"market {market} already has a symbol rule in force; give it a new version instead")
+
+
 def _check(severity: str, effective_from: datetime) -> None:
     if severity not in SEVERITIES:
         raise ValidationFailed(f"severity must be one of {', '.join(SEVERITIES)}")
@@ -122,6 +129,7 @@ def _create_version(session: Session, rule: Rule, latest: RuleVersion, actor_id:
     applies_to = latest.applies_to if applies_to is None else applies_to
     if rule.check_type == rulebase.SYMBOL_CHECK_TYPE:
         _check_symbol_scope(applies_to, params)
+        _check_markets_free(session, applies_to["markets"], effective_from, rule.id)
     if latest.effective_to is None:
         session.execute(sa.update(RuleVersion).where(RuleVersion.id == latest.id).values(effective_to=effective_from))
     elif latest.effective_to > effective_from:
@@ -147,10 +155,13 @@ def add_rule(session: Session, actor_id: uuid.UUID, *, code: str, title: str, ch
     if check_type not in NEW_RULE_CHECK_TYPES:
         raise ValidationFailed(f"new rules can use check types: {', '.join(NEW_RULE_CHECK_TYPES)}. "
                                "The hard checks are code and can only get new versions.")
+    if code.startswith(rulebase.CODE_PREFIX):
+        raise ValidationFailed(f"codes starting with {rulebase.CODE_PREFIX} are reserved for the built-in checks")
     if session.scalar(sa.select(Rule.id).where(Rule.code == code)):
         raise Conflict("a rule with this code already exists")
     if check_type == rulebase.SYMBOL_CHECK_TYPE:
         _check_symbol_scope(applies_to, params)
+        _check_markets_free(session, applies_to["markets"], effective_from, None)
     rule = Rule(code=code, title=title, kind="soft" if check_type == "text_semantic" else "hard", check_type=check_type)
     session.add(rule)
     session.flush()

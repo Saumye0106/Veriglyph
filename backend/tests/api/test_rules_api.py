@@ -116,3 +116,19 @@ def test_a_rejected_proposal_changes_nothing_and_needs_a_comment(client, flow, a
 def test_keeping_or_raising_a_severity_still_applies_at_once(client, flow, as_role):  # noqa: F811
     r = client.post(f"{API}/rules/HARD.storage_range_mismatch/versions", json=NEW, headers=as_role("regulatory"))
     assert r.status_code == 201 and r.json()["version_no"] == 2
+
+
+def test_a_new_rule_cannot_take_a_built_in_code_or_a_market_that_already_has_a_symbol_rule(client, flow, as_role):  # noqa: F811
+    from datetime import UTC, datetime
+    now = datetime.now(UTC).isoformat()
+    body = {"code": "HARD.zzz", "title": "Looks built in", "check_type": "text_semantic", "severity": "major",
+            "effective_from": now, "reason": "testing", "applies_to": {}, "params": {}}
+    r = client.post(f"{API}/rules", json=body, headers=as_role("regulatory"))
+    assert r.status_code == 422 and "reserved" in r.json()["error"]["message"]
+    rules = client.get(f"{API}/rules", headers=as_role("auditor")).json()
+    symbol = next(x for x in rules if x["code"].startswith("SYM."))
+    market = client.get(f"{API}/rules/{symbol['code']}", headers=as_role("auditor")).json()["versions"][0]["applies_to"]["markets"][0]
+    dup = {**body, "code": "EU.sym2", "check_type": "symbol_presence",
+           "applies_to": {"markets": [market]}, "params": {"required": ["manufacturer"]}}
+    r = client.post(f"{API}/rules", json=dup, headers=as_role("regulatory"))
+    assert r.status_code == 409 and market in r.json()["error"]["message"]

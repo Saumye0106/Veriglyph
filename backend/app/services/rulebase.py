@@ -59,12 +59,16 @@ def hard_rule_versions(session: Session, at: datetime) -> dict[str, RuleVersion]
     return found
 
 
-def symbol_rule_version(session: Session, market: str, at: datetime) -> RuleVersion | None:
-    """The required-symbol rule version for a market, or None. Two in force at once is an error in the rule base."""
-    versions = list(session.scalars(
+def symbol_rule_versions(session: Session, market: str, at: datetime) -> list[RuleVersion]:
+    return list(session.scalars(
         sa.select(RuleVersion).join(Rule, Rule.id == RuleVersion.rule_id)
         .where(Rule.check_type == SYMBOL_CHECK_TYPE, RuleVersion.applies_to["markets"].contains([market]),
                _in_force(at))))
+
+
+def symbol_rule_version(session: Session, market: str, at: datetime) -> RuleVersion | None:
+    """The required-symbol rule version for a market, or None. Two in force at once is an error in the rule base."""
+    versions = symbol_rule_versions(session, market, at)
     if len(versions) > 1:
         raise Conflict(f"{len(versions)} symbol rule versions are in force for market {market}")
     return versions[0] if versions else None

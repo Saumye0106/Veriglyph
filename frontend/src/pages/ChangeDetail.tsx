@@ -43,11 +43,13 @@ export function ChangeDetail() {
   });
   const stages = useMemo(() => new Map<string, Stage>((stageRows.data?.items ?? []).map((r) => [r.label_id, r.stage])), [stageRows.data]);
 
-  const refresh = [["change", id], ["progress", id], ["impact", id], ["impact-stages", id], ["reviews-for", id], ["impact-ids", id]];
+  const refresh = [["change", id], ["progress", id], ["impact", id], ["impact-stages", id], ["reviews-for", id], ["impact-ids", id], ["activity", id]];
   const analyze = useAct(() => post(`/changes/${id}/impact`), refresh);
   const open = useAct(async () => post<{ id: string }>("/reviews", { change_event_id: id, label_version_ids: await fetchDraftVersionIds(id) }), refresh);
 
   async function prepare() {
+    if (prep !== null) return;      // a second click before the first reply would start a second loop
+    setPrep("Preparing drafts…");
     try {
       let made = 0;
       for (;;) {
@@ -154,7 +156,7 @@ export function ChangeDetail() {
               </select>
             </div>
           </header>
-          {impact.isLoading ? <div className="body stack">{[0, 1, 2].map((i) => <Skeleton key={i} h={20} />)}</div> : rows.length === 0 ? (
+          {impact.isLoading ? <div className="body stack">{[0, 1, 2].map((i) => <Skeleton key={i} h={20} />)}</div> : impact.error ? <ErrorNote error={impact.error} /> : rows.length === 0 ? (
             <EmptyState title="No labels match">{Object.values(filters).some(Boolean) ? "Change the filters to see more." : "This change reaches no labels."}</EmptyState>
           ) : <ImpactTable rows={rows} onFix={can(me?.role, "labeling_engineer") ? setFixing : undefined} />}
           <div className="body row" style={{ justifyContent: "space-between", borderTop: "1px solid var(--border)" }}>
