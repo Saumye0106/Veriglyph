@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { Link2, LogOut, Moon, Sun, SunMoon } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { useChainHead } from "../lib/queries";
@@ -33,6 +34,7 @@ function ChainHead() {
 }
 
 export function Shell() {
+  const { pathname } = useLocation();
   const { me, logout } = useAuth();
   const { mode, next } = useTheme();
   const navigate = useNavigate();
@@ -61,7 +63,7 @@ export function Shell() {
           </div>
         )}
       </header>
-      <main className="page"><Outlet /></main>
+      <main className="page"><ErrorBoundary key={pathname}><Outlet /></ErrorBoundary></main>
     </div>
   );
 }

@@ -20,9 +20,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={{ ok, fail }}>
       {children}
-      <div className="toasts" role="status" aria-live="polite">
+      <div className="toasts">
         {items.map((t) => (
-          <div key={t.id} className={`toast ${t.kind}`}>
+          <div key={t.id} className={`toast ${t.kind}`} role={t.kind === "err" ? "alert" : "status"}>
             {t.kind === "ok" ? <CheckCircle2 size={18} color="var(--ok)" aria-hidden /> : <XOctagon size={18} color="var(--danger)" aria-hidden />}
             <div><div>{t.text}</div>{t.rid && <div className="rid">request {t.rid.slice(0, 12)}</div>}</div>
           </div>

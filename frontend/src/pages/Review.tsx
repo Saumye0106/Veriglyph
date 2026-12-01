@@ -6,7 +6,7 @@ import { api } from "../api/client";
 import type { AuditEvent, Page, ReviewItemRow } from "../api/types";
 import { useAuth } from "../lib/auth";
 import { useToast } from "../lib/toast";
-import { post, useAct, useChange, useItem, useReview } from "../lib/queries";
+import { CHANGE_STATE_KEYS, post, useAct, useChange, useItem, useReview } from "../lib/queries";
 import { can, changeTitle, localTime, packagingLabel, plural } from "../lib/format";
 import { HashGlyph } from "../components/HashGlyph";
 import { Button, EmptyState, ErrorNote, Hash, Skeleton, StatusBadge } from "../components/ui";
@@ -40,7 +40,7 @@ export function ReviewPage() {
   const shown = items.filter((i) => filter === "all" || (filter === "waiting" ? i.status === "pending" : i.status !== "pending"));
   const selectedId = sp.get("item") ?? shown[0]?.id ?? items[0]?.id;
   const item = useItem(id, selectedId);
-  const refresh = [["review", id], ["item", id], ["reviews-for", review.data?.change_event_id], ["progress", review.data?.change_event_id]];
+  const refresh = CHANGE_STATE_KEYS;
 
   const decide = useAct((a: { outcome: string; comment: string; meaning: string }) =>
     post<{ id: string; request_status: string }>(`/reviews/${id}/items/${selectedId}/decision`, { outcome: a.outcome, comment: a.comment || null, signature_meaning: a.meaning }), refresh);
@@ -115,7 +115,7 @@ export function ReviewPage() {
           <p className="hint" style={{ padding: "0 12px 12px" }}>j and k move between labels.</p>
         </nav>
 
-        <main className="rv-main-col" aria-live="polite">
+        <div className="rv-main-col">
           {item.isLoading && <Skeleton h={300} />}
           {item.error && <ErrorNote error={item.error} />}
           {detail && (
@@ -132,7 +132,7 @@ export function ReviewPage() {
             </>
           )}
           {!detail && !item.isLoading && !item.error && <EmptyState title="No label selected">Pick a label on the left.</EmptyState>}
-        </main>
+        </div>
 
         <aside className="rv-side" aria-label="Checks and decision">
           {detail && (

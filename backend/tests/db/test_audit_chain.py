@@ -119,3 +119,24 @@ def test_concurrent_writers_keep_one_chain(engine):
     assert not errors
     with Session(engine) as s:
         assert audit.verify(s) == 60
+
+
+@pytest.mark.parametrize("tamper", [
+    "update audit_event set after='{{\"i\": 99}}' where id={t}",     # edited content
+    "update audit_event set prev_hash=repeat('a', 64) where id={t}",    # relinked
+    "delete from audit_event where id={t}",                           # removed row: the next event is the broken one
+])
+def test_the_cached_walk_and_the_full_verify_agree(session, engine, tamper):
+    """Both walk the chain with the same rules, so they must report the same count and the same broken event."""
+    from app.services import chain_cache
+    _add(session, 8)
+    chain_cache.reset()
+    assert chain_cache.verified_count(session, full_every=0) == audit.verify(session) == 8
+    target = session.execute(sa.text("select id from audit_event order by id offset 4 limit 1")).scalar()
+    _tamper(engine, tamper.format(t=target))
+    with pytest.raises(AuditChainBroken) as full:
+        audit.verify(session)
+    chain_cache.reset()
+    with pytest.raises(AuditChainBroken) as cached:
+        chain_cache.verified_count(session, full_every=0)
+    assert cached.value.event_id == full.value.event_id

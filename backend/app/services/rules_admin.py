@@ -110,6 +110,8 @@ def add_version(session: Session, code: str, actor_id: uuid.UUID, *, severity: s
     _check(severity, effective_from)
     rule = _rule(session, code)
     latest = _latest(session, rule)
+    if effective_from < datetime.now(UTC) - timedelta(minutes=5):    # skew allowance; a past start rewrites history
+        raise ValidationFailed("effective_from cannot be in the past: decisions already made used the old version")
     if rule.check_type == rulebase.SYMBOL_CHECK_TYPE:     # refuse a malformed scope outright, not as a proposal
         _check_symbol_scope(latest.applies_to if applies_to is None else applies_to,
                             latest.params if params is None else params)

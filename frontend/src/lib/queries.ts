@@ -60,6 +60,11 @@ export const useAudit = (filters: { action?: string; object_type?: string }) =>
   });
 export const useVerifyChain = () => useMutation({ mutationFn: () => api<Verify>("/audit/verify") });
 
+/** Everything that shows where a change, its drafts or its review stand. Refresh all of it after anything that moves a
+ *  label along (analysis, drafts, fixes, decisions); one list, so no screen is left showing the old state. */
+export const CHANGE_STATE_KEYS: string[][] = ["change", "progress", "impact", "impact-stages", "impact-ids", "reviews-for",
+  "activity", "work", "review", "item", "fixes"].map((k) => [k]);
+
 /** Anything that writes also moves the audit chain, so refresh the chain head and the screens that show state. */
 export function useAct<A, R>(fn: (a: A) => Promise<R>, invalidate: (string | undefined)[][] = []) {
   const qc = useQueryClient();

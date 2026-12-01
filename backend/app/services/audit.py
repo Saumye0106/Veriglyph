@@ -110,17 +110,20 @@ def append(
     return event
 
 
-def verify(session: Session, batch_size: int = 1000) -> int:
-    """Walk the whole chain. Returns the number of events checked; raises AuditChainBroken at the first bad one."""
-    expected_prev = GENESIS_HASH
-    last_id = 0
+def walk(session: Session, last_id: int = 0, expected_prev: str = GENESIS_HASH,
+         batch_size: int = 1000) -> tuple[int, str, int]:
+    """Check every event after `last_id`, which must link to `expected_prev`.
+
+    Returns (id of the last event, its hash, events checked); raises AuditChainBroken at the first bad one.
+    The default start is the beginning of the chain. chain_cache resumes from a remembered point.
+    """
     count = 0
     while True:
         rows = session.execute(
             sa.select(AuditEvent).where(AuditEvent.id > last_id).order_by(AuditEvent.id).limit(batch_size)
         ).scalars().all()
         if not rows:
-            return count
+            return last_id, expected_prev, count
         for ev in rows:
             if ev.prev_hash != expected_prev:
                 raise AuditChainBroken(ev.id, "prev_hash does not match the previous event's hash")
@@ -131,6 +134,9 @@ def verify(session: Session, batch_size: int = 1000) -> int:
             )
             if compute_hash(ev.prev_hash, material) != ev.hash:
                 raise AuditChainBroken(ev.id, "stored hash does not match the event contents")
-            expected_prev = ev.hash
-            last_id = ev.id
-            count += 1
+            expected_prev, last_id, count = ev.hash, ev.id, count + 1
+
+
+def verify(session: Session, batch_size: int = 1000) -> int:
+    """Walk the whole chain. Returns the number of events checked; raises AuditChainBroken at the first bad one."""
+    return walk(session, batch_size=batch_size)[2]

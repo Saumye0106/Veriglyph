@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, Wrench } from "lucide-react";
 import type { Fix, FixResult } from "../api/types";
 import { ApiError } from "../api/client";
-import { post, useFixes } from "../lib/queries";
+import { CHANGE_STATE_KEYS, post, useFixes } from "../lib/queries";
 import { plural } from "../lib/format";
 import { Button, ErrorNote, Skeleton } from "./ui";
 
@@ -43,8 +43,7 @@ export function FixDialog({ versionId, label, onClose, onApplied }: Props) {
       const r = await post<FixResult>(`/label-versions/${current}/fix`, { finding_ids: chosen, edits });
       if (onApplied) await onApplied(r);
       setResult(r); setCurrent(r.version_id); setSkip(new Set()); setTyped({});
-      await Promise.all(["impact", "impact-stages", "progress", "impact-ids", "fixes", "review", "item", "reviews-for", "activity", "change", "work"]
-        .map((k) => qc.invalidateQueries({ queryKey: [k] })));
+      await Promise.all(CHANGE_STATE_KEYS.map((queryKey) => qc.invalidateQueries({ queryKey })));
       await qc.invalidateQueries({ queryKey: ["chain-head"] });
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Could not apply the fix.");

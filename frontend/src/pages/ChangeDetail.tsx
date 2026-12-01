@@ -6,7 +6,7 @@ import { api } from "../api/client";
 import type { DraftSummary, ImpactPage, ImpactRow, Stage } from "../api/types";
 import { useAuth } from "../lib/auth";
 import { useToast } from "../lib/toast";
-import { fetchDraftVersionIds, post, useAct, useChange, useImpact, useImpactIds, useLabelField, useProgress, useReviewsFor } from "../lib/queries";
+import { CHANGE_STATE_KEYS, fetchDraftVersionIds, post, useAct, useChange, useImpact, useImpactIds, useLabelField, useProgress, useReviewsFor } from "../lib/queries";
 import { Button, EmptyState, ErrorNote, OriginChip, Skeleton, StatusBadge, Time, stageTone, stageWord } from "../components/ui";
 import { FieldLegend, LabelFieldView } from "../components/LabelField";
 import { PipelineRail } from "../components/PipelineRail";
@@ -43,7 +43,7 @@ export function ChangeDetail() {
   });
   const stages = useMemo(() => new Map<string, Stage>((stageRows.data?.items ?? []).map((r) => [r.label_id, r.stage])), [stageRows.data]);
 
-  const refresh = [["change", id], ["progress", id], ["impact", id], ["impact-stages", id], ["reviews-for", id], ["impact-ids", id], ["activity", id]];
+  const refresh = CHANGE_STATE_KEYS;
   const analyze = useAct(() => post(`/changes/${id}/impact`), refresh);
   const open = useAct(async () => post<{ id: string }>("/reviews", { change_event_id: id, label_version_ids: await fetchDraftVersionIds(id) }), refresh);
 
