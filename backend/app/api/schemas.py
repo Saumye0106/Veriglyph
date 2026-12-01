@@ -177,6 +177,7 @@ class EditIn(BaseModel):
 
 class VersionIn(BaseModel):
     from_version_id: uuid.UUID | None = None
+    change_event_id: uuid.UUID | None = None      # the change this draft answers; keeps it on the work board
     edits: list[EditIn] = Field(default_factory=list, max_length=200)
 
 

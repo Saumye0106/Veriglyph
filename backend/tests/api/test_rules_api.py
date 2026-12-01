@@ -2,7 +2,12 @@
 from tests.api.test_review_api import check, flow, new_version, open_review  # noqa: F401
 
 API = "/api/v1"
-NEW = {"severity": "critical", "effective_from": "2026-10-15T00:00:00+00:00", "reason": "tightened after review"}
+def _in(hours: int) -> str:
+    from datetime import UTC, datetime, timedelta  # computed when the module loads; an hour of slack covers a slow run
+    return (datetime.now(UTC) + timedelta(hours=hours)).isoformat()
+
+
+NEW = {"severity": "critical", "effective_from": _in(1), "reason": "tightened after review"}
 
 
 def test_versioning_keeps_history_and_marks_old_checks_out_of_date(client, flow, as_role):  # noqa: F811
@@ -15,12 +20,13 @@ def test_versioning_keeps_history_and_marks_old_checks_out_of_date(client, flow,
     assert client.get(item, headers=as_role("auditor")).json()["check"]["current"] is True
     listing = {r["code"]: r for r in client.get(f"{API}/rules", headers=as_role("auditor")).json()}
     assert listing["HARD.storage_range_mismatch"]["versions"] == 1
-    r = client.post(f"{API}/rules/HARD.storage_range_mismatch/versions", json=NEW, headers=as_role("regulatory"))
+    new = {**NEW, "effective_from": _in(0)}      # starts now, so it is in force and the old check is out of date
+    r = client.post(f"{API}/rules/HARD.storage_range_mismatch/versions", json=new, headers=as_role("regulatory"))
     assert r.status_code == 201 and r.json()["version_no"] == 2 and r.json()["supersedes_id"]
     assert client.get(item, headers=as_role("auditor")).json()["check"]["current"] is False
     h = client.get(f"{API}/rules/HARD.storage_range_mismatch", headers=as_role("auditor")).json()
     assert [x["version_no"] for x in h["versions"]] == [2, 1] and h["versions"][1]["effective_to"]
-    assert client.post(f"{API}/rules/HARD.storage_range_mismatch/versions", json=NEW,
+    assert client.post(f"{API}/rules/HARD.storage_range_mismatch/versions", json=new,
                        headers=as_role("regulatory")).status_code == 409       # same start date again
     audit = client.get(f"{API}/audit?action=rule.versioned", headers=as_role("auditor")).json()["items"]
     assert audit and audit[0]["reason"] == "tightened after review"
@@ -77,7 +83,7 @@ def test_rule_creation_records_the_reason_in_the_audit_trail(client, as_role):
     assert items and items[0]["reason"] == "added for the soft checks"
 
 
-LOWER = {"severity": "minor", "effective_from": "2026-10-20T00:00:00+00:00", "reason": "wording is advisory in this market"}
+LOWER = {"severity": "minor", "effective_from": _in(2), "reason": "wording is advisory in this market"}
 
 
 def test_lowering_a_severity_waits_for_a_second_person(client, flow, as_role):  # noqa: F811
@@ -156,3 +162,10 @@ def test_a_rule_cannot_start_years_ahead(client, flow, as_role):  # noqa: F811
                     json={"severity": "major", "effective_from": (datetime.now(UTC) + timedelta(days=400)).isoformat(),
                           "reason": "too far"})
     assert r.status_code == 422 and "effective_from" in r.json()["error"]["message"]
+
+
+def test_a_new_version_cannot_start_in_the_past(client, flow, as_role):  # noqa: F811
+    """A past start would change which version the earlier decisions are shown under."""
+    r = client.post(f"{API}/rules/HARD.storage_range_mismatch/versions", headers=as_role("regulatory"),
+                    json={**NEW, "effective_from": "2026-10-01T00:00:00+00:00"})
+    assert r.status_code == 422 and "past" in r.json()["error"]["message"]

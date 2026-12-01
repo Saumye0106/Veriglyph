@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from app.core.errors import NotFound, ValidationFailed
-from app.db.models import ELEMENT_TYPES, ElementSourceLink, Label, LabelElement, LabelVersion
+from app.db.models import ELEMENT_TYPES, ElementSourceLink, ImpactItem, Label, LabelElement, LabelVersion
 from app.services import audit
 
 
@@ -35,6 +35,10 @@ def create_version(session: Session, label_id: uuid.UUID, author_id: uuid.UUID, 
     label = session.get(Label, label_id)
     if label is None:
         raise NotFound("label not found")
+    if change_event_id is not None and not session.scalar(sa.select(ImpactItem.id).where(
+            ImpactItem.change_event_id == change_event_id, ImpactItem.label_id == label_id,
+            ImpactItem.accepted.is_not(False))):
+        raise ValidationFailed("this change does not affect this label")
     if from_version_id is None:
         base = session.scalars(sa.select(LabelVersion).where(LabelVersion.label_id == label_id)
                                .order_by(LabelVersion.version_no.desc())).first()

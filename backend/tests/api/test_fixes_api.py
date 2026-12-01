@@ -108,3 +108,22 @@ def test_a_rejected_item_can_be_fixed_and_sent_back(client, flow, as_role):  # n
     back = client.post(f"{API}/reviews/{review['id']}/items", json={"label_version_id": fixed.json()["version_id"]},
                        headers=as_role("labeling_engineer"))
     assert back.status_code == 201 and back.json()["status"] == "pending"
+
+
+def test_a_manual_version_can_name_the_change_it_answers(client, engine, flow, as_role):  # noqa: F811
+    """Without it the work board loses the label; with it the draft counts for the change. A change that does not
+    reach the label is refused."""
+    h = as_role("labeling_engineer")
+    url = f"{API}/labels/{flow['label']}/versions"
+    edit = [{"element_key": "storage_c", "value": "5-40 C"}]
+
+    def tag(version_id):
+        with Session(engine) as s:
+            return s.scalar(sa.text("select content->>'created_for_change' from label_version where id=:v"), {"v": version_id})
+
+    plain = client.post(url, json={"edits": edit}, headers=h)
+    assert plain.status_code == 201 and tag(plain.json()["id"]) is None
+    tagged = client.post(url, json={"edits": edit, "change_event_id": flow["change"]}, headers=h)
+    assert tagged.status_code == 201 and tag(tagged.json()["id"]) == flow["change"]
+    wrong = client.post(url, json={"edits": edit, "change_event_id": "00000000-0000-0000-0000-000000000001"}, headers=h)
+    assert wrong.status_code == 422

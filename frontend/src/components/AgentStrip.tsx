@@ -20,7 +20,7 @@ export function AgentStrip({ changeId, canFix, refresh }: { changeId: string; ca
       if (r.remaining === 0 || r.fixed + r.still_blocking === 0) break;
     }
     return total;
-  }, [...refresh, ["activity", changeId], ["work"]]);
+  }, refresh);
 
   if (q.isLoading) return <Skeleton h={120} />;
   const a = q.data;

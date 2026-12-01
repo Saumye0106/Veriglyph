@@ -160,7 +160,7 @@ For translations, a second step follows `approved_text.source_text_id` to find d
 
 ## 10. Versions, review and decisions (as built)
 
-- `POST /labels/{id}/versions` (labeling engineer only) copies an earlier version, applies element edits, and copies the element links. Known gap: if an edit sets text to the current approved wording, the link still points at the old approved text row; relinking is not done yet.
+- `POST /labels/{id}/versions` (labeling engineer only) copies an earlier version, applies element edits, and copies the element links. Known gap: if an edit sets text to the current approved wording, the link still points at the old approved text row; relinking is not done yet. An optional `change_event_id` tags the new draft as the answer to that change (it must reach the label), so the work board counts it; without it the draft is untagged.
 - `POST /reviews` needs an analysed change, drafts that have a completed check run, and labels that are in the change's impact set. Versions move to `in_review`, which freezes their content.
 - A decision needs the role (regulatory or QA reviewer), a token with a password re-entry under 5 minutes old, a signature meaning, and a comment when rejecting. The author cannot decide (checked in the service and by a trigger).
 - Approval is refused when the latest check is out of date (rule base changed) or has open blocking findings. A rejected item is replaced by a fixed version with `POST /reviews/{id}/items`; the rejected item becomes `superseded`. Migration 0004 makes the release gate ignore superseded items. Nothing else about the gate changed.

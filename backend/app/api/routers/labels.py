@@ -17,9 +17,13 @@ router = APIRouter(prefix="/labels", tags=["labels"])
 def create_version(label_id: uuid.UUID, body: VersionIn,
                    principal: Principal = Depends(require_roles("labeling_engineer")),
                    session: Session = DB) -> LabelVersion:
-    """New draft copied from an earlier version (default: the latest) with the given element edits."""
+    """New draft copied from an earlier version (default: the latest) with the given element edits.
+
+    Pass change_event_id when the draft answers a change, so the work board counts it for that change.
+    """
     edits = [versions.Edit(e.element_key, e.value, e.element_type) for e in body.edits]
-    return versions.create_version(session, label_id, principal.user.id, edits, body.from_version_id)
+    return versions.create_version(session, label_id, principal.user.id, edits, body.from_version_id,
+                                   change_event_id=body.change_event_id)
 
 
 @router.get("/field", response_model=LabelField)
