@@ -36,7 +36,7 @@ export function WorkPage() {
   const shown = all ? rest : rest.slice(0, 6);
   return (
     <div className="stack" style={{ gap: 20 }}>
-      <div className="pagehead hero" style={{ marginBottom: 0 }}>
+      <div className="pagehead hero" data-folio="YOUR WORK" style={{ marginBottom: 0 }}>
         <div><h1>Your work</h1><p className="sub">{me ? `${ROLE_LABELS[me.role] ?? me.role}. ` : ""}What is waiting for you, most urgent first.</p></div>
       </div>
       {q.isLoading ? <Skeleton h={120} /> : q.isError ? <ErrorNote error={q.error} /> : tasks.length === 0 ? (

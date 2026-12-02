@@ -32,7 +32,7 @@ export function TracePage() {
   const pct = Math.round(t.completeness.ratio * 100);
   return (
     <div className="stack" style={{ gap: 20 }}>
-      <div className="pagehead" style={{ marginBottom: 0 }}>
+      <div className="pagehead" data-folio="TRACE" style={{ marginBottom: 0 }}>
         <div>
           <h1>Trace for version {v.version_no}</h1>
           <p className="sub">{v.market} · {v.language} · written by {v.author} on {localTime(v.created_at)} <StatusBadge tone="pending">{v.state}</StatusBadge></p>

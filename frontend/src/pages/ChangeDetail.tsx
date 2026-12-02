@@ -78,7 +78,7 @@ export function ChangeDetail() {
 
   return (
     <div className="stack" style={{ gap: 20 }}>
-      <div className="pagehead" style={{ marginBottom: 0 }}>
+      <div className="pagehead" data-folio="CHANGE" style={{ marginBottom: 0 }}>
         <div>
           <div className="row wrap"><h1>{changeTitle(c.type)}</h1><StatusBadge tone={changeTone(c.status)}>{changeWord(c.status)}</StatusBadge></div>
           <p className="sub"><span className="mono">{c.source_system}</span> <span className="mono">{c.source_record_id}</span> · received <Time ts={c.received_at} /></p>

@@ -125,7 +125,7 @@ export function RulesPage() {
   const canEdit = !!me && EDITORS.includes(me.role);
   return (
     <div className="page">
-      <div className="pagehead">
+      <div className="pagehead" data-folio="RULES">
         <div><h1>Rule base</h1><p className="sub">The rules every label is checked against. A change never edits a version: it adds a new one, and checks made earlier show as out of date.</p></div>
       </div>
       {me && <Proposals canDecide={canEdit} meId={me.id} />}
