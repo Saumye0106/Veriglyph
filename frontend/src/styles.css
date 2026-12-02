@@ -163,7 +163,7 @@ button { font: inherit; color: inherit; }
   font-weight: 500; cursor: pointer; transition: background 120ms ease-out, border-color 120ms ease-out, transform 80ms ease-out;
 }
 .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--text); text-decoration: none; }
-.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
 .btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 86%, var(--text)); border-color: var(--text); }
@@ -201,6 +201,7 @@ button { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ generic blocks */
 .pagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .pagehead h1 { font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -0.03em; }
+/* the look lives at the end of this file ("the collage") */
 .sub { color: var(--text-muted); margin-top: 4px; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
 .panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); }
@@ -487,3 +488,48 @@ body::after {
   .chainhead { display: none; }
   .topbar .grow { min-width: 0; flex: 0 0 0; }
 }
+
+/* ------------------------------------------------------------------ the collage
+   Every page opens like a tile from the proof sheet: a big light headline, a blob of blue light,
+   a bracketed folio, a hairline frame. The numbers and verdicts sit on solid blue. */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.page { position: relative; }
+.page::before {   /* one slow wash of light behind the whole page */
+  content: ""; position: absolute; z-index: -1; left: 50%; top: -120px; width: min(1100px, 100%); height: 520px; translate: -50% 0;
+  background: radial-gradient(50% 50% at 70% 40%, color-mix(in srgb, var(--wash-1) 22%, transparent), transparent 70%); pointer-events: none;
+}
+.pagehead {
+  position: relative; isolation: isolate; overflow: hidden; align-items: flex-end; gap: 20px 32px;
+  min-height: 190px; padding: 44px 32px 28px 40px; margin-bottom: 24px;
+  border: 1px solid var(--border-strong); border-radius: var(--r);
+  background:
+    radial-gradient(52% 150% at 104% -10%, var(--wash-1) 0%, var(--wash-2) 36%, color-mix(in oklab, var(--wash-2) 40%, rgb(103 186 244 / 0)) 54%, rgb(103 186 244 / 0) 76%),
+    radial-gradient(30% 60% at 0% 100%, color-mix(in srgb, var(--wash-1) 28%, transparent), transparent 70%),
+    var(--surface);
+}
+.pagehead::before {   /* the fold line */
+  content: ""; position: absolute; z-index: -1; left: 18px; top: 0; bottom: 0; width: 1px; background: var(--border-strong); opacity: .6;
+}
+.pagehead[data-folio]::after {
+  content: "[ " attr(data-folio) " ]"; position: absolute; left: 40px; top: 16px;
+  font: 400 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted);
+}
+.pagehead h1 { font-size: clamp(30px, 4.6vw, 64px); line-height: 1; font-weight: 300; letter-spacing: -0.045em; text-wrap: balance; max-width: 16ch; }
+.pagehead .sub { max-width: 54ch; margin-top: 14px; font-size: 13px; }
+.pagehead > .row { align-items: center; }
+.hero { min-height: 220px; }
+.hero::before { display: none; }
+.panel > header h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+/* the verdict: solid blue, white type */
+.verdict { border: 0; background: radial-gradient(70% 140% at 100% 100%, color-mix(in srgb, var(--wash-1) 55%, transparent), transparent 70%), #1e466b; color: #fafafa; padding: 32px 36px; --text: #fafafa; --text-muted: #c4d6e6; --border: #ffffff33; --surface: #ffffff14; --bg-subtle: #ffffff14; }
+.verdict .sub, .verdict h3 { color: #c4d6e6; }
+.verdict-head h2 { font-size: clamp(22px, 2.6vw, 36px); font-weight: 300; letter-spacing: -0.035em; }
+.verdict.ok .verdict-head svg { color: #7ee6bd; } .verdict.bad .verdict-head svg { color: #ffb4c2; }
+.verdict .hashchip { background: transparent; border-color: #ffffff55; color: #fafafa; }
+.verdict a { color: #fafafa; }
+.stagger > * { animation: rise 520ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.pagehead h1 { animation: rise 600ms var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) { .stagger > *, .pagehead h1 { animation: none; } }
+@media (max-width: 720px) { .pagehead { min-height: 150px; padding: 40px 20px 20px 28px; } .pagehead::before { left: 12px; } .pagehead[data-folio]::after { left: 28px; } .verdict { padding: 22px; } }

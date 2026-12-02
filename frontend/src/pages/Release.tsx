@@ -46,7 +46,7 @@ export function ReleasePage() {
 
   return (
     <div className="page">
-      <div className="pagehead">
+      <div className="pagehead" data-folio="RELEASE">
         <div>
           <h1>Release package</h1>
           <p className="sub">{plural(m.items.length, "label")} released {localTime(String(m.released_at))} · <Link to={`/reviews/${String(m.review_request_id)}`}>Review</Link> · <Link to={`/changes/${String(m.change_event_id)}`}>Change</Link></p>

@@ -166,3 +166,7 @@ The interface borrows from print proofing, because a label is something that get
 The UI lives in `frontend/` (see its README). Two things go beyond the screens in section 4: the "label field" on the
 change page (every label as a dot, grouped by market, lit by stage) and the release page, which hashes the manifest in
 the browser and compares it with the stored hash next to the server's own verification.
+
+## The collage (bolder pass)
+
+Every page opens with the same tile: a bracketed folio label (`data-folio` on `.pagehead`), a large light Unbounded headline, a blob of Light Blue and Bold Blue light, and a fold line. The release verdict is a solid Bold Blue panel with white type. Entrances are one 520 ms rise with the shared ease-out curve, off under reduced motion. Buttons shrink to 0.97 when pressed.

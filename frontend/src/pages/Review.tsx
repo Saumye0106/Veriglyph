@@ -84,7 +84,7 @@ export function ReviewPage() {
 
   return (
     <div className="page wide">
-      <div className="pagehead">
+      <div className="pagehead" data-folio="REVIEW">
         <div>
           <h1>Review: {change.data ? changeTitle(change.data.type) : "label change"}</h1>
           <p className="sub"><Link to={`/changes/${r.change_event_id}`}>Back to change</Link> · {approvedCount} of {plural(total, "label")} approved</p>

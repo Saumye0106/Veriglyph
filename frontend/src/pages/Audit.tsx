@@ -20,7 +20,7 @@ export function AuditPage() {
 
   return (
     <div className="page">
-      <div className="pagehead">
+      <div className="pagehead" data-folio="AUDIT">
         <div><h1>Audit trail</h1><p className="sub">Every entry carries the hash of the one before it. Change any past entry and every hash after it stops matching.</p></div>
         <div className="row">
           {verify.data && (verify.data.ok ? <StatusBadge tone="ok">Chain intact, {plural(verify.data.checked, "entry", "entries")} checked</StatusBadge>

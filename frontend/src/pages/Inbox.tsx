@@ -18,7 +18,7 @@ export function Inbox() {
   const rows: Change[] = q.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <>
-      <div className="pagehead">
+      <div className="pagehead" data-folio="CHANGES">
         <div><h1>Changes</h1><p className="sub">Product data and rule changes waiting for a label decision.</p></div>
         <div className="row" role="group" aria-label="Filter by status">
           {STATUSES.map(([v, l]) => (
