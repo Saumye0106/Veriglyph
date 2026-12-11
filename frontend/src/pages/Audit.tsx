@@ -4,6 +4,7 @@ import { Link2, Link2Off, ShieldCheck } from "lucide-react";
 import { useAudit, useVerifyChain } from "../lib/queries";
 import { Button, EmptyState, ErrorNote, Hash, Skeleton, StatusBadge, Time } from "../components/ui";
 import { plural } from "../lib/format";
+import { Term } from "../components/Term";
 
 const ACTIONS = ["", "auth.login", "auth.reauth", "impact.computed", "label_version.created", "check.completed", "review.opened", "decision.made", "review.status_changed", "release.created"];
 const OBJECTS = ["", "label_version", "review_request", "review_item", "decision", "release_package", "rule_version"];
@@ -21,12 +22,12 @@ export function AuditPage() {
   return (
     <div className="page">
       <div className="pagehead" data-folio="AUDIT">
-        <div><h1>Audit trail</h1><p className="sub">Every entry carries the hash of the one before it. Change any past entry and every hash after it stops matching.</p></div>
+        <div><h1>Audit trail</h1><p className="sub">Every entry carries the <Term id="hash">fingerprint</Term> of the one before it. Change any past entry and every fingerprint after it stops matching.</p></div>
         <div className="row">
-          {verify.data && (verify.data.ok ? <StatusBadge tone="ok">Chain intact, {plural(verify.data.checked, "entry", "entries")} checked</StatusBadge>
+          {verify.data && (verify.data.ok ? <StatusBadge tone="ok">Record intact, {plural(verify.data.checked, "entry", "entries")} checked</StatusBadge>
             : <StatusBadge tone="danger">Broken at entry {verify.data.broken_at}</StatusBadge>)}
           {verify.error && <StatusBadge tone="danger">Could not verify</StatusBadge>}
-          <Button variant="primary" loading={verify.isPending} onClick={() => verify.mutate()}><ShieldCheck size={16} aria-hidden />Verify the chain now</Button>
+          <Button variant="primary" loading={verify.isPending} onClick={() => verify.mutate()}><ShieldCheck size={16} aria-hidden />Check the record now</Button>
         </div>
       </div>
       <div className="row wrap" style={{ marginBottom: 12 }}>

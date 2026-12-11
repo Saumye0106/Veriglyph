@@ -12,12 +12,12 @@ export function StatusBadge({ tone, children }: { tone: Tone; children: ReactNod
   return <span className={`badge ${tone}`}><Icon size={13} aria-hidden />{children}</span>;
 }
 
-/** Who did it. An agent is named by number and job, so nobody has to guess which one acted. */
+/** Who did it: software or a person, with the job named so nobody has to guess. */
 export function OriginChip({ origin, agent }: { origin: "agent" | "human"; agent?: 1 | 2 }) {
   const Icon = origin === "agent" ? Sparkles : UserCheck;
-  const word = origin === "human" ? "Human" : agent === 2 ? "Agent 2 · checks" : agent === 1 ? "Agent 1 · impact" : "Agent";
-  const why = agent === 1 ? "Agent 1 follows the database links from the changed data to labels. No model, same answer every time."
-    : agent === 2 ? "Agent 2 runs fixed checks against the product master and approved wording." : undefined;
+  const word = origin === "human" ? "Person" : agent === 2 ? "Software · checks" : agent === 1 ? "Software · finds labels" : "Software";
+  const why = agent === 1 ? "The software follows the links from the changed detail to each label that shows it. The same change always gives the same list."
+    : agent === 2 ? "The software runs ten fixed checks against the product record and the approved wording." : undefined;
   return <span className={`badge ${origin}`} title={why}><Icon size={13} aria-hidden />{word}</span>;
 }
 

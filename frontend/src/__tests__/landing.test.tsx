@@ -1,0 +1,66 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import { App } from "../App";
+import { Landing } from "../pages/Landing";
+import { Term } from "../components/Term";
+import { GLOSSARY } from "../lib/glossary";
+
+// jsdom has no ResizeObserver, which the popover needs to place itself
+globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
+
+let me: { display_name: string; role: string } | null = null;
+vi.mock("../lib/auth", () => ({
+  useAuth: () => ({ me, loading: false, login: vi.fn(), logout: vi.fn() }),
+  ApiError: class extends Error {},
+}));
+
+describe("Landing page", () => {
+  it("says what the product does in plain words and lists the ten checks", () => {
+    me = null;
+    render(<MemoryRouter><Landing /></MemoryRouter>);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/every label that shows it has to change too/i);
+    const checks = screen.getByRole("heading", { name: /what each draft is checked for/i }).closest("section")!;
+    expect(within(checks).getAllByRole("listitem")).toHaveLength(10);
+    // every nav anchor points at a section that exists
+    for (const a of screen.getByRole("navigation", { name: /on this page/i }).querySelectorAll("a")) {
+      expect(document.getElementById(a.getAttribute("href")!.slice(1))).not.toBeNull();
+    }
+  });
+
+  it("sends a visitor to the demo, and a signed-in person to their work", () => {
+    me = null;
+    const { unmount } = render(<MemoryRouter><Landing /></MemoryRouter>);
+    expect(screen.getAllByRole("link", { name: /try the demo/i })[0]).toHaveAttribute("href", "/login");
+    unmount();
+    me = { display_name: "Eng", role: "labeling_engineer" };
+    render(<MemoryRouter><Landing /></MemoryRouter>);
+    expect(screen.getAllByRole("link", { name: /open your work/i })[0]).toHaveAttribute("href", "/");
+  });
+
+  it("explains every word it uses in the glossary", () => {
+    me = null;
+    render(<MemoryRouter><Landing /></MemoryRouter>);
+    for (const g of Object.values(GLOSSARY)) expect(screen.getByText(g.plain)).toBeInTheDocument();
+  });
+});
+
+describe("front door", () => {
+  it("shows the explanation to a first visitor at the root, and sign-in for a deep link", () => {
+    me = null;
+    const { unmount } = render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/every label that shows it/i);
+    unmount();
+    render(<MemoryRouter initialEntries={["/changes"]}><App /></MemoryRouter>);
+    expect(screen.getByRole("heading", { name: "Sign in" })).toBeInTheDocument();
+  });
+});
+
+describe("Term", () => {
+  it("opens a plain explanation on activation", async () => {
+    render(<Term id="gtin" />);
+    await userEvent.click(screen.getByRole("button", { name: /GTIN: what does this mean/i }));
+    expect(await screen.findByText(GLOSSARY.gtin.plain)).toBeInTheDocument();
+  });
+});

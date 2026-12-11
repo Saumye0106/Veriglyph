@@ -17,9 +17,9 @@ function describe(t: Task): { title: string; why: string; to: string; cta: strin
   switch (t.kind) {
     case "decide": return { title: `Decide on ${plural(t.count, "label")}`, why: `${change}: drafts are waiting for your approval or rejection.`, to: `/reviews/${t.review_id}`, cta: "Open review" };
     case "release": return { title: `Release ${plural(t.count, "approved label")}`, why: `${change}: every item is approved. Signing the release package is the last step.`, to: `/reviews/${t.review_id}`, cta: "Open review" };
-    case "fix_blocking": return { title: `${plural(t.count, "draft")} blocked by findings`, why: `${change}: ${t.fixable ? `Agent 2 has a fix ready for ${t.fixable.toLocaleString()}.` : "These need your edit."}`, to: `/changes/${t.change_id}`, cta: "Fix drafts" };
+    case "fix_blocking": return { title: `${plural(t.count, "draft")} blocked by findings`, why: `${change}: ${t.fixable ? `A fix is ready for ${t.fixable.toLocaleString()}.` : "These need your edit."}`, to: `/changes/${t.change_id}`, cta: "Fix drafts" };
     case "rework_rejected": return { title: `${plural(t.count, "draft")} rejected`, why: `${change}: a reviewer sent these back with a comment.`, to: `/changes/${t.change_id}`, cta: "Rework" };
-    case "prepare_drafts": return { title: `${plural(t.count, "label")} without a draft`, why: `${change}: Agent 2 checks each draft as soon as it is made.`, to: `/changes/${t.change_id}`, cta: "Prepare drafts" };
+    case "prepare_drafts": return { title: `${plural(t.count, "label")} without a draft`, why: `${change}: each draft is checked automatically as soon as it is made.`, to: `/changes/${t.change_id}`, cta: "Prepare drafts" };
     case "run_impact": return { title: "New change to analyze", why: `${change} (${t.source_record_id}) has not been analyzed yet.`, to: `/changes/${t.change_id}`, cta: "Find affected labels" };
   }
 }
@@ -56,9 +56,9 @@ export function WorkPage() {
       <section className="panel" aria-labelledby="who-h">
         <header><h2 id="who-h">Who does what</h2></header>
         <div className="body who">
-          <div><OriginChip origin="agent" agent={1} /><p>Finds every label that links to the changed data. Deterministic, no model.</p></div>
+          <div><OriginChip origin="agent" agent={1} /><p>Finds every label that shows the changed detail. The same change always gives the same list.</p></div>
           <div><OriginChip origin="agent" agent={2} /><p>Runs ten fixed checks on each draft and proposes corrections it can prove.</p></div>
-          <div><OriginChip origin="human" /><p>Decides and signs. An agent never approves or releases a label.</p></div>
+          <div><OriginChip origin="human" /><p>Decides and signs. The software never approves or releases a label.</p></div>
         </div>
       </section>
     </div>

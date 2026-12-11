@@ -1,5 +1,5 @@
 const TYPE_LABELS: Record<string, string> = {
-  gtin_changed: "GTIN changed",
+  gtin_changed: "Product barcode number (GTIN) changed",
   storage_changed: "Storage range changed",
   shelf_life_changed: "Shelf life changed",
   nrl_flag_changed: "Latex flag changed",

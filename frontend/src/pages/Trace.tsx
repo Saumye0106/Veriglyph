@@ -46,7 +46,7 @@ export function TracePage() {
       <section className="panel" aria-label="Where this version came from">
         <div className="body who">
           <div><div className="hint">Change</div>{t.change ? <Link to={`/changes/${t.change.id}`}>{changeTitle(t.change.type)} ({t.change.source_record_id})</Link> : "Not tied to a change"}</div>
-          <div><div className="hint">Checked by Agent 2</div>{t.check ? <>rule base <Hash value={t.check.rule_base_hash} n={10} /></> : "Not checked yet"}</div>
+          <div><div className="hint">Checked by the software</div>{t.check ? <>rule base <Hash value={t.check.rule_base_hash} n={10} /></> : "Not checked yet"}</div>
           <div><div className="hint">Elements with a source</div><strong className="num">{t.completeness.with_source}</strong> of {t.completeness.elements} ({pct}%)</div>
           <div><div className="hint">Decision</div>{t.review?.decisions.length ? t.review.decisions.map((d) => (
             <div key={d.id}>{d.outcome} by {d.reviewer}<div className="hint">{d.meaning}, {localTime(d.decided_at)}{d.comment ? `. “${d.comment}”` : ""}</div></div>)) : "No decision yet"}

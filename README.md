@@ -77,6 +77,10 @@ A good first run: sign in as the regulatory user, open a change, find the affect
 engineer and prepare drafts, fix any blocked draft, open the review, then sign in as the QA reviewer to approve, and as
 the regulatory user to release and verify.
 
+## Hosting the front end
+
+`npm run build` in `frontend/` produces a static site. `public/_redirects` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel) send every path to `index.html`, so `/welcome` and deep links survive a refresh. The landing page needs nothing else. Signing in needs the API: the UI calls `/api/v1` on its own origin, so the host must forward `/api/*` to wherever the backend runs (a rewrite rule on the host, as the dev server's proxy does locally). The backend needs PostgreSQL 16 with pgvector.
+
 ## Tests
 
 ```bash
@@ -102,6 +106,7 @@ Working:
 - the rule base through the API: new versions inherit what they leave out, and lowering a severity or narrowing a rule needs a second
   person's approval
 - login lockout with an admin unlock, and throttling of guesses at unknown emails
+- a public landing page at `/welcome` that explains the product in plain words, with plain-language wording and tap-to-explain terms across the app
 - a Rules page for the rule base, with versions and second-person approval of weaker rules
 - soft (wording) checks behind a pluggable judge, off until a judge is configured
 - an evaluation harness that scores impact analysis and the hard checks (`docs/EVALUATION.md`)

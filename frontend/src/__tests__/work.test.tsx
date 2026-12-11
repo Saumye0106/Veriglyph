@@ -13,11 +13,11 @@ vi.mock("../lib/queries", () => ({ useWork: () => ({ isLoading: false, isError: 
 const task = (over: Partial<Task>): Task => ({ kind: "fix_blocking", change_id: "c1", change_type: "storage_changed", source_record_id: "CHG-1", count: 3, ...over });
 
 describe("OriginChip", () => {
-  it("names each agent by number and job", () => {
+  it("says whether software or a person acted, and the job", () => {
     render(<><OriginChip origin="agent" agent={1} /><OriginChip origin="agent" agent={2} /><OriginChip origin="human" /></>);
-    expect(screen.getByText("Agent 1 · impact")).toBeInTheDocument();
-    expect(screen.getByText("Agent 2 · checks")).toBeInTheDocument();
-    expect(screen.getByText("Human")).toBeInTheDocument();
+    expect(screen.getByText("Software · finds labels")).toBeInTheDocument();
+    expect(screen.getByText("Software · checks")).toBeInTheDocument();
+    expect(screen.getByText("Person")).toBeInTheDocument();
   });
 });
 

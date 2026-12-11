@@ -170,3 +170,13 @@ the browser and compares it with the stored hash next to the server's own verifi
 ## The collage (bolder pass)
 
 Every page opens with the same tile: a bracketed folio label (`data-folio` on `.pagehead`), a large light Unbounded headline, a blob of Light Blue and Bold Blue light, and a fold line. The release verdict is a solid Bold Blue panel with white type. Entrances are one 520 ms rise with the shared ease-out curve, off under reduced motion. Buttons shrink to 0.97 when pressed.
+
+## Landing page and plain wording
+
+`/welcome` is a public page (`frontend/src/pages/Landing.tsx`) for people who do not work in compliance or IT. A first visit to `/` while signed out lands there; deep links still go to sign-in. It says what the product does, the problem it addresses, the six steps, who does what, the ten checks, why the record can be trusted, and what the demo is not yet. It uses the same tokens, the bracketed folios and the dashed-means-software, solid-means-person rule.
+
+Wording rules for every screen:
+
+- Software is called "software", not "Agent 1" or "Agent 2". The docs keep the agent names so the PRD and the code still line up.
+- A technical word is either replaced or sits beside a plain explanation. Plain meanings live in one place, `frontend/src/lib/glossary.ts`, and `components/Term.tsx` shows one on tap or keyboard. The landing page lists the same entries, and a test checks that it does.
+- Say "fingerprint" for hash and "record" for audit chain on screens; the exact terms stay in the docs and in code.
