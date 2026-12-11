@@ -119,6 +119,10 @@ seeded synthetic defects plus a hand-written messy-case test, so they show the c
 real labels.
 See [docs/SECURITY.md](docs/SECURITY.md) and [docs/CODE_REVIEW.md](docs/CODE_REVIEW.md) for the known gaps.
 
+## Contributing and licence
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run, test and propose a change. Veriglyph is released under the [MIT licence](LICENSE.md).
+
 ## Team
 
 Vineet Sahoo (lead), Pallem Venkata Panendar Reddy, Saumye Singh.
