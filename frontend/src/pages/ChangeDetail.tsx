@@ -85,7 +85,7 @@ export function ChangeDetail() {
         </div>
         <div className="row wrap">
           {!analyzed && can(me?.role, "admin", "regulatory", "labeling_engineer", "qa_reviewer") && (
-            <Button variant="primary" loading={analyze.isPending} onClick={() => analyze.mutate(undefined, { onSuccess: () => toast.ok("Impact analysis done."), onError: toast.fail })}><Search size={16} aria-hidden />Find affected labels</Button>
+            <Button variant="primary" loading={analyze.isPending} onClick={() => analyze.mutate(undefined, { onSuccess: () => toast.ok("Affected labels found."), onError: toast.fail })}><Search size={16} aria-hidden />Find affected labels</Button>
           )}
           {analyzed && notDrafted > 0 && can(me?.role, "labeling_engineer") && (
             <Button variant="primary" loading={!!prep} onClick={prepare}><FilePlus2 size={16} aria-hidden />{prep ?? `Prepare ${plural(notDrafted, "draft")} and check`}</Button>
@@ -102,7 +102,7 @@ export function ChangeDetail() {
       {analyzed && <AgentStrip changeId={id} canFix={can(me?.role, "labeling_engineer")} refresh={refresh} />}
 
       <section className="panel proof" aria-labelledby="field-h">
-        <header><h2 id="field-h">Where this change lands</h2><span className="hint">All {field.data ? field.data.ids.length.toLocaleString() : "…"} labels, grouped by market</span></header>
+        <header><h2 id="field-h">Labels this change affects</h2><span className="hint">All {field.data ? field.data.ids.length.toLocaleString() : "…"} labels, grouped by market</span></header>
         <div className="body">
           {analyzed && p && (
             <div className="bignum" aria-live="polite">
@@ -112,7 +112,7 @@ export function ChangeDetail() {
               </span>
             </div>
           )}
-          {!analyzed && <p className="hint" style={{ marginBottom: 12 }}>Run the impact analysis to light up the labels this change reaches.</p>}
+          {!analyzed && <p className="hint" style={{ marginBottom: 12 }}>Find the affected labels to light up every label this change reaches.</p>}
           {field.isLoading ? <Skeleton h={260} /> : field.data ? (
             <>
               <LabelFieldView field={field.data} impacted={ids.data?.label_ids ?? []} stages={small ? stages : undefined} market={filters.market} onPickMarket={(m) => setFilters((f) => ({ ...f, market: m }))} />

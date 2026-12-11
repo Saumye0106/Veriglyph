@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { XOctagon } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { Button } from "../components/ui";
@@ -14,8 +14,8 @@ const DEMO_USERS = ["labeling_engineer", "regulatory", "qa_reviewer", "auditor",
 
 // A sample of what the audit trail looks like, so the first screen shows the product's idea: each entry carries the hash of the one before.
 const SAMPLE = [
-  { n: 4818, what: "Change received", detail: "GTIN changed, PLM record 2291", hash: "9c1e07ab" },
-  { n: 4819, what: "Impact computed", detail: "10 labels need action", hash: "41b7d2e0" },
+  { n: 4818, what: "Change received", detail: "A product barcode number changed", hash: "9c1e07ab" },
+  { n: 4819, what: "Affected labels found", detail: "10 labels need action", hash: "41b7d2e0" },
   { n: 4820, what: "Check completed", detail: "No findings from 10 checks", hash: "e8a3f510" },
   { n: 4821, what: "Decision made", detail: "Reviewed and approved", hash: "a3f9c1d4" },
 ];
@@ -63,8 +63,8 @@ export function Login() {
         <div>
           <h1>Every label change, traced to the person who signed it.</h1>
           <p className="sub" style={{ maxWidth: "46ch", marginTop: 12 }}>
-            A supplier changes a product field. Veriglyph finds the labels it touches, checks the corrected drafts, and
-            records each human decision in a chain that cannot be edited without showing.
+            A supplier changes a product detail. Veriglyph finds the labels it touches, checks the corrected drafts, and
+            records each decision by a person in a record that shows if anyone edits it.
           </p>
         </div>
         <ol className="sample" aria-label="Sample audit entries">
@@ -80,6 +80,7 @@ export function Login() {
             <input id="pw" className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
           {error && <div className="errtext" role="alert"><XOctagon size={16} aria-hidden />{error}</div>}
           <Button variant="primary" type="submit" loading={busy}>Sign in</Button>
+          <p className="hint">New here? <Link to="/welcome">See what Veriglyph does and how it works</Link>.</p>
           {DEMO && (
             <details className="demo">
               <summary>Demo accounts</summary>

@@ -4,6 +4,7 @@ import { Download, FlaskConical, ShieldCheck, ShieldAlert, Check, X, RotateCcw }
 import { useRelease, useReleaseVerify } from "../lib/queries";
 import { canonicalJson, localTime, plural, sha256Hex } from "../lib/format";
 import { Button, ErrorNote, Hash, Skeleton } from "../components/ui";
+import { Term } from "../components/Term";
 
 export function ReleasePage() {
   const { id = "" } = useParams();
@@ -59,7 +60,7 @@ export function ReleasePage() {
           {v?.valid && match ? <ShieldCheck size={28} aria-hidden /> : <ShieldAlert size={28} aria-hidden />}
           <div>
             <h2>{!v ? (ver.error ? "The server could not check this package" : "Checking…") : v.valid && match ? "This package is intact" : "This package does not verify"}</h2>
-            <p className="sub">Two independent checks: your browser hashes the manifest itself, and the server verifies hash, signature, decisions and versions.</p>
+            <p className="sub">Two independent checks: your browser works out the package's <Term id="hash">fingerprint</Term> itself, and the server verifies the fingerprint, signature, decisions and versions.</p>
           </div>
         </div>
         <div className="verdict-grid">

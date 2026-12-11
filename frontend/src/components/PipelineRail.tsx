@@ -16,7 +16,7 @@ export function pipelineSteps(change: Change, p: Progress | undefined): Step[] {
   const released = n > 0 && (p?.released ?? 0) === n;
   return [
     { name: "Received", detail: "From the source system", state: "done" },
-    { name: "Impact", detail: analyzed ? `${n.toLocaleString()} labels affected` : "Not run yet", state: analyzed ? "done" : "active" },
+    { name: "Affected labels", detail: analyzed ? `${n.toLocaleString()} labels affected` : "Not run yet", state: analyzed ? "done" : "active" },
     { name: "Drafts", detail: analyzed ? `${drafted.toLocaleString()} of ${n.toLocaleString()} prepared` : "Waiting", state: !analyzed ? "todo" : allDrafted ? "done" : "active" },
     { name: "Checks", detail: drafted ? (blocked ? `${blocked.toLocaleString()} blocked by findings` : `${(p?.checked ?? 0).toLocaleString()} checked, none blocking`) : "Waiting", state: !drafted ? "todo" : blocked ? "blocked" : (p?.checked ?? 0) === n ? "done" : "active" },
     { name: "Review", detail: inReview ? `${decided.toLocaleString()} of ${n.toLocaleString()} approved` : "Not opened", state: allDecided ? "done" : inReview ? "active" : "todo" },

@@ -20,7 +20,7 @@ function Row({ i }: { i: CheckItem }) {
   );
 }
 
-/** Every rule Agent 2 applied to this label, so a pass is visible and not just the absence of a finding. */
+/** Every rule applied to this label, so a pass is visible and not just the absence of a finding. */
 export function Checklist({ versionId }: { versionId: string }) {
   const q = useChecklist(versionId);
   if (q.isLoading) return <Skeleton h={80} />;
@@ -29,7 +29,7 @@ export function Checklist({ versionId }: { versionId: string }) {
   return (
     <details className="checklist">
       <summary>
-        All {c.items.length} checks Agent 2 ran: {c.passed} passed{c.found ? `, ${c.found} found a problem` : ""}{c.not_run ? `, ${c.not_run} could not run` : ""}
+        All {c.items.length} checks that ran: {c.passed} passed{c.found ? `, ${c.found} found a problem` : ""}{c.not_run ? `, ${c.not_run} could not run` : ""}
       </summary>
       {c.current === false && <p className="hint">The rules changed after this check ran, so these results may be out of date. Run the check again.</p>}
       <ul>{c.items.map((i) => <Row key={i.rule_id} i={i} />)}</ul>

@@ -31,34 +31,34 @@ export function AgentStrip({ changeId, canFix, refresh }: { changeId: string; ca
     act.mutate(undefined, {
       onSuccess: (t) => {
         setBusy(null);
-        toast.ok(`Agent 2 corrected ${plural(t.fixed, "draft")}${t.still_blocking ? `; ${t.still_blocking.toLocaleString()} still blocked` : ""}${t.needs_person ? `; ${t.needs_person.toLocaleString()} left for a person` : ""}.`);
+        toast.ok(`Corrected ${plural(t.fixed, "draft")} automatically${t.still_blocking ? `; ${t.still_blocking.toLocaleString()} still blocked` : ""}${t.needs_person ? `; ${t.needs_person.toLocaleString()} left for a person` : ""}.`);
       },
       onError: (e) => { setBusy(null); toast.fail(e); },
     });
   }
 
   return (
-    <section className="agents" aria-label="What the agents did">
+    <section className="agents" aria-label="What the software did">
       <div className="agentcard">
         <header><OriginChip origin="agent" agent={1} /><span className="hint">finds the labels</span></header>
         {a.agent1 ? (
           <>
-            <p><strong className="num">{a.agent1.labels.toLocaleString()}</strong> labels link to the changed data.</p>
-            <p className="hint">Ran <Time ts={a.agent1.ran_at} />. Deterministic: it follows database links, so the same change always gives the same list.</p>
+            <p><strong className="num">{a.agent1.labels.toLocaleString()}</strong> labels show the changed detail.</p>
+            <p className="hint">Ran <Time ts={a.agent1.ran_at} />. It follows the links in the database, so the same change always gives the same list.</p>
           </>
-        ) : <p className="hint">Has not run yet. It lists every label that links to the changed data.</p>}
+        ) : <p className="hint">Has not run yet. It lists every label that shows the changed detail.</p>}
       </div>
       <div className="agentcard">
         <header><OriginChip origin="agent" agent={2} /><span className="hint">checks each draft</span></header>
         {a.agent2 ? (
           <>
             <p><strong className="num">{a.agent2.labels_checked.toLocaleString()}</strong> of {a.progress.impacted.toLocaleString()} drafts checked, <strong className="num">{a.agent2.blocking.toLocaleString()}</strong> blocked.</p>
-            <p className="hint">Last run <Time ts={a.agent2.last_run_at} />, {plural(a.agent2.runs, "check run")}. Rule base <span className="mono">{a.agent2.rule_base_hash ? shortHash(a.agent2.rule_base_hash) : "none"}</span>. Ten fixed checks; text-meaning checks are not built yet.</p>
+            <p className="hint">Last run <Time ts={a.agent2.last_run_at} />, {plural(a.agent2.runs, "check run")}. Rule base <span className="mono">{a.agent2.rule_base_hash ? shortHash(a.agent2.rule_base_hash) : "none"}</span>. Ten fixed checks. Checks on the meaning of wording are not built yet.</p>
           </>
-        ) : <p className="hint">Waiting for drafts. It runs ten fixed checks on each one against the product master and approved wording.</p>}
+        ) : <p className="hint">Waiting for drafts. It runs ten fixed checks on each one against the product record and approved wording.</p>}
         {canFix && a.fixable_drafts > 0 && (
           <Button small variant="primary" loading={act.isPending} onClick={fix}>
-            <Wand2 size={14} aria-hidden />{busy ?? `Let Agent 2 fix what it can (${plural(a.fixable_drafts, "draft")})`}
+            <Wand2 size={14} aria-hidden />{busy ?? `Fix what can be fixed automatically (${plural(a.fixable_drafts, "draft")})`}
           </Button>
         )}
         {canFix && blocked > 0 && a.fixable_drafts === 0 && <p className="hint">{plural(blocked, "blocked draft")} need your edit, for example a date. Use Fix on the row.</p>}

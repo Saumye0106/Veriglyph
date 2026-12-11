@@ -28,7 +28,7 @@ function ChainHead() {
   return (
     <Link to="/audit" className={`chainhead${fresh ? " fresh" : ""}`} aria-label="Audit chain, open the audit trail">
       {data ? <HashGlyph key={data.hash} hash={data.hash} size={16} stamp /> : <Link2 size={14} aria-hidden />}
-      {data ? <>chain head <span className="hash">{short}</span> <span className="num">#{data.id}</span></> : "audit chain"}
+      {data ? <>latest record <span className="hash">{short}</span> <span className="num">#{data.id}</span></> : "audit chain"}
     </Link>
   );
 }
@@ -49,6 +49,7 @@ export function Shell() {
           <NavLink to="/changes">Changes</NavLink>
           <NavLink to="/rules">Rules</NavLink>
           <NavLink to="/audit">Audit trail</NavLink>
+          <NavLink to="/welcome">How it works</NavLink>
         </nav>
         <div className="grow" />
         <ChainHead />
