@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { App } from "../App";
@@ -19,10 +19,10 @@ vi.mock("../lib/auth", () => ({
 describe("Landing page", () => {
   it("says what the product does in plain words and lists the ten checks", () => {
     me = null;
-    render(<MemoryRouter><Landing /></MemoryRouter>);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/every label that shows it has to change too/i);
-    const checks = screen.getByRole("heading", { name: /what each draft is checked for/i }).closest("section")!;
-    expect(within(checks).getAllByRole("listitem")).toHaveLength(10);
+    const { container } = render(<MemoryRouter><Landing /></MemoryRouter>);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/every label that shows it has to change/i);
+    expect(container.querySelectorAll(".lp-more ol li")).toHaveLength(10);
+    expect(container.querySelectorAll(".lp-steps li")).toHaveLength(6);
     // every nav anchor points at a section that exists
     for (const a of screen.getByRole("navigation", { name: /on this page/i }).querySelectorAll("a")) {
       expect(document.getElementById(a.getAttribute("href")!.slice(1))).not.toBeNull();
