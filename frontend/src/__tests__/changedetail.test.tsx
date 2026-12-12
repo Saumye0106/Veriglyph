@@ -8,6 +8,7 @@ import { ChangeDetail } from "../pages/ChangeDetail";
 const toast = { ok: vi.fn(), fail: vi.fn() };
 const post = vi.fn();
 let role = "labeling_engineer";
+let changeStatus = "analyzed";
 let progress = { impacted: 120, drafted: 20, blocking: 0, in_review: 0, approved: 0, released: 0, rejected: 0 };
 
 const idle = (data: unknown) => ({ data, isLoading: false, isError: false, error: null });
@@ -21,7 +22,7 @@ vi.mock("../lib/queries", () => ({
   post: (...a: unknown[]) => post(...a),
   fetchDraftVersionIds: vi.fn(),
   useAct: () => act(),
-  useChange: () => idle({ id: "c1", type: "storage_changed", status: "analyzed", source_system: "PLM", source_record_id: "CHG-1", received_at: "2026-01-01T00:00:00Z", payload: { changed: [] } }),
+  useChange: () => idle({ id: "c1", type: "storage_changed", status: changeStatus, source_system: "PLM", source_record_id: "CHG-0003", received_at: "2026-01-01T00:00:00Z", payload: { changed: [] } }),
   useProgress: () => idle(progress),
   useImpactIds: () => idle([]),
   useFixes: () => idle(undefined),
@@ -42,7 +43,7 @@ function renderPage() {
 }
 
 describe("ChangeDetail prepare button", () => {
-  beforeEach(() => { vi.clearAllMocks(); role = "labeling_engineer"; });
+  beforeEach(() => { vi.clearAllMocks(); role = "labeling_engineer"; changeStatus = "analyzed"; progress = { impacted: 120, drafted: 20, blocking: 0, in_review: 0, approved: 0, released: 0, rejected: 0 }; });
 
   it("labels the button 'Prepare corrected drafts' for an engineer and shows 'N corrected, M need your edit'", async () => {
     post.mockResolvedValueOnce(batch({ remaining: 50, corrected: 40, needs_person: 10 }))
@@ -51,5 +52,12 @@ describe("ChangeDetail prepare button", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Prepare 100 corrected drafts" }));
     await waitFor(() => expect(toast.ok).toHaveBeenCalledWith("70 corrected automatically, 30 need your edit."));
     expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows the change id and its own label count after analysis, with one line saying what the count means", async () => {
+    progress = { ...progress, impacted: 30 };
+    renderPage();
+    expect(await screen.findByText("CHG-0003 · 30 labels")).toBeInTheDocument();
+    expect(screen.getByText("Labels whose approved version links to the changed item.")).toBeInTheDocument();
   });
 });

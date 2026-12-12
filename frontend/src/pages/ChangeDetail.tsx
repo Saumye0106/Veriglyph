@@ -83,7 +83,7 @@ export function ChangeDetail() {
       <div className="pagehead" data-folio="CHANGE" style={{ marginBottom: 0 }}>
         <div>
           <div className="row wrap"><h1>{changeTitle(c.type)}</h1><StatusBadge tone={changeTone(c.status)}>{changeWord(c.status)}</StatusBadge></div>
-          <p className="sub"><span className="mono">{c.source_system}</span> <span className="mono">{c.source_record_id}</span> · received <Time ts={c.received_at} /></p>
+          <p className="sub"><span className="mono">{c.source_system}</span> <span className="mono">{analyzed && p ? `${c.source_record_id} · ${plural(p.impacted, "label")}` : c.source_record_id}</span> · received <Time ts={c.received_at} /></p>
         </div>
         <div className="row wrap">
           {!analyzed && can(me?.role, "admin", "regulatory", "labeling_engineer", "qa_reviewer") && (
@@ -114,6 +114,7 @@ export function ChangeDetail() {
               </span>
             </div>
           )}
+          {analyzed && p && <p className="hint" style={{ marginTop: -4, marginBottom: 12 }}>Labels whose approved version links to the changed item.</p>}
           {!analyzed && <p className="hint" style={{ marginBottom: 12 }}>Find the affected labels to light up every label this change reaches.</p>}
           {field.isLoading ? <Skeleton h={260} /> : field.data ? (
             <>
