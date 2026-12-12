@@ -49,16 +49,18 @@ export function ChangeDetail() {
 
   async function prepare() {
     if (prep !== null) return;      // a second click before the first reply would start a second loop
-    setPrep("Preparing drafts…");
+    setPrep("Preparing corrected drafts…");
     try {
-      let made = 0;
+      let made = 0, corrected = 0, needsPerson = 0;
       for (;;) {
         const r = await post<DraftSummary>(`/changes/${id}/drafts`, undefined, { limit: 50 });
         made += r.created;
-        setPrep(`Prepared and checked ${made.toLocaleString()} drafts${r.remaining ? `, ${r.remaining.toLocaleString()} to go` : ""}`);
+        corrected += r.corrected;
+        needsPerson += r.needs_person;
+        setPrep(`Prepared ${made.toLocaleString()} corrected drafts${r.remaining ? `, ${r.remaining.toLocaleString()} to go` : ""}`);
         if (r.remaining === 0 || r.created === 0) break;
       }
-      toast.ok(made === 0 ? "Every impacted label already has a draft." : `Prepared and checked ${plural(made, "draft")}.`);
+      toast.ok(made === 0 ? "Every impacted label already has a draft." : `${corrected} corrected automatically, ${needsPerson} need your edit.`);
     } catch (e) { toast.fail(e); }
     finally {
       setPrep(null);
@@ -88,7 +90,7 @@ export function ChangeDetail() {
             <Button variant="primary" loading={analyze.isPending} onClick={() => analyze.mutate(undefined, { onSuccess: () => toast.ok("Affected labels found."), onError: toast.fail })}><Search size={16} aria-hidden />Find affected labels</Button>
           )}
           {analyzed && notDrafted > 0 && can(me?.role, "labeling_engineer") && (
-            <Button variant="primary" loading={!!prep} onClick={prepare}><FilePlus2 size={16} aria-hidden />{prep ?? `Prepare ${plural(notDrafted, "draft")} and check`}</Button>
+            <Button variant="primary" loading={!!prep} onClick={prepare}><FilePlus2 size={16} aria-hidden />{prep ?? `Prepare ${plural(notDrafted, "corrected draft")}`}</Button>
           )}
           {readyForReview && !review && can(me?.role, "admin", "regulatory", "labeling_engineer") && (
             <Button variant="primary" loading={open.isPending} onClick={() => open.mutate(undefined, { onSuccess: (r) => { toast.ok("Review opened."); navigate(`/reviews/${r.id}`); }, onError: toast.fail })}><ListChecks size={16} aria-hidden />Open review</Button>
