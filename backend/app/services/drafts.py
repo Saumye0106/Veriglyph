@@ -7,7 +7,7 @@ import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
 from app.agents import compliance
-from app.core.errors import Conflict, NotFound
+from app.core.errors import Conflict, NotFound, ValidationFailed
 from app.db.models import ChangeEvent, ImpactItem, LabelVersion
 from app.services import fixes, review, versions
 
@@ -41,9 +41,14 @@ def prepare(session: Session, change_id: uuid.UUID, author_id: uuid.UUID, limit:
             provable = [f.finding_id for f in fixes.propose(session, version.id) if f.action != "manual"]
             edits = fixes.edits_for(session, version.id, provable)
             if edits:
-                version = versions.create_version(session, label_id, author_id, edits,
-                                                  from_version_id=version.id, change_event_id=change_id)
-                run = compliance.run(session, version.id, actor_id=author_id, approved=approved)
+                try:
+                    with session.begin_nested():     # one label that cannot be corrected must not stall the batch
+                        fixed = versions.create_version(session, label_id, author_id, edits,
+                                                        from_version_id=version.id, change_event_id=change_id)
+                        fixed_run = compliance.run(session, fixed.id, actor_id=author_id, approved=approved)
+                    version, run = fixed, fixed_run
+                except ValidationFailed:
+                    edits = []                       # leave the copy as is; a person edits it
             if review.blocking_findings(session, run):
                 blocking += 1
                 needs_person += 1
