@@ -55,7 +55,7 @@ export function AgentStrip({ changeId, canFix, refresh }: { changeId: string; ca
             <p><strong className="num">{a.agent2.labels_checked.toLocaleString()}</strong> of {a.progress.impacted.toLocaleString()} drafts checked, <strong className="num">{a.agent2.blocking.toLocaleString()}</strong> blocked.</p>
             <p className="hint">Last run <Time ts={a.agent2.last_run_at} />, {plural(a.agent2.runs, "check run")}. Rule base <span className="mono">{a.agent2.rule_base_hash ? shortHash(a.agent2.rule_base_hash) : "none"}</span>. Ten fixed checks. Checks on the meaning of wording are not built yet.</p>
           </>
-        ) : <p className="hint">Waiting for drafts. It runs ten fixed checks on each one against the product record and approved wording.</p>}
+        ) : <p className="hint">Waiting for a labeling engineer to prepare drafts. It runs ten fixed checks on each one against the product record and approved wording.</p>}
         {canFix && a.fixable_drafts > 0 && (
           <Button small variant="primary" loading={act.isPending} onClick={fix}>
             <Wand2 size={14} aria-hidden />{busy ?? `Fix what can be fixed automatically (${plural(a.fixable_drafts, "draft")})`}
