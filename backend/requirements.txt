@@ -1,0 +1,16 @@
+# Runtime dependencies for the hosted API image (Dockerfile). Development tools live in requirements-dev.txt.
+# The last four lines are only used while the image is built, to generate the fictional demo data.
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.1
+pgvector>=0.3
+fastapi>=0.110
+uvicorn>=0.29
+pyjwt>=2.8
+cryptography>=43
+argon2-cffi>=23.1
+reportlab>=4.0
+pyyaml>=6.0
+numpy>=1.26
+pillow>=10.0
+zxing-cpp>=2.3

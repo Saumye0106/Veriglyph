@@ -1,0 +1,26 @@
+# Render Blueprint: the API and its database. The website itself is hosted on Vercel (see docs/DEPLOY.md).
+databases:
+  - name: veriglyph-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    databaseName: veriglyph
+    user: veriglyph
+
+services:
+  - type: web
+    name: veriglyph-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veriglyph-db
+          property: connectionString
+      - key: VERIGLYPH_JWT_KEY
+        generateValue: true
+      - key: VERIGLYPH_SIGNING_KEY
+        generateValue: true

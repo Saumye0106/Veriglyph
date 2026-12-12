@@ -79,7 +79,7 @@ the regulatory user to release and verify.
 
 ## Hosting the front end
 
-`npm run build` in `frontend/` produces a static site. `public/_redirects` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel) send every path to `index.html`, so `/welcome` and deep links survive a refresh. The landing page needs nothing else. Signing in needs the API: the UI calls `/api/v1` on its own origin, so the host must forward `/api/*` to wherever the backend runs (a rewrite rule on the host, as the dev server's proxy does locally). The backend needs PostgreSQL 16 with pgvector.
+`npm run build` in `frontend/` produces a static site. `public/_redirects` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel) send every path to `index.html`, so `/welcome` and deep links survive a refresh. The landing page needs nothing else. Signing in needs the API: the UI calls `/api/v1` on its own origin, so the host must forward `/api/*` to wherever the backend runs (a rewrite rule on the host, as the dev server's proxy does locally). The backend needs PostgreSQL 16 with pgvector. The hosted demo setup (Vercel for the website, Render for the API and database, all free plans) is described in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Tests
 
