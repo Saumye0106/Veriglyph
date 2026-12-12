@@ -10,7 +10,12 @@ import { useResolved } from "../lib/scramble";
 
 const DEMO = import.meta.env.VITE_DEMO === "1";
 const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD ?? "";
-const DEMO_USERS = ["labeling_engineer", "regulatory", "qa_reviewer", "auditor", "admin"];
+const DEMO_ROLES: { role: string; what: string }[] = [
+  { role: "labeling_engineer", what: "prepares corrected drafts" },
+  { role: "qa_reviewer", what: "approves or rejects" },
+  { role: "regulatory", what: "releases the package" },
+  { role: "auditor", what: "checks the record" },
+];
 
 // A sample of what the audit trail looks like, so the first screen shows the product's idea: each entry carries the hash of the one before.
 const SAMPLE = [
@@ -42,8 +47,9 @@ export function Login() {
   const { me, login } = useAuth();
   const navigate = useNavigate();
   const loc = useLocation() as { state?: { from?: string } };
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEMO ? `${DEMO_ROLES[0].role}@example.invalid` : "");
+  const [password, setPassword] = useState(DEMO ? DEMO_PASSWORD : "");
+  const [picked, setPicked] = useState(DEMO_ROLES[0].role);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   if (me) return <Navigate to={loc.state?.from ?? "/"} replace />;
@@ -82,14 +88,18 @@ export function Login() {
           <Button variant="primary" type="submit" loading={busy}>Sign in</Button>
           <p className="hint">New here? <Link to="/welcome">See what Veriglyph does and how it works</Link>.</p>
           {DEMO && (
-            <details className="demo">
-              <summary>Demo accounts</summary>
+            <fieldset className="demo">
+              <legend>Try the demo as</legend>
               <div className="stack" style={{ gap: 8, marginTop: 8 }}>
-                {DEMO_USERS.map((r) => (
-                  <Button key={r} type="button" small onClick={() => { setEmail(`${r}@example.invalid`); setPassword(DEMO_PASSWORD); }}>{ROLE_LABELS[r]}</Button>
+                {DEMO_ROLES.map(({ role, what }) => (
+                  <label key={role} className="row" style={{ gap: 8, alignItems: "baseline" }}>
+                    <input type="radio" name="demo-role" checked={picked === role}
+                      onChange={() => { setPicked(role); setEmail(`${role}@example.invalid`); setPassword(DEMO_PASSWORD); }} />
+                    <span><strong>{ROLE_LABELS[role]}</strong>: {what}</span>
+                  </label>
                 ))}
               </div>
-            </details>
+            </fieldset>
           )}
         </form>
       </section>
