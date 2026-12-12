@@ -1,0 +1,9 @@
+.git
+frontend/node_modules
+frontend/dist
+data/raw
+data/synthetic
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
