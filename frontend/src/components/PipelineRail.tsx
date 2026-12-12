@@ -8,6 +8,12 @@ interface Step { name: string; detail: string; state: State; owner: string; wait
 const OWNER_ROLE: Record<string, string> = { "Labeling engineer": "labeling_engineer", "QA reviewer": "qa_reviewer", Regulatory: "regulatory" };
 
 /** The path every change takes. It is a real sequence, so the steps are numbered. */
+const WAITING_FOR: Record<string, string> = {
+  "Labeling engineer": "Waiting for a labeling engineer",
+  "QA reviewer": "Waiting for the QA reviewer",
+  Regulatory: "Waiting for regulatory",
+};
+
 export function pipelineSteps(change: Change, p: Progress | undefined, role?: string): Step[] {
   const analyzed = change.status !== "received";
   const n = p?.impacted ?? 0;
@@ -29,7 +35,7 @@ export function pipelineSteps(change: Change, p: Progress | undefined, role?: st
   return steps.map((s, i) => {
     const owner = owners[i];
     const ownerRole = OWNER_ROLE[owner];
-    const waiting = s.state === "active" && ownerRole && role !== ownerRole ? `Waiting for a ${owner.toLowerCase()}` : undefined;
+    const waiting = s.state === "active" && ownerRole && role !== ownerRole ? WAITING_FOR[owner] : undefined;
     return { ...s, owner, waiting };
   });
 }

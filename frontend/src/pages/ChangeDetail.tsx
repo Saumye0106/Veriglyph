@@ -57,10 +57,10 @@ export function ChangeDetail() {
         made += r.created;
         corrected += r.corrected;
         needsPerson += r.needs_person;
-        setPrep(`Prepared ${made.toLocaleString()} corrected drafts${r.remaining ? `, ${r.remaining.toLocaleString()} to go` : ""}`);
+        setPrep(`Prepared ${made.toLocaleString()} ${made === 1 ? "draft" : "drafts"}${r.remaining ? `, ${r.remaining.toLocaleString()} to go` : ""}`);
         if (r.remaining === 0 || r.created === 0) break;
       }
-      toast.ok(made === 0 ? "Every impacted label already has a draft." : `${corrected} corrected automatically, ${needsPerson} need your edit.`);
+      toast.ok(made === 0 ? "Every impacted label already has a draft." : `${corrected} corrected automatically, ${needsPerson} ${needsPerson === 1 ? "needs" : "need"} your edit.`);
     } catch (e) { toast.fail(e); }
     finally {
       setPrep(null);
