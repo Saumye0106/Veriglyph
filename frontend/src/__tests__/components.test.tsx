@@ -5,7 +5,8 @@ import { DiffView } from "../components/DiffView";
 import { FindingCard } from "../components/FindingCard";
 import { SignDialog } from "../components/SignDialog";
 import { layoutBlocks } from "../components/LabelField";
-import type { Finding } from "../api/types";
+import { PipelineRail } from "../components/PipelineRail";
+import type { Change, Finding, Progress } from "../api/types";
 
 vi.mock("../lib/auth", () => ({
   useAuth: () => ({ me: { display_name: "Demo QA", role: "qa_reviewer" }, reauth: vi.fn().mockResolvedValue(undefined) }),
@@ -76,5 +77,18 @@ describe("layoutBlocks", () => {
     expect(blocks[0].rows).toBe(blocks[1].rows);
     expect(blocks[1].x + blocks[1].w).toBeLessThanOrEqual(400);
     expect(blocks[0].w).toBeGreaterThan(blocks[1].w);
+  });
+});
+
+describe("PipelineRail", () => {
+  const change = { status: "analyzed" } as unknown as Change;
+  const progress = { impacted: 10, drafted: 2 } as unknown as Progress;
+  it("shows the owner of each step and who it is waiting for", () => {
+    const { rerender } = render(<PipelineRail change={change} progress={progress} role="admin" />);
+    expect(screen.getByText("Waiting for a labeling engineer")).toBeInTheDocument();
+    expect(screen.getByText("Labeling engineer")).toBeInTheDocument();
+    expect(screen.getByText("QA reviewer")).toBeInTheDocument();
+    rerender(<PipelineRail change={change} progress={progress} role="labeling_engineer" />);
+    expect(screen.queryByText(/Waiting for a/)).toBeNull();
   });
 });

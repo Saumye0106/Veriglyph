@@ -100,7 +100,7 @@ export function ChangeDetail() {
         </div>
       </div>
 
-      <PipelineRail change={c} progress={p} />
+      <PipelineRail change={c} progress={p} role={me?.role} />
       {analyzed && <AgentStrip changeId={id} canFix={can(me?.role, "labeling_engineer")} refresh={refresh} />}
 
       <section className="panel proof" aria-labelledby="field-h">
