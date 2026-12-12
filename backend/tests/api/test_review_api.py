@@ -43,6 +43,16 @@ def check(client, as_role, version):
     return client.post(f"{API}/label-versions/{version}/check", headers=as_role("labeling_engineer")).json()
 
 
+def blocked_draft(client, as_role, flow):
+    """Prepare the drafts (which arrive corrected), then put the baseline's wrong storage range back so it is blocked."""
+    made = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer"))
+    assert made.status_code == 201, made.text
+    r = client.post(f"{API}/label-versions/{made.json()['version_ids'][0]}/fix", headers=as_role("labeling_engineer"),
+                    json={"edits": [{"element_key": "storage_c", "value": "2-8 C"}]})     # the fix endpoint keeps the change tag
+    assert r.status_code == 201 and r.json()["check"]["blocking"] == 1, r.text
+    return r.json()["version_id"]
+
+
 def open_review(client, as_role, flow, versions):
     return client.post(f"{API}/reviews", json={"change_event_id": flow["change"], "label_version_ids": versions},
                        headers=as_role("labeling_engineer"))

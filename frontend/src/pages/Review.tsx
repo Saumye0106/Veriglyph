@@ -178,6 +178,7 @@ export function ReviewPage() {
                     : detail.check && !detail.check.current ? <p className="sub">The check is out of date. Run the check again before deciding.</p>
                     : (
                       <>
+                        <p className="sub">You approve the label wording. The software only checks it.</p>
                         {pendingBlocking > 0 && <p className="sub">This draft has blocking findings, so it cannot be approved. You can reject it with a reason.</p>}
                         <div className="row">
                           <Button variant="primary" disabled={pendingBlocking > 0 || !detail.check} onClick={() => setDialog("approve")}><CheckCircle2 size={16} aria-hidden />Approve</Button>

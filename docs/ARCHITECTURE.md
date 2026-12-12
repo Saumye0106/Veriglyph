@@ -185,6 +185,14 @@ uvicorn app.main:app_from_env --factory --reload              # docs at /docs
 ```
 
 
+## Preparing drafts
+
+`POST /changes/{id}/drafts` (labeling engineer only) makes one draft per affected label, checks it,
+and, where the check blocks, applies the same deterministic corrections described below as a second version
+(`from_version_id` set, same change). The response reports `corrected` (blocked drafts now clean) and `needs_person` (findings
+only a person can settle). No wording is generated: the corrections come from the product master and approved text, never from a model.
+Approval is still separate: a QA reviewer decides each item with re-authentication, then regulatory releases.
+
 ## Fixing blocking findings
 
 `GET /label-versions/{id}/fixes` lists what the latest check found and what can be corrected. `POST /label-versions/{id}/fix`

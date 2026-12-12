@@ -3,7 +3,7 @@
 import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
-from tests.api.test_review_api import check, decide, flow, open_review  # noqa: F401
+from tests.api.test_review_api import blocked_draft, check, decide, flow, open_review  # noqa: F401
 
 API = "/api/v1"
 
@@ -16,16 +16,16 @@ def test_activity_shows_what_each_agent_did(client, flow, as_role):  # noqa: F81
     url = f"{API}/changes/{flow['change']}/activity"
     a = client.get(url, headers=as_role("auditor")).json()
     assert a["agent1"]["labels"] == 1 and a["agent1"]["method"] == "deterministic" and a["agent2"] is None
-    client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer"))
+    blocked_draft(client, as_role, flow)
     a = client.get(url, headers=as_role("auditor")).json()
-    assert a["agent2"]["runs"] == 1 and a["agent2"]["labels_checked"] == 1 and a["agent2"]["blocking"] == 1
+    assert a["agent2"]["runs"] == 3 and a["agent2"]["labels_checked"] == 1 and a["agent2"]["blocking"] == 1
     assert len(a["agent2"]["rule_base_hash"]) == 64 and a["blocked_drafts"] == 1
     assert a["fixable_drafts"] == 1
     assert client.get(f"{API}/changes/{flow['change']}/activity").status_code == 401
 
 
 def test_checklist_lists_every_rule_with_its_outcome(client, flow, as_role):  # noqa: F811
-    v = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer")).json()["version_ids"][0]
+    v = blocked_draft(client, as_role, flow)
     c = client.get(f"{API}/label-versions/{v}/checklist", headers=as_role("auditor")).json()
     by = {i["rule_id"]: i for i in c["items"]}
     assert by["storage_range_mismatch"]["status"] == "found" and by["storage_range_mismatch"]["blocking"]
@@ -41,7 +41,7 @@ def test_checklist_lists_every_rule_with_its_outcome(client, flow, as_role):  # 
 def test_bulk_fix_clears_fixable_drafts_and_leaves_the_rest(client, flow, as_role, engine):  # noqa: F811
     url = f"{API}/changes/{flow['change']}/fixes/apply"
     assert client.post(url, headers=as_role("qa_reviewer")).status_code == 403
-    client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer"))
+    blocked_draft(client, as_role, flow)
     r = client.post(url, headers=as_role("labeling_engineer"))
     assert r.status_code == 201 and r.json() == {"fixed": 1, "still_blocking": 0, "needs_person": 0, "remaining": 0}
     p = client.get(f"{API}/changes/{flow['change']}/progress", headers=as_role("auditor")).json()
@@ -51,7 +51,7 @@ def test_bulk_fix_clears_fixable_drafts_and_leaves_the_rest(client, flow, as_rol
 
 
 def test_bulk_fix_leaves_date_problems_to_a_person(client, flow, as_role):  # noqa: F811
-    v = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer")).json()["version_ids"][0]
+    v = blocked_draft(client, as_role, flow)
     bad = "(01)02900000000001(11)260328(17)310232(10)L1"       # 31 Feb: a date cannot be fixed by guessing
     fixed = client.post(f"{API}/label-versions/{v}/fix", headers=as_role("labeling_engineer"), json={
         "edits": [{"element_key": "udi_barcode", "value": bad}]})
@@ -65,7 +65,7 @@ def test_bulk_fix_leaves_date_problems_to_a_person(client, flow, as_role):  # no
 def test_work_queues_follow_the_role_and_the_stage(client, flow, as_role, engine):  # noqa: F811
     assert kinds(client, as_role, "labeling_engineer")["prepare_drafts"]["count"] == 1
     assert kinds(client, as_role, "qa_reviewer") == {} and kinds(client, as_role, "auditor") == {}
-    v = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer")).json()["version_ids"][0]
+    v = blocked_draft(client, as_role, flow)
     assert kinds(client, as_role, "labeling_engineer")["fix_blocking"]["fixable"] == 1
     fixed = client.post(f"{API}/label-versions/{v}/fix", headers=as_role("labeling_engineer"), json={
         "finding_ids": [f["finding_id"] for f in client.get(f"{API}/label-versions/{v}/fixes",

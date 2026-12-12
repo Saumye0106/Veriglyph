@@ -1,7 +1,7 @@
 import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
-from tests.api.test_review_api import check, decide, flow, open_review  # noqa: F401
+from tests.api.test_review_api import blocked_draft, check, decide, flow, open_review  # noqa: F401
 
 API = "/api/v1"
 
@@ -19,19 +19,19 @@ def test_drafts_are_created_checked_and_tracked_through_to_release(client, flow,
 
     made = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer"))
     assert made.status_code == 201 and made.json()["created"] == 1 and made.json()["remaining"] == 0
-    # the copy keeps the baseline's wrong storage range, so Agent 2 blocks it
-    assert made.json()["with_blocking"] == 1
+    # the copy keeps the baseline's wrong storage range, but the proven fix is applied, so it arrives clean
+    assert made.json()["with_blocking"] == 0 and made.json()["corrected"] == 1
     p = progress(client, as_role, flow)
-    assert (p["drafted"], p["checked"], p["blocking"]) == (1, 1, 1)
+    assert (p["drafted"], p["checked"], p["blocking"]) == (1, 1, 0)
     item = client.get(f"{API}/changes/{flow['change']}/impact", headers=as_role("auditor")).json()["items"][0]
-    assert item["stage"] == "blocking" and item["work"]["blocking"] == 1 and item["work"]["version_no"] == 2
+    assert item["stage"] != "blocking" and item["work"]["blocking"] == 0 and item["work"]["version_no"] == 3
 
     again = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer"))
     assert again.json()["created"] == 0                                    # nothing waiting; no duplicate drafts
 
     filtered = client.get(f"{API}/changes/{flow['change']}/impact", params={"stage": "drafted"},
                           headers=as_role("auditor")).json()
-    assert filtered["total"] == 0
+    assert filtered["total"] == 1                                          # the corrected draft is clean, so "drafted"
     assert client.get(f"{API}/changes/{flow['change']}/impact", params={"stage": "bogus"},
                       headers=as_role("auditor")).status_code == 422
 
@@ -94,8 +94,8 @@ def test_inbox_counts_and_review_rows_and_finding_citations(client, flow, as_rol
 
 
 def test_finding_detail_carries_expected_found_and_citation(client, flow, as_role):  # noqa: F811
-    made = client.post(f"{API}/changes/{flow['change']}/drafts", headers=as_role("labeling_engineer")).json()
-    assert made["with_blocking"] == 1
+    v = blocked_draft(client, as_role, flow)
+    made = {"version_ids": [v]}
     from app.db.models import Finding  # noqa: F401
     # a blocked draft cannot be sent to review, so read the finding through the findings endpoint and the service
     findings = client.get(f"{API}/label-versions/{made['version_ids'][0]}/findings", headers=as_role("auditor")).json()

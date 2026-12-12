@@ -49,16 +49,18 @@ export function ChangeDetail() {
 
   async function prepare() {
     if (prep !== null) return;      // a second click before the first reply would start a second loop
-    setPrep("Preparing drafts…");
+    setPrep("Preparing corrected drafts…");
     try {
-      let made = 0;
+      let made = 0, corrected = 0, needsPerson = 0;
       for (;;) {
         const r = await post<DraftSummary>(`/changes/${id}/drafts`, undefined, { limit: 50 });
         made += r.created;
-        setPrep(`Prepared and checked ${made.toLocaleString()} drafts${r.remaining ? `, ${r.remaining.toLocaleString()} to go` : ""}`);
+        corrected += r.corrected;
+        needsPerson += r.needs_person;
+        setPrep(`Prepared ${made.toLocaleString()} ${made === 1 ? "draft" : "drafts"}${r.remaining ? `, ${r.remaining.toLocaleString()} to go` : ""}`);
         if (r.remaining === 0 || r.created === 0) break;
       }
-      toast.ok(made === 0 ? "Every impacted label already has a draft." : `Prepared and checked ${plural(made, "draft")}.`);
+      toast.ok(made === 0 ? "Every impacted label already has a draft." : `${corrected} corrected automatically, ${needsPerson} ${needsPerson === 1 ? "needs" : "need"} your edit.`);
     } catch (e) { toast.fail(e); }
     finally {
       setPrep(null);
@@ -81,14 +83,14 @@ export function ChangeDetail() {
       <div className="pagehead" data-folio="CHANGE" style={{ marginBottom: 0 }}>
         <div>
           <div className="row wrap"><h1>{changeTitle(c.type)}</h1><StatusBadge tone={changeTone(c.status)}>{changeWord(c.status)}</StatusBadge></div>
-          <p className="sub"><span className="mono">{c.source_system}</span> <span className="mono">{c.source_record_id}</span> · received <Time ts={c.received_at} /></p>
+          <p className="sub"><span className="mono">{c.source_system}</span> <span className="mono">{analyzed && p ? `${c.source_record_id} · ${plural(p.impacted, "label")}` : c.source_record_id}</span> · received <Time ts={c.received_at} /></p>
         </div>
         <div className="row wrap">
           {!analyzed && can(me?.role, "admin", "regulatory", "labeling_engineer", "qa_reviewer") && (
             <Button variant="primary" loading={analyze.isPending} onClick={() => analyze.mutate(undefined, { onSuccess: () => toast.ok("Affected labels found."), onError: toast.fail })}><Search size={16} aria-hidden />Find affected labels</Button>
           )}
           {analyzed && notDrafted > 0 && can(me?.role, "labeling_engineer") && (
-            <Button variant="primary" loading={!!prep} onClick={prepare}><FilePlus2 size={16} aria-hidden />{prep ?? `Prepare ${plural(notDrafted, "draft")} and check`}</Button>
+            <Button variant="primary" loading={!!prep} onClick={prepare}><FilePlus2 size={16} aria-hidden />{prep ?? `Prepare ${plural(notDrafted, "corrected draft")}`}</Button>
           )}
           {readyForReview && !review && can(me?.role, "admin", "regulatory", "labeling_engineer") && (
             <Button variant="primary" loading={open.isPending} onClick={() => open.mutate(undefined, { onSuccess: (r) => { toast.ok("Review opened."); navigate(`/reviews/${r.id}`); }, onError: toast.fail })}><ListChecks size={16} aria-hidden />Open review</Button>
@@ -98,7 +100,7 @@ export function ChangeDetail() {
         </div>
       </div>
 
-      <PipelineRail change={c} progress={p} />
+      <PipelineRail change={c} progress={p} role={me?.role} />
       {analyzed && <AgentStrip changeId={id} canFix={can(me?.role, "labeling_engineer")} refresh={refresh} />}
 
       <section className="panel proof" aria-labelledby="field-h">
@@ -112,6 +114,7 @@ export function ChangeDetail() {
               </span>
             </div>
           )}
+          {analyzed && p && <p className="hint" style={{ marginTop: -4, marginBottom: 12 }}>Labels whose approved version links to the changed item.</p>}
           {!analyzed && <p className="hint" style={{ marginBottom: 12 }}>Find the affected labels to light up every label this change reaches.</p>}
           {field.isLoading ? <Skeleton h={260} /> : field.data ? (
             <>

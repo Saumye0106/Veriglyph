@@ -264,6 +264,8 @@ class DraftSummary(BaseModel):
     with_blocking: int
     remaining: int
     version_ids: list[str]
+    corrected: int = 0
+    needs_person: int = 0
 
 
 class LabelField(BaseModel):

@@ -20,7 +20,7 @@ export interface Progress {
   impacted: number; drafted: number; checked: number; blocking: number; in_review: number; approved: number;
   released: number; rejected: number;
 }
-export interface DraftSummary { created: number; with_blocking: number; remaining: number; version_ids: string[] }
+export interface DraftSummary { created: number; with_blocking: number; remaining: number; version_ids: string[]; corrected: number; needs_person: number }
 
 export interface LabelField {
   markets: string[]; languages: string[]; packaging_levels: string[]; ids: string[];

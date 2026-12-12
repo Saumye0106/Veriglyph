@@ -1,0 +1,63 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ChangeDetail } from "../pages/ChangeDetail";
+
+const toast = { ok: vi.fn(), fail: vi.fn() };
+const post = vi.fn();
+let role = "labeling_engineer";
+let changeStatus = "analyzed";
+let progress = { impacted: 120, drafted: 20, blocking: 0, in_review: 0, approved: 0, released: 0, rejected: 0 };
+
+const idle = (data: unknown) => ({ data, isLoading: false, isError: false, error: null });
+const act = () => ({ isPending: false, mutate: vi.fn() });
+
+vi.mock("../lib/auth", () => ({ useAuth: () => ({ me: { display_name: "Eng", role } }), ApiError: class extends Error {} }));
+vi.mock("../lib/toast", () => ({ useToast: () => toast }));
+vi.mock("../api/client", () => ({ api: vi.fn(async () => ({ items: [], total: 0 })) }));
+vi.mock("../lib/queries", () => ({
+  CHANGE_STATE_KEYS: [],
+  post: (...a: unknown[]) => post(...a),
+  fetchDraftVersionIds: vi.fn(),
+  useAct: () => act(),
+  useChange: () => idle({ id: "c1", type: "storage_changed", status: changeStatus, source_system: "PLM", source_record_id: "CHG-0003", received_at: "2026-01-01T00:00:00Z", payload: { changed: [] } }),
+  useProgress: () => idle(progress),
+  useImpactIds: () => idle([]),
+  useFixes: () => idle(undefined),
+  useActivity: () => idle({ agents: [] }),
+  useLabelField: () => idle(undefined),
+  useReviewsFor: () => idle([]),
+  useImpact: () => ({ ...idle({ pages: [{ items: [], total: 0 }] }), hasNextPage: false, fetchNextPage: vi.fn(), isFetchingNextPage: false }),
+}));
+
+const batch = (o: Record<string, number>) => ({ created: 50, with_blocking: 0, remaining: 0, version_ids: [], corrected: 0, needs_person: 0, ...o });
+
+function renderPage() {
+  return render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter initialEntries={["/changes/c1"]}><Routes><Route path="/changes/:id" element={<ChangeDetail />} /></Routes></MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
+describe("ChangeDetail prepare button", () => {
+  beforeEach(() => { vi.clearAllMocks(); role = "labeling_engineer"; changeStatus = "analyzed"; progress = { impacted: 120, drafted: 20, blocking: 0, in_review: 0, approved: 0, released: 0, rejected: 0 }; });
+
+  it("labels the button 'Prepare corrected drafts' for an engineer and shows 'N corrected, M need your edit'", async () => {
+    post.mockResolvedValueOnce(batch({ remaining: 50, corrected: 40, needs_person: 10 }))
+      .mockResolvedValueOnce(batch({ corrected: 30, needs_person: 20 }));
+    renderPage();
+    await userEvent.click(await screen.findByRole("button", { name: "Prepare 100 corrected drafts" }));
+    await waitFor(() => expect(toast.ok).toHaveBeenCalledWith("70 corrected automatically, 30 need your edit."));
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows the change id and its own label count after analysis, with one line saying what the count means", async () => {
+    progress = { ...progress, impacted: 30 };
+    renderPage();
+    expect(await screen.findByText("CHG-0003 · 30 labels")).toBeInTheDocument();
+    expect(screen.getByText("Labels whose approved version links to the changed item.")).toBeInTheDocument();
+  });
+});

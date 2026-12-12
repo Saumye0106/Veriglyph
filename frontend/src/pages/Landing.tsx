@@ -9,9 +9,9 @@ import { HashGlyph } from "../components/HashGlyph";
 const STEPS = [
   { title: "A change arrives", text: "A product detail or a rule is updated." },
   { title: "Affected labels found", text: "Every label that shows it, with the reason." },
-  { title: "Drafts prepared", text: "Corrected versions, many at a time." },
+  { title: "Drafts prepared", text: "A working copy of each label with the proven corrections applied." },
   { title: "Ten checks run", text: "Barcodes, dates, symbols, wording. Nothing skipped." },
-  { title: "A person signs", text: "Reviewed, then approved with their password." },
+  { title: "A person signs", text: "A person approves the wording and signs with their password." },
   { title: "Released and recorded", text: "One sealed package, every step logged." },
 ];
 

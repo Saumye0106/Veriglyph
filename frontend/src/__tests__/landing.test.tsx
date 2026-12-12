@@ -23,6 +23,10 @@ describe("Landing page", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/every label that shows it has to change/i);
     expect(container.querySelectorAll(".lp-more ol li")).toHaveLength(10);
     expect(container.querySelectorAll(".lp-steps li")).toHaveLength(6);
+    expect(screen.getByText("Drafts prepared")).toBeInTheDocument();
+    expect(screen.getByText("A working copy of each label with the proven corrections applied.")).toBeInTheDocument();
+    expect(screen.getByText("A person approves the wording and signs with their password.")).toBeInTheDocument();
+    expect(screen.queryByText("Corrected versions, many at a time.")).toBeNull();
     // every nav anchor points at a section that exists
     for (const a of screen.getByRole("navigation", { name: /on this page/i }).querySelectorAll("a")) {
       expect(document.getElementById(a.getAttribute("href")!.slice(1))).not.toBeNull();
