@@ -46,10 +46,12 @@ function Entry({ s, i, prev }: { s: (typeof SAMPLE)[number]; i: number; prev?: s
 export function Login() {
   const { me, login } = useAuth();
   const navigate = useNavigate();
-  const loc = useLocation() as { state?: { from?: string } };
-  const [email, setEmail] = useState(DEMO ? `${DEMO_ROLES[0].role}@example.invalid` : "");
+  const loc = useLocation() as { state?: { from?: string; role?: string } };
+  // the welcome page can hand over the role a visitor chose to try
+  const start = DEMO_ROLES.find((r) => r.role === loc.state?.role)?.role ?? DEMO_ROLES[0].role;
+  const [email, setEmail] = useState(DEMO ? `${start}@example.invalid` : "");
   const [password, setPassword] = useState(DEMO ? DEMO_PASSWORD : "");
-  const [picked, setPicked] = useState(DEMO_ROLES[0].role);
+  const [picked, setPicked] = useState(start);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   if (me) return <Navigate to={loc.state?.from ?? "/"} replace />;
