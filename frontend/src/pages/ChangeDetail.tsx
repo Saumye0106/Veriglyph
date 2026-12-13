@@ -101,6 +101,14 @@ export function ChangeDetail() {
       </div>
 
       <PipelineRail change={c} progress={p} role={me?.role} />
+      {analyzed && p && p.blocking > 0 && p.drafted === p.impacted && !review && (
+        <p className="notice" role="status">
+          {plural(p.blocking, "draft")} can{p.blocking === 1 ? "" : "not"} go to review yet: the software found {p.blocking === 1 ? "a problem" : "problems"} only a person can settle, such as a date or a barcode number.{" "}
+          {can(me?.role, "labeling_engineer")
+            ? "Edit each blocked label in the table below. Review opens when none are blocked."
+            : "A labeling engineer edits them first. There is nothing for you to review until then."}
+        </p>
+      )}
       {analyzed && <AgentStrip changeId={id} canFix={can(me?.role, "labeling_engineer")} refresh={refresh} />}
 
       <section className="panel proof" aria-labelledby="field-h">

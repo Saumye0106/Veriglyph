@@ -60,4 +60,12 @@ describe("ChangeDetail prepare button", () => {
     expect(await screen.findByText("CHG-0003 · 30 labels")).toBeInTheDocument();
     expect(screen.getByText("Labels whose approved version links to the changed item.")).toBeInTheDocument();
   });
+
+  it("explains blocked drafts to a reviewer who has nothing to review yet", async () => {
+    progress = { ...progress, impacted: 30, drafted: 30, blocking: 19 };
+    role = "qa_reviewer";
+    renderPage();
+    expect(await screen.findByText(/19 drafts cannot go to review yet/)).toBeInTheDocument();
+    expect(screen.getByText(/nothing for you to review until then/)).toBeInTheDocument();
+  });
 });
