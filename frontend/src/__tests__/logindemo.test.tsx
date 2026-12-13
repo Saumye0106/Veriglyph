@@ -5,10 +5,10 @@ import { MemoryRouter } from "react-router-dom";
 
 vi.mock("../lib/auth", () => ({ useAuth: () => ({ me: null, login: vi.fn() }) }));
 
-async function renderLogin() {
+async function renderLogin(state?: { role: string }) {
   vi.resetModules();
   const { Login } = await import("../pages/Login");
-  render(<MemoryRouter><Login /></MemoryRouter>);
+  render(<MemoryRouter initialEntries={[{ pathname: "/login", state }]}><Login /></MemoryRouter>);
 }
 
 afterEach(() => vi.unstubAllEnvs());
@@ -23,6 +23,13 @@ describe("Login demo role guide", () => {
     expect(screen.getByText(/releases the package/)).toBeInTheDocument();
     expect(screen.getByText(/checks the record/)).toBeInTheDocument();
     expect(screen.getByLabelText("Email")).toHaveValue("labeling_engineer@example.invalid");
+  });
+  it("starts on the role chosen on the welcome page", async () => {
+    vi.stubEnv("VITE_DEMO", "1");
+    vi.stubEnv("VITE_DEMO_PASSWORD", "pw");
+    await renderLogin({ role: "qa_reviewer" });
+    expect(screen.getByLabelText("Email")).toHaveValue("qa_reviewer@example.invalid");
+    expect(screen.getByRole("radio", { name: /QA reviewer/ })).toBeChecked();
   });
   it("fills the email when another role is chosen", async () => {
     vi.stubEnv("VITE_DEMO", "1");
