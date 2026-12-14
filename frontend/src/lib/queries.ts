@@ -21,6 +21,9 @@ export const useImpact = (id: string, filters: { market?: string; language?: str
   });
 export const useImpactIds = (id: string, enabled = true) =>
   useQuery({ queryKey: ["impact-ids", id], enabled, queryFn: () => api<{ label_ids: string[] }>(`/changes/${id}/impact/ids`) });
+export interface Dismissed { id: string; label_id: string; market: string; language: string; packaging_level: string; reason: string | null; occurred_at: string | null; by: string | null }
+export const useDismissed = (id: string, enabled = true) =>
+  useQuery({ queryKey: ["dismissed", id], enabled, queryFn: () => api<Dismissed[]>(`/changes/${id}/impact/dismissed`) });
 export const useLabelField = () =>
   useQuery({ queryKey: ["label-field"], staleTime: Infinity, queryFn: () => api<LabelField>("/labels/field") });
 export const useReviewsFor = (changeId: string) =>
@@ -62,8 +65,8 @@ export const useVerifyChain = () => useMutation({ mutationFn: () => api<Verify>(
 
 /** Everything that shows where a change, its drafts or its review stand. Refresh all of it after anything that moves a
  *  label along (analysis, drafts, fixes, decisions); one list, so no screen is left showing the old state. */
-export const CHANGE_STATE_KEYS: string[][] = ["change", "progress", "impact", "impact-stages", "impact-ids", "reviews-for",
-  "activity", "work", "review", "item", "fixes"].map((k) => [k]);
+export const CHANGE_STATE_KEYS: string[][] = ["change", "changes", "progress", "impact", "impact-stages", "impact-ids", "reviews-for",
+  "activity", "work", "review", "item", "fixes", "dismissed"].map((k) => [k]);
 
 /** Anything that writes also moves the audit chain, so refresh the chain head and the screens that show state. */
 export function useAct<A, R>(fn: (a: A) => Promise<R>, invalidate: (string | undefined)[][] = []) {

@@ -1,16 +1,17 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, FilePlus2, ListChecks, PackageCheck, Search, Wrench } from "lucide-react";
+import { ArrowRight, Ban, FilePlus2, ListChecks, PackageCheck, Search, Undo2, Wrench } from "lucide-react";
 import { api } from "../api/client";
 import type { DraftSummary, ImpactPage, ImpactRow, Stage } from "../api/types";
 import { useAuth } from "../lib/auth";
 import { useToast } from "../lib/toast";
-import { CHANGE_STATE_KEYS, fetchDraftVersionIds, post, useAct, useChange, useImpact, useImpactIds, useLabelField, useProgress, useReviewsFor } from "../lib/queries";
+import { CHANGE_STATE_KEYS, fetchDraftVersionIds, post, useAct, useChange, useDismissed, useImpact, useImpactIds, useLabelField, useProgress, useReviewsFor } from "../lib/queries";
 import { Button, EmptyState, ErrorNote, OriginChip, Skeleton, StatusBadge, Time, stageTone, stageWord } from "../components/ui";
 import { FieldLegend, LabelFieldView } from "../components/LabelField";
 import { PipelineRail } from "../components/PipelineRail";
 import { FixDialog } from "../components/FixDialog";
+import { DismissDialog } from "../components/DismissDialog";
 import { AgentStrip } from "../components/AgentStrip";
 import { can, changeTitle, packagingLabel, plural } from "../lib/format";
 import { changeTone, changeWord } from "./Inbox";
@@ -33,6 +34,8 @@ export function ChangeDetail() {
   const impact = useImpact(id, filters, analyzed);
   const [prep, setPrep] = useState<string | null>(null);
   const [fixing, setFixing] = useState<ImpactRow | null>(null);
+  const [dismissing, setDismissing] = useState<ImpactRow | null>(null);
+  const dismissed = useDismissed(id, analyzed);
 
   // Colour the field by stage when the change is small enough to fetch every row at once.
   const small = (progress.data?.impacted ?? 0) > 0 && (progress.data?.impacted ?? 0) <= 1000;
@@ -45,6 +48,7 @@ export function ChangeDetail() {
 
   const refresh = CHANGE_STATE_KEYS;
   const analyze = useAct(() => post(`/changes/${id}/impact`), refresh);
+  const restore = useAct((impactId: string) => post(`/changes/${id}/impact/${impactId}/restore`), [...refresh, ["dismissed"]]);
   const open = useAct(async () => post<{ id: string }>("/reviews", { change_event_id: id, label_version_ids: await fetchDraftVersionIds(id) }), refresh);
 
   async function prepare() {
@@ -75,6 +79,8 @@ export function ChangeDetail() {
   const review = reviews.data?.[0];
   const notDrafted = (p?.impacted ?? 0) - (p?.drafted ?? 0);
   const readyForReview = !!p && p.impacted > 0 && p.drafted === p.impacted && p.blocking === 0 && p.in_review + p.approved + p.released + p.rejected === 0;
+  // taking a label out of a change is for regulatory and admin, and only until a review exists
+  const canDismiss = can(me?.role, "admin", "regulatory") && reviews.isSuccess && !review;
   const rows = impact.data?.pages.flatMap((pg) => pg.items) ?? [];
   const total = impact.data?.pages[0]?.total ?? 0;
 
@@ -107,6 +113,7 @@ export function ChangeDetail() {
           {can(me?.role, "labeling_engineer")
             ? "Edit each blocked label in the table below. Review opens when none are blocked."
             : "A labeling engineer edits them first. There is nothing for you to review until then."}
+          {canDismiss && " If a label does not belong in this change, mark it not affected in the table below."}
         </p>
       )}
       {analyzed && <AgentStrip changeId={id} canFix={can(me?.role, "labeling_engineer")} refresh={refresh} />}
@@ -168,14 +175,39 @@ export function ChangeDetail() {
             </div>
           </header>
           {impact.isLoading ? <div className="body stack">{[0, 1, 2].map((i) => <Skeleton key={i} h={20} />)}</div> : impact.error ? <ErrorNote error={impact.error} /> : rows.length === 0 ? (
-            <EmptyState title="No labels match">{Object.values(filters).some(Boolean) ? "Change the filters to see more." : "This change reaches no labels."}</EmptyState>
-          ) : <ImpactTable rows={rows} onFix={can(me?.role, "labeling_engineer") ? setFixing : undefined} />}
+            <EmptyState title="No labels match">{Object.values(filters).some(Boolean) ? "Change the filters to see more."
+              : (dismissed.data?.length ?? 0) > 0 ? `All ${dismissed.data!.length} affected labels were marked not affected, so there is nothing to review. Put one back below to continue.`
+              : "This change reaches no labels."}</EmptyState>
+          ) : <ImpactTable rows={rows} onFix={can(me?.role, "labeling_engineer") ? setFixing : undefined} onDismiss={canDismiss ? setDismissing : undefined} />}
           <div className="body row" style={{ justifyContent: "space-between", borderTop: "1px solid var(--border)" }}>
             <span className="hint num">Showing {rows.length.toLocaleString()} of {total.toLocaleString()}</span>
             {impact.hasNextPage && <Button small loading={impact.isFetchingNextPage} onClick={() => impact.fetchNextPage()}>Load more</Button>}
           </div>
         </section>
       )}
+      {dismissed.isError && <ErrorNote error={dismissed.error} />}
+      {(dismissed.data?.length ?? 0) > 0 && (
+        <section className="panel" aria-labelledby="dis-h">
+          <header><h2 id="dis-h">Marked not affected</h2><span className="hint">{plural(dismissed.data!.length, "label")} left out of this change</span></header>
+          <div className="tablewrap">
+            <table className="table">
+              <thead><tr><th>Market</th><th>Language</th><th>Level</th><th>Reason</th><th>By</th><th>When</th><th><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                {dismissed.data!.map((d) => (
+                  <tr key={d.id}>
+                    <td><strong>{d.market}</strong></td><td className="mono">{d.language}</td><td>{packagingLabel(d.packaging_level)}</td>
+                    <td style={{ maxWidth: 420 }}>{d.reason ?? <span className="hint">No reason recorded</span>}</td>
+                    <td>{d.by ?? "—"}</td><td>{d.occurred_at ? <Time ts={d.occurred_at} /> : "—"}</td>
+                    <td>{canDismiss && <Button small loading={restore.isPending && restore.variables === d.id} onClick={() => restore.mutate(d.id, { onError: toast.fail })}><Undo2 size={14} aria-hidden />Put back</Button>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+      <DismissDialog changeId={id} impactId={dismissing?.id ?? null} onClose={() => setDismissing(null)}
+        label={dismissing ? `${dismissing.market} · ${dismissing.language} · ${packagingLabel(dismissing.packaging_level)}` : ""} />
       <FixDialog versionId={fixing?.work?.version_id ?? null} onClose={() => setFixing(null)}
         label={fixing ? `${fixing.market} · ${fixing.language} · ${packagingLabel(fixing.packaging_level)}` : ""} />
       <p className="hint"><Link to="/changes">Back to all changes</Link></p>
@@ -183,7 +215,7 @@ export function ChangeDetail() {
   );
 }
 
-function ImpactTable({ rows, onFix }: { rows: ImpactRow[]; onFix?: (r: ImpactRow) => void }) {
+function ImpactTable({ rows, onFix, onDismiss }: { rows: ImpactRow[]; onFix?: (r: ImpactRow) => void; onDismiss?: (r: ImpactRow) => void }) {
   return (
     <div className="tablewrap">
       <table className="table">
@@ -196,7 +228,8 @@ function ImpactTable({ rows, onFix }: { rows: ImpactRow[]; onFix?: (r: ImpactRow
               <td><OriginChip origin="agent" agent={1} /></td>
               <td><StatusBadge tone={stageTone(r.stage)}>{stageWord(r.stage)}</StatusBadge></td>
               <td className="num">{r.work ? <>v{r.work.version_no}{r.work.findings !== null && <span className="hint"> · {r.work.findings === 0 ? "no findings" : plural(r.work.findings, "finding")}</span>}</> : <span className="hint">None</span>}</td>
-              <td>{onFix && r.work && r.stage === "blocking" && <Button small onClick={() => onFix(r)}><Wrench size={14} aria-hidden />Fix</Button>}</td>
+              <td><div className="row">{onFix && r.work && r.stage === "blocking" && <Button small onClick={() => onFix(r)}><Wrench size={14} aria-hidden />Fix</Button>}
+                {onDismiss && <Button small variant="ghost" onClick={() => onDismiss(r)}><Ban size={14} aria-hidden />Not affected</Button>}</div></td>
             </tr>
           ))}
         </tbody>
