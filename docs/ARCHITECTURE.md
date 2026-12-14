@@ -221,6 +221,19 @@ signature or release logic of their own.
 - `POST /changes/{id}/fixes/apply?limit=50` applies every deterministic fix to the blocked drafts, up to `limit` a call. A draft
   with nothing fixable is counted as `needs_person` and left alone. Engineers only.
 
+## Labels that do not belong in a change
+
+A wrongly flagged label, or one nobody can fix, would otherwise hold the whole change: review needs every draft free of
+blocking findings and release needs every impacted label approved. A person can take such a label out:
+
+- `POST /changes/{id}/impact/{impact_id}/dismiss` with `{reason}` sets `impact_item.accepted = false`. Regulatory and admin
+  only. The reason must be at least 10 characters. It is written to the audit trail (`impact_item.dismissed`) with the
+  actor. Progress, drafts, review and the release gate already ignore items with `accepted = false`.
+- `POST /changes/{id}/impact/{impact_id}/restore` puts it back (`impact_item.restored`).
+- Both are refused with 409 once any review request exists for the change, so a label cannot be removed from a review
+  that is under way.
+- `GET /changes/{id}/impact/dismissed` lists them with the reason, the person and the time.
+
 ## Rule passage retrieval (foundation for soft checks)
 
 `app/services/passages.py` stores rule passages with an embedding and finds the closest ones to a piece of label text.

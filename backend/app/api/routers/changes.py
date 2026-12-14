@@ -6,15 +6,16 @@ from datetime import datetime
 
 import sqlalchemy as sa
 from fastapi import APIRouter, Depends, Query, Response
+from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.agents import change_impact
-from app.api.deps import DB, READ, RUN, SUBMIT, Principal, require_roles
+from app.api.deps import DB, READ, RELEASE, RUN, SUBMIT, Principal, require_roles
 from app.api.schemas import ChangeIn, ChangeOut, ChangePage, DraftSummary, ImpactItemOut, ImpactPage
 from app.core.errors import Conflict, NotFound, ValidationFailed
 from app.db.models import ApprovedText, ChangeEvent, ImpactItem, ProductField, RuleVersion
-from app.services import agentwork, audit, drafts, workboard
+from app.services import agentwork, audit, dismissal, drafts, workboard
 
 router = APIRouter(prefix="/changes", tags=["changes"])
 TABLES = {"product_field": ProductField, "rule_version": RuleVersion, "approved_text": ApprovedText}
@@ -109,7 +110,7 @@ def run_impact(change_id: uuid.UUID, response: Response, principal: Principal = 
     if event.status != "received":
         response.status_code = 200
         n = session.scalar(sa.select(sa.func.count()).select_from(ImpactItem)
-                           .where(ImpactItem.change_event_id == event.id)) or 0
+                           .where(ImpactItem.change_event_id == event.id, ImpactItem.accepted.is_not(False))) or 0
         return {"status": event.status, "labels": n}
     items = change_impact.run(session, event.id, actor_id=principal.user.id)
     return {"status": event.status, "labels": len(items)}
@@ -161,3 +162,31 @@ def apply_fixes(change_id: uuid.UUID, limit: int = Query(50, ge=1, le=200),
                 principal: Principal = Depends(require_roles("labeling_engineer")), session: Session = DB) -> dict:
     """Apply every deterministic fix Agent 2 proposes to the blocked drafts of this change, up to `limit` drafts."""
     return agentwork.fix_blocked(session, change_id, principal.user.id, limit)
+
+
+class DismissIn(BaseModel):
+    reason: str
+
+
+@router.get("/{change_id}/impact/dismissed")
+def list_dismissed(change_id: uuid.UUID, _: Principal = Depends(require_roles(*READ)),
+                   session: Session = DB) -> list[dict]:
+    """Labels a person marked not affected, with the reason given."""
+    _event(session, change_id)
+    return dismissal.dismissed(session, change_id)
+
+
+@router.post("/{change_id}/impact/{impact_id}/dismiss")
+def dismiss_impact(change_id: uuid.UUID, impact_id: uuid.UUID, body: DismissIn,
+                   principal: Principal = Depends(require_roles(*RELEASE)), session: Session = DB) -> dict[str, str]:
+    """Mark an affected label not affected, with a written reason. Only before a review exists for the change."""
+    dismissal.dismiss(session, change_id, impact_id, body.reason, principal.user.id)
+    return {"status": "dismissed"}
+
+
+@router.post("/{change_id}/impact/{impact_id}/restore")
+def restore_impact(change_id: uuid.UUID, impact_id: uuid.UUID,
+                   principal: Principal = Depends(require_roles(*RELEASE)), session: Session = DB) -> dict[str, str]:
+    """Undo a dismissal, as long as no review exists for the change."""
+    dismissal.restore(session, change_id, impact_id, principal.user.id)
+    return {"status": "restored"}

@@ -86,7 +86,9 @@ def _add_item(session: Session, req: ReviewRequest, lv: LabelVersion, actor: uui
 
 def open_review(session: Session, change_event_id: uuid.UUID, version_ids: list[uuid.UUID],
                 actor: uuid.UUID) -> ReviewRequest:
-    event = session.get(ChangeEvent, change_event_id)
+    # the lock orders this against dismissal (services/dismissal.py): a label is either dismissed before the review
+    # reads the impact set, or the dismissal sees the review and is refused
+    event = session.get(ChangeEvent, change_event_id, with_for_update=True)
     if event is None:
         raise NotFound("change not found")
     if event.status != "analyzed":
